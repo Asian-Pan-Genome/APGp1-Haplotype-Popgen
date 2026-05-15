@@ -14,6 +14,8 @@ Main contents:
 * [05](https://github.com/Asian-Pan-Genome/APGp1-Haplotype-Popgen/tree/main/05_complex_regions) - LD, recombination feature, and selection in genomic complex regions
 * [06](https://github.com/Asian-Pan-Genome/APGp1-Haplotype-Popgen/tree/main/06_genotyping_panel) - pangenome-based genotyping for short-read data
 
+See each subfolder's `README.md` for details.
+
 ---
 
 ## Data Access
@@ -44,7 +46,8 @@ Navigation:
   + [Regulatory elements annotation](https://downloads.wenglab.org/GRCh38-cCREs.Lifted-hs1.bed)
 
 
-- NGS BAM files for genotyping: [4](https://github.com/Asian-Pan-Genome/)
+- NGS BAM files for genotyping: [sample list](https://github.com/Asian-Pan-Genome/APGp1-Haplotype-Popgen/tree/main/06_genotyping_panel)
+
 
 ## Contact
 
