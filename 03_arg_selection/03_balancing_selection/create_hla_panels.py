@@ -11,6 +11,9 @@ import pickle
 import sys
 import gzip
 CHROM = 6
+
+SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
+
 chromosome_map = [
     "INVALID",
     "NC_060925.1", # chr1
@@ -55,11 +58,11 @@ def gene_map_for_chr(map_file, chrom_num):
                 map_result.append([int(start), int(end), attribute])
     return map_result
 
-gene_map_6 = sorted(gene_map_for_chr("/fs/cbsubscb18/storage/Jinmin/ncbi_chm13_anno/GCF_009914755.1_T2T-CHM13v2.0_genomic.gff.gz", CHROM))
+gene_map_6 = sorted(gene_map_for_chr(f"{SCRIPT_DIR}/GCF_009914755.1_T2T-CHM13v2.0_genomic.gff.gz", CHROM)) 
 
 
 
-gtf_path = "/fs/cbsubscb18/storage/Jinmin/ncbi_chm13_anno/GCF_009914755.1_T2T-CHM13v2.0_genomic.gtf.gz"
+gtf_path = f"{SCRIPT_DIR}/GCF_009914755.1_T2T-CHM13v2.0_genomic.gtf.gz"
 chrom = "NC_060930.1" #6
 start, end = int(2.9e7), int(3.4e7)
 
@@ -143,7 +146,9 @@ selected_genes=[
     "TAP2",
     "HLA-DPB1",
     "HLA-DPA1",
-    "TAPBP"
+    "TAPBP",
+    "MUC22",
+    "MICA"
 ]
 selected_df = df[(df['feature'] == 'gene') & (df['gene_id'].isin(selected_genes))]
 
@@ -237,15 +242,35 @@ def get_genes_for_plot(df,positions,nearby=10000,must_be_gene=True):
 step=1000
 cuts = np.array(list(range(0, int(5e6) + 1, step)))
 
+lr_prefix = f"{SCRIPT_DIR}/trees/singer/lr/2.9e7_3.4e7.CHM13-APGp1_MC.chr6.ex_tc.final.SNPs.biallelic.addtag.filter.97.polarized.no_missing.snv" #lr arg
+sr_prefix = f"{SCRIPT_DIR}/trees/singer/sr/2.9e7_3.4e7.CHM13-APGp1.chr6.recalibrated.ex_tc.unrelated_CHA.biallelic.addtag.filter.SNP.phased.full.97.polarized.no_missing.snv" #sr arg
+
+k=60
+numbers = [99 - i for i in range(k)]
+
+lr_values = []
+sr_values = []
+
+for num in numbers:
+    lr = tskit.load(f"{lr_prefix}_{num}.trees")
+    sr = tskit.load(f"{sr_prefix}_{num}.trees")
+
+    #pairwise TMRCA (Mya), generation time 25 years
+    lr_values.append(lr.diversity(windows=cuts, mode="branch") * 25/1e6/2)
+    sr_values.append(sr.diversity(windows=cuts, mode="branch") * 25/1e6/2)
+
+lr_mean = np.mean(np.array(lr_values), axis=0)
+sr_mean = np.mean(np.array(sr_values), axis=0)
+
 
 df1 = pd.DataFrame({
     "Position (BP)": to_interval(2.9e7+cuts),
-    "Pairwise TMRCA (Mya)": doubled(singer_sr_div),
+    "Pairwise TMRCA (Mya)": doubled(sr_mean),
     "Method": "SR (Singer)",
 })
 df2 = pd.DataFrame({
     "Position (BP)": to_interval(2.9e7+cuts),
-    "Pairwise TMRCA (Mya)": doubled(singer_lr_div),
+    "Pairwise TMRCA (Mya)": doubled(lr_mean),
     "Method": "LR (Singer)",
 })
 
@@ -319,7 +344,7 @@ def build_interesting_genes_panel(
 #creating singer combined
 singer_plot_data=build_interesting_genes_panel(
     df,
-    singer_df,
+    lr_mean,
     cuts,
     12,
     selected_df,

@@ -26,11 +26,28 @@ cmap2 = LinearSegmentedColormap.from_list(
 step=1000
 cuts = np.array(list(range(0, int(5e6) + 1, step)))
 
-singer_lr_div=new_singer_lr.diversity(windows=cuts,mode="branch")
-singer_sr_div=singer_sr.diversity(windows=cuts,mode="branch")
+lr_prefix = f"{SCRIPT_DIR}/trees/singer/lr/2.9e7_3.4e7.CHM13-APGp1_MC.chr6.ex_tc.final.SNPs.biallelic.addtag.filter.97.polarized.no_missing.snv"
+sr_prefix = f"{SCRIPT_DIR}/trees/singer/sr/2.9e7_3.4e7.CHM13-APGp1.chr6.recalibrated.ex_tc.unrelated_CHA.biallelic.addtag.filter.SNP.phased.full.97.polarized.no_missing.snv"
 
-x = singer_sr_div
-y = singer_lr_div
+k=60
+numbers = [99 - i for i in range(k)]
+
+lr_values = []
+sr_values = []
+
+for num in numbers:
+    lr = tskit.load(f"{lr_prefix}_{num}.trees")
+    sr = tskit.load(f"{sr_prefix}_{num}.trees")
+
+    #pairwise TMRCA (Mya), generation time 25 years
+    lr_values.append(lr.diversity(windows=cuts, mode="branch") * 25/1e6/2)
+    sr_values.append(sr.diversity(windows=cuts, mode="branch") * 25/1e6/2)
+
+lr_mean = np.mean(np.array(lr_values), axis=0)
+sr_mean = np.mean(np.array(sr_values), axis=0)
+
+x = sr_mean*1e6 
+y = lr_mean*1e6
 
 
 #HLA region, determined by the annotation
@@ -71,8 +88,8 @@ mpl.rcParams.update({
 
 
 bins = 100
-xbins = np.logspace(np.log10(1e4), np.log10(3e6), bins)
-ybins = np.logspace(np.log10(1e4), np.log10(3e6), bins)
+xbins = np.logspace(np.log10(1e5), np.log10(4e7), bins) 
+ybins = np.logspace(np.log10(1e5), np.log10(4e7), bins)
 
 
 def plot_panel(ax, x, y, title=None):
@@ -90,8 +107,8 @@ def plot_panel(ax, x, y, title=None):
     ax.set_xscale("log")
     ax.set_yscale("log")
 
-    ax.set_xlim(1e4, 3e6)
-    ax.set_ylim(1e4, 3e6)
+    ax.set_xlim(1e5, 4e7) 
+    ax.set_ylim(1e5, 4e7)
 
     xmin, xmax = ax.get_xlim()
     ymin, ymax = ax.get_ylim()
@@ -108,7 +125,7 @@ def plot_panel(ax, x, y, title=None):
         zorder=3
     )
 
-    ticks = [1e4, 1e5, 1e6]
+    ticks = [1e5, 1e6, 1e7]
     ax.set_xticks(ticks)
     ax.set_yticks(ticks)
 
