@@ -7,7 +7,8 @@ This directory contains workflows for graph-based stratification of structurally
 ```text
 05_complex_regions/
 ├── 01_SCRs/                  # SCR identification and linkage analyses
-└── 02_structural_haplotype/  # Structural haplotype construction and refinement
+├── 02_structural_haplotype/  # Structural haplotype construction and refinement
+└── 03_dolores/               # DoLoReS scan for long-persisting ARG clades
 ```
 
 ---
@@ -324,6 +325,28 @@ with:
 
 ---
 
+## Long-Persisting Clades
+
+### 9. DoLoReS Scan
+
+ARGs were inferred with `Relate` (v1.2.4) from the assembly-based (LR) SNP calls of 97 CHA individuals (194 haplotypes), one run per autosome, and converted to tree sequences. `DoLoReS` (Ignatieva et al. 2025) was then used to test, for each clade, whether it persists along the genome for longer than its branch length and the local recombination rate allow.
+
+Clades were retained if they had:
+
+- ≥ 10 supporting mutations
+- span ≥ 50 kb
+- 10 ≤ carrier haplotypes ≤ N − 10
+
+A clade was significant if both DoLoReS tests had −log10 p > 12. Overlapping significant clades were merged into regions, which were intersected with SCRs and tested for enrichment in common inversions.
+
+Scripts are available in:
+
+```text
+03_dolores/
+```
+
+---
+
 ## Software
 
 Main tools used in this workflow:
@@ -339,3 +362,5 @@ Main tools used in this workflow:
 - `Winnowmap`
 - `IQ-TREE`
 - `IGV`
+- `Relate`
+- `DoLoReS`

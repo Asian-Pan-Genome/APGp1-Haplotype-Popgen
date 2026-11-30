@@ -32,7 +32,9 @@ This project includes:
 │   ├── 02_hotspot_overlap.ipynb
 │   ├── 03_prdm_hotspot_enrichment.ipynb
 │   ├── 04_sd_divergence.ipynb
-│   └── 05_inversion.ipynb
+│   ├── 05_inversion.ipynb
+│   ├── 06_inversion_recombination_controlled.ipynb
+│   └── 07_sd_analysis_controlled.ipynb
 └── 04_B_allele_rate/
     └── 01_recombination_decay_from_prdm.ipynb
 ```
@@ -189,6 +191,8 @@ Sequence divergence was estimated using:
 - Pairwise proportional distance
 - Jukes-Cantor correction
 
+Recombination rates between SD copies were compared by partial Spearman correlation controlling for SD length and divergence, with whole-family bootstrap 95% CIs and P values from matched random genomic placements of the same SD families.
+
 ### Inversions
 
 Inversion callsets were integrated from:
@@ -208,6 +212,8 @@ Inversion-associated recombination rates were compared against:
 
 1. Chromosome-wide average recombination rates
 2. Length-matched random control regions sampled from accessible genomic regions
+3. Length-matched control regions additionally matched on genomic features that predict recombination rate and differ at inversions
+4. Same-length flanking windows outside each breakpoint
 
 ### Related Scripts
 
