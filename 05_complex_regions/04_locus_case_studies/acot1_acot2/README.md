@@ -2,7 +2,7 @@
 
 This workflow examines balancing selection at the ACOT1/ACOT2 copy-number polymorphism using assembly-derived variants and supporting long-read alignments. All genomic coordinates refer to T2T-CHM13v2.0.
 
-## 1. Comparative Analysis of ACOT structural haplotype
+## 1. ACOT structural haplotype
 
 Comparative analysis of ACOT-containing sequence bundles across humans, gorillas, chimpanzees, bonobos, orangutans, and macaques haplotype-resolved assemblies. Analyses include the characterization of intraspecific copy-number variation and comparative mapping of deletion breakpoints to investigate the evolutionary origins and recurrence of deletion events across primate lineages.
 1. `Struc_Hap/bundle.fa` and `Struc_Hap/mfa.seg.fa`: Decomposed sequence bundles of human and macaque, respectively.
