@@ -91,35 +91,19 @@ Simple SVs and complex SVs were merged into the final PAV-derived SV callset.
 
 ### 3. Inter-Flank Linkage Analyses
 
-#### SCR Inter-Flank Linkage
+#### SCR Inter-Flank Linkage Disequilibrium
 
 For each SCR:
 
-1. Flanking `CC2` intervals adjacent to the SCR core were removed
-2. The core region was extended by ±100 kb
-3. SNP LD (`r²`) was calculated using `PLINK`
+1. Flanking `CC2` intervals immediately adjacent to the SCR core were removed.
+2. The SCR core region was extended by ±100 kb on both sides.
 
 To quantify inter-flank LD:
 
-- SNPs inside SCR cores and immediate ±100 kb regions were excluded
-- Maximum pairwise `r²` among remaining SNPs was recorded
+- SNPs immediately adjacent ±100 kb regions were included.
+- Maximum and median pairwise `r²` values between the two flanking regions, as well as block-level `D′`, were calculated.
 
-SCR length was defined as the core-region length.
-
-#### Random Easy Regions
-
-To establish background linkage patterns:
-
-- 200,000 random easy regions were generated
-- Regions overlapping any non-simple or non-CC1 windows were removed
-
-This yielded:
-
-```text
-52,016 easy regions
-```
-
-The same LD analyses were applied to these regions.
+SCR length was defined as the length of the core region.
 
 ---
 
