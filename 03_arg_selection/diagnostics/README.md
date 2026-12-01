@@ -1,6 +1,7 @@
-# ARG diagnostics
+# ARG model diagnostics
 
-Diagnostic and response-only ARG analyses, separate from primary workflow entry points.
+Diagnostic results are not formal candidate-discovery evidence.
 
-**Status:** Directory scaffold. Study-specific scripts, input/output definitions and run instructions will be added after the corresponding files are supplied.
-
+| Workflow | Contents |
+| --- | --- |
+| [sv_point_encoding/README.md](sv_point_encoding/README.md) | SINGER/CLUES2 diagnostic with SVs represented as point variants |

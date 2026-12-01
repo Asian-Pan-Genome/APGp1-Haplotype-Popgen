@@ -1,9 +1,9 @@
-# Assembly-derived variants, phasing and linkage
+# Variants, phasing and LD
 
-These workflows compare assembly-derived and short-read callsets and examine how the recovered variant spectrum changes haplotype and linkage structure. Study analyses use T2T-CHM13v2.0 coordinates unless a reference comparison is explicitly specified.
+Assembly-derived and short-read comparisons on T2T-CHM13v2.0. Each analysis retains its own sample set, mask and marker universe.
 
-1. [Variant calling and validation](01_variant_calling/README.md) prepares comparable callsets, resolves complex graph alleles and assesses HiFi support for pangenome-private SNPs.
-2. [Phasing comparisons](02_phasing/README.md) distinguish pedigree concordance from phase disagreement between assembly-native and statistically inferred haplotypes.
-3. [Linkage analyses](03_ld_structure/README.md) compare LD decay, marker-defined haplotype blocks and SV linkage with nearby small variants.
-
-Use the sample subset and masks specified for each analysis. The combined unrelated panel contains 258 individuals; matched APGp1 comparisons use their own overlapping sample sets. Inputs include phased VCFs, sample lists and genomic masks; outputs are filtered callsets and comparison tables or figures.
+| Workflow | Contents |
+| --- | --- |
+| [01_variant_calling/README.md](01_variant_calling/README.md) | Callset preparation, matched recovery and HiFi support |
+| [02_phasing/README.md](02_phasing/README.md) | Pedigree concordance and fixed-callset rephasing |
+| [03_ld_structure/README.md](03_ld_structure/README.md) | Population LD decay, blocks and SV tagging |

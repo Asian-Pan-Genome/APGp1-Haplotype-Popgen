@@ -1,7 +1,29 @@
-# Within-population haplotype homozygosity
+# Within-population iHH12
 
-iHH12 summarizes extended haplotype homozygosity in the focal CHA population. The supplied scripts prepare genetic positions, calculate scores with selscan and normalize across autosomes.
+Statistic-specific entry for the [SV selection scan](../README.md).
 
-For the final candidate analysis, regional evidence is the fraction of remaining normalized markers with score ≥2 in the same non-overlapping 100-kb interval after removing the focal SV; at least ten markers must remain. Both SV and regional demographic P values must be <0.05 for iHH12 support.
+## Inputs and study settings
 
-**Inputs:** Phased CHA variants and a matching genetic map. **Outputs:** Raw and normalized site scores and native window summaries. Final paired regional scores and their input requirements are described in [calibration](../../03_demographic_calibration/02_calibration_and_fdr/README.md).
+Use the polarized biallelic MAF ≥0.05 scan inputs, study population order, mask and software versions in the parent README. Edit input/output paths in the existing scripts.
+
+## Analysis
+
+Compute iHH12 within CHA and normalize across autosomes. Regional evidence is the leave-focal-out fraction of markers with normalized scores ≥2 in a non-overlapping 100-kb interval, with at least ten remaining markers. iHH12 remains one of the final four statistics.
+
+## Outputs
+
+Raw/normalized scores for the downstream observed-tail and demographic-calibration steps.
+
+## Available files
+
+| Entry | Role |
+| --- | --- |
+| [00.predict_genetic_map_positions.sh](00.predict_genetic_map_positions.sh) | Map projection |
+| [01.run_ihh12_selection_scan.sh](01.run_ihh12_selection_scan.sh) | iHH12 scan |
+| [02.normalize_ihh12_scores.sh](02.normalize_ihh12_scores.sh) | Normalization |
+
+## Availability
+
+The listed scripts calculate individual statistics. Final regional aggregation, candidate membership and FDR require the separate calibration inputs and procedures.
+
+Source: revised manuscript, response and supplementary information (28 November 2026); [study resources and access](../../../README.md#data-access).

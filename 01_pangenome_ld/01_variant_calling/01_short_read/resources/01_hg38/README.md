@@ -1,5 +1,5 @@
-# GRCh38 variant resources
+# GRCh38 training resources
 
-Provide GRCh38-compatible known-site and truth VCFs for BQSR and VQSR, with tabix indexes and chromosome names matching the alignment FASTA. Record their paths in `../../config/hg38.config`.
+Supply GRCh38-matched known sites and VQSR training VCFs. Their contig names and reference alleles must match the alignment reference. No training VCFs are bundled.
 
-These resources support the GRCh38 comparison branch. CHM13-native analyses require their own coordinate-matched resources rather than reusing GRCh38 files directly.
+See the [calling workflow](../../README.md) for study versions and parameters.

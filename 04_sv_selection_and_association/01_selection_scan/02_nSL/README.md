@@ -1,7 +1,29 @@
-# nSL diagnostic scan
+# Historical nSL diagnostic
 
-nSL was evaluated during development of the SV-centered selection scan. Its neutral discovery counts did not support retaining nSL-only candidates, so it is excluded from the final four-statistic set of 378 SVs.
+Statistic-specific entry for the [SV selection scan](../README.md).
 
-The supplied scripts prepare CHA inputs, calculate nSL with selscan and normalize scores across autosomes. Inputs are phased variants and the appropriate sample set; outputs are raw/normalized scores and window diagnostics.
+## Inputs and study settings
 
-Retain these results for method checking and historical comparisons. Final candidate support uses PBS, XP-EHH, XP-nSL and iHH12, as described in [demographic calibration](../../03_demographic_calibration/README.md).
+Use the polarized biallelic MAF ≥0.05 scan inputs, study population order, mask and software versions in the parent README. Edit input/output paths in the existing scripts.
+
+## Analysis
+
+The original scan included nSL within CHA. It was removed from the final four-statistic candidate set because of its unfavorable false-discovery calibration. Retain nSL outputs only for historical comparisons, QQ/FDR diagnostics and the supplementary rescreen; nSL-only support cannot nominate a final candidate.
+
+## Outputs
+
+Raw/normalized scores for the downstream observed-tail and demographic-calibration steps.
+
+## Available files
+
+| Entry | Role |
+| --- | --- |
+| [00.prep_input_vcf.sh](00.prep_input_vcf.sh) | Population inputs |
+| [01.run_nsl_selection_scan.sh](01.run_nsl_selection_scan.sh) | Historical scan |
+| [02.normalize_nsl_scores.sh](02.normalize_nsl_scores.sh) | Normalization |
+
+## Availability
+
+The listed scripts calculate individual statistics. Final regional aggregation, candidate membership and FDR require the separate calibration inputs and procedures.
+
+Source: revised manuscript, response and supplementary information (28 November 2026); [study resources and access](../../../README.md#data-access).

@@ -1,7 +1,36 @@
-# SV-centered selection scans
+# Four-statistic SV selection scan
 
-The discovery scan uses 99 unrelated CHA individuals, 40 OTH and 49 AFR individuals on CHM13 coordinates. Common biallelic SVs are evaluated with PBS, signed XP-EHH, XP-nSL and iHH12 after polarization and stringent accessibility filtering.
+Nominate linked SV candidates using allele-frequency differentiation and haplotype statistics (Fig. 4a–b; Supplementary Tables 14–15).
 
-PBS measures focal-population frequency differentiation. XP statistics compare CHA with AFR; iHH12 summarizes haplotype homozygosity within CHA. Scores and local evidence nominate empirical outliers, followed by demographic calibration. The final 378 candidates require site and regional P <0.05 for the same statistic, with support from at least one of the four statistics.
+## Inputs and study settings
 
-**Inputs:** Prepared phased/polarized VCFs, sample lists and genetic maps. **Outputs:** Site scores, normalized haplotype statistics and regional score summaries for [calibration](../03_demographic_calibration/README.md). nSL scripts remain for diagnostics but do not contribute to the final candidates. Native plotting/window summaries are distinct from the final leave-focal-out regional calibration.
+Assembly discovery uses CHA/OTH/AFR = 99/40/49 diploid individuals. PBS population order is CHA, OTH, AFR; XP statistics compare CHA with AFR; iHH12 is within CHA. Use polarized biallelic variants with MAF ≥0.05 and the stringent selection mask. selscan is v2.0.0 and norm is v1.3.0.
+
+## Analysis
+
+The final discovery set uses **PBS, XP-EHH, XP-nSL and iHH12**. Signed positive XP scores support CHA. nSL is retained only as a historical/diagnostic analysis.
+
+Nominate observed outliers using the upper tails of focal-site and regional statistics. Regional PBS is the maximum from overlapping 100-SNP windows with 50-SNP steps. For haplotype statistics, regional evidence is the fraction of markers with normalized score ≥2 in the same non-overlapping 100-kb interval after removing the focal SV, requiring at least ten remaining markers. These scan markers can include SNPs and SVs.
+
+Calibrate site and region scores separately under the demographic model. Candidate support requires both demographic P values <0.05 for the same statistic. The formal 378-SV list is the union of four-statistic support; 120 SVs have support from at least two statistics. Mean-score Manhattan tracks are visualizations and do not replace the regional-tail-fraction test.
+
+## Outputs
+
+Site/window scores and per-statistic empirical probabilities, followed by final support labels and candidate IDs. Candidate filtering and plug-in FDR are documented in the demographic-calibration directory.
+
+## Available files
+
+| Entry | Role |
+| --- | --- |
+| [01_PBS/README.md](01_PBS/README.md) | Site and window PBS |
+| [03_iHH12/README.md](03_iHH12/README.md) | Within-CHA haplotype homozygosity |
+| [04_XP-nSL/README.md](04_XP-nSL/README.md) | Cross-population XP-nSL |
+| [05_XP-EHH/README.md](05_XP-EHH/README.md) | Cross-population XP-EHH |
+| [02_nSL/README.md](02_nSL/README.md) | Historical nSL diagnostic |
+| [../03_demographic_calibration/README.md](../03_demographic_calibration/README.md) | Neutral simulation, calibration and FDR |
+
+## Availability
+
+Individual statistic scripts are included. The supplementary observed-data rescreen is distinct from an end-to-end reconstruction of the frozen final 378-SV list; see the calibration README.
+
+Source: revised manuscript, response and supplementary information (28 November 2026); [study resources and access](../../README.md#data-access).

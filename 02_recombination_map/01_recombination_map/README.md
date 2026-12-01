@@ -1,11 +1,34 @@
-# 01_recombination_map
+# CHA recombination-map inference
 
-Build a fine-scale recombination map for the CHA cohort from the pangenome VCF.
+Infer paired assembly-derived and short-read recombination maps for 99 unrelated APGp1-CHA individuals (Fig. 2a; Supplementary Fig. 11).
 
-## Scripts
+## Inputs and study settings
 
-- `01_smcpp.sh` — prepare per-chromosome SMC++ inputs from the VCFs and run SMC++ to estimate demographic history.
-- `02_pyrho_maketable.sh` — build the pyrho two-locus likelihood lookup table using the SMC++ size history.
-- `03_pyrho_hyperparam.sh` — run `pyrho hyperparam` to choose the `bpen`/`w` hyperparameters for the optimize step.
-- `04_pyrho_optimize.sh` — run `pyrho optimize` on each chromosome to produce the final recombination map.
+Use autosomal biallelic SNPs on CHM13v2.0 and the same CHA sample subset. SMC++ v1.15.2 estimates demographic history from 100 to 500,000 generations with mutation rate 1.25 × 10⁻⁸; gaps exceeding 100 kb without called variants are treated as missing.
 
+## Analysis
+
+Build Pyrho likelihood tables using the Moran approximation at 300 haplotypes, then downsample to 198. Infer maps in unphased diploid mode with block penalty 35 and a window of 60 SNP markers. The window is defined by marker count, not a fixed number of bases.
+
+## Outputs
+
+Per-chromosome population-level recombination estimates and logs for each callset.
+
+## Available files
+
+| Entry | Role |
+| --- | --- |
+| [01_smcpp.sh](01_smcpp.sh) | SMC++ input and demographic history |
+| [02_pyrho_maketable.sh](02_pyrho_maketable.sh) | Likelihood table |
+| [03_pyrho_hyperparam.sh](03_pyrho_hyperparam.sh) | Hyperparameter evaluation |
+| [04_pyrho_optimize.sh](04_pyrho_optimize.sh) | Map inference |
+
+## Availability
+
+The entries above contain the available implementation. Set local paths and supply the study inputs before running; large genomic inputs are external resources.
+
+## Interpretation
+
+Because inference uses unphased mode, the expanded assembly SNP callset contributes directly to the maps; these estimates do not demonstrate a direct benefit from assembly phasing or provide individual crossover maps.
+
+Source: revised manuscript, response and supplementary information (28 November 2026); [study resources and access](../../README.md#data-access).

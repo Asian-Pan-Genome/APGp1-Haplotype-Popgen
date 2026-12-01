@@ -1,14 +1,12 @@
-# 03_recombination_landscape_analysis
+# Recombination-landscape comparisons
 
-Downstream analyses of CHA recombination landscapes.
+The existing numbered notebooks contain earlier analysis steps. The analysis pages below document the revised methods and identify where a finalized study-specific implementation is absent.
 
-## Notebooks
-
-- `01_correlation.ipynb` — Spearman correlation of recombination rates across populations (CHA vs CHB/CHS/etc.) across different scales.
-- `02_hotspot_overlap.ipynb` — identify recombination hotspots per population and compute pairwise hotpost overlap.
-- `03_prdm_hotspot_enrichment.ipynb` — test enrichment of PRDM9 binding motifs (Concensus / B-allele-preferred) in recombination hotspots.
-- `04_sd_divergence.ipynb` — analyze recombination rate difference between pairs of segmental duplication.
-- `05_inversion.ipynb` — characterize recombination suppression in common inversions in CHA.
-- `06_inversion_recombination_controlled.ipynb` — compare recombination inside common inversions with random, feature-matched and flanking control windows; PCA of individuals by inversion genotype.
-- `07_sd_analysis_controlled.ipynb` — partial Spearman correlation of recombination rates between SD copies (controlling for length and divergence), with whole-family bootstrap CIs and genomic-reference P values.
-
+| Workflow | Contents |
+| --- | --- |
+| [map_comparison/README.md](map_comparison/README.md) | Map consistency, hotspot overlap and motif enrichment |
+| [sd_cluster_aware/README.md](sd_cluster_aware/README.md) | Cluster bootstrap and structured genomic translations |
+| [inversion_controls/README.md](inversion_controls/README.md) | Covariate-matched and local-flank controls |
+| [inversion_stratification/README.md](inversion_stratification/README.md) | Recurrent versus non-recurrent sensitivity |
+| [04_sd_divergence.ipynb](04_sd_divergence.ipynb) | Earlier SD copy comparison |
+| [07_sd_analysis_controlled.ipynb](07_sd_analysis_controlled.ipynb) | Existing controlled SD notebook |

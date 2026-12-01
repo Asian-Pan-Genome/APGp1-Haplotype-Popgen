@@ -1,7 +1,27 @@
-# Comparison with gnomAD SVs
+# Representation-aware gnomAD SV matching
 
-This workflow measures representation of the final candidate SVs in [gnomAD v4.1](https://gnomad-public-us-east-1.s3.amazonaws.com/release/4.1/genome_sv/gnomad.v4.1.sv.sites.vcf.gz). Lift the CHM13 candidates to GRCh38, benchmark against the SV catalog with Truvari, and repeat with reference/alternative alleles swapped to account for reference-dependent representation.
+Determine whether final candidate SVs are represented in gnomAD SV v4.1 (Fig. 4b; Supplementary Table 14).
 
-**Inputs:** The final candidate VCF, CHM13-to-GRCh38 chain, reference FASTAs and gnomAD SV VCF. **Outputs:** Direct/swapped matching results and candidate-level presence/absence annotations from `sv_crossmap_and_benchmark_GnomAD.sh`.
+## Inputs and study settings
 
-The paper reports 209 of 378 candidates absent from gnomAD. Review unmatched records and retain allele/ID provenance before summarizing absence. Database representation and the matched-short-read [genotypability analysis](../../05_candidate_genotypability/README.md) measure different properties.
+Use the final 378 sequence-resolved SVs, CHM13v2.0→GRCh38 chain, GRCh38 FASTA and gnomAD v4.1 SV sites. The study uses CrossMap v0.7.3 and Truvari v5.4.0 for this comparison.
+
+## Analysis
+
+Lift and benchmark original records, then swap REF/ALT and repeat the liftover/comparison to accommodate reference-dependent representations. Combine evidence by original candidate ID and manually inspect unmatched calls. Record failed liftover separately from a tested absence.
+
+## Outputs
+
+Per-candidate original/swapped matching evidence and final present/absent annotation. The manuscript reports 209/378 candidates absent from gnomAD.
+
+## Available files
+
+| Entry | Role |
+| --- | --- |
+| [sv_crossmap_and_benchmark_GnomAD.sh](sv_crossmap_and_benchmark_GnomAD.sh) | Existing liftover and dual-representation benchmark |
+
+## Availability
+
+Run the existing script with chain, GRCh38 FASTA, final candidate VCF and gnomAD VCF as its four positional arguments. The script’s example filename containing 511 is historical; supply the final378 input. Final manual adjudication remains a separate step.
+
+Source: revised manuscript, response and supplementary information (28 November 2026); [study resources and access](../../../README.md#data-access).

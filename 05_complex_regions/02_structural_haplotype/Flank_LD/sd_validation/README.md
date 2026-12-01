@@ -16,3 +16,7 @@ Rscript draw.R
 ### Flanking LD Analysis
 
 Flanking linkage disequilibrium (LD) analysis is performed following the same procedure described in the [README.md](../README.md), using the provided **Run** examples.
+
+## Revised response analysis
+
+Response Fig. 6 compares SD/SCR overlap and median cross-flank SNP r² for autosomal SDs ≥10 kb. Use the same eligibility rules and 1,000 matched simple-region controls as the SCR median-r² analysis. Keep the target SD interval distinct from the surrounding SCR core and report valid-control counts and unevaluable loci. The included `draw.R` addresses SD/SCR overlap; the shared flanking-LD implementation supplies the linkage calculation.

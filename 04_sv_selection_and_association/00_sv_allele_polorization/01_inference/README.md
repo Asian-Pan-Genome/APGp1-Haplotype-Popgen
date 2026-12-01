@@ -1,7 +1,3 @@
-# SV ancestral-state inference
+# Ancestral SV sequence comparison
 
-These helpers support sequence-based comparison of human SV alleles with ape outgroups. Start from uniquely mapped 5-kb flanks and prepared human reference/alternative and chimpanzee, bonobo and gorilla sequences.
-
-Align the sequences with MUSCLE and compare allele identities in the homologous interval. The study requires a high-identity allele (>80%) and low identity for the other allele (<20%) within an informative outgroup, followed by concordant ancestry across at least two outgroups.
-
-`alelle_getter.py`, `idcheck.py` and `stat_via_muscle.py` support the prepared-sequence/identifier/alignment stages. Outputs are allele comparisons and ancestry assignments. Outgroup mapping and reference resources must be prepared separately; unresolved variants remain indeterminate.
+`alelle_getter.py`, `idcheck.py` and `stat_via_muscle.py` support reference/alternative sequence extraction, paired-flank mapping checks and ape–human alignment comparisons. See the [parent procedure](../README.md) for inputs, commands and external sequence-extraction dependencies. Preserve exact SV IDs and the source reference when transferring ancestral-state assignments to selection inputs.
