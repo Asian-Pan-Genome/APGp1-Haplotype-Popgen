@@ -1,6 +1,6 @@
 # DoLoReS scan for long-persisting clades
 
-Relate ARGs built from the long-read assembly (LR) and short-read (SR) SNP calls of 97 CHA individuals (194 haplotypes), scanned with DoLoReS (Ignatieva et al. 2025, *Mol. Biol. Evol.* 42:msaf190) for clades that persist along the genome for longer than their branch length and the local recombination rate allow. Significant regions are then intersected with SCRs and common inversions.
+Relate ARGs built from the long-read assembly (LR) and short-read (SR) SNP calls of 97 unrelated APGp1-CHA individuals (194 haplotypes), scanned with DoLoReS (Ignatieva et al. 2025, *Mol. Biol. Evol.* 42:msaf190) for clades that persist along the genome for longer than their branch length and the local recombination rate allow. Significant regions are then intersected with SCRs and common inversions.
 
 ## Scripts (in run order)
 
