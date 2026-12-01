@@ -94,7 +94,7 @@ The table lists **script defaults**; the example overrides several of them.
 
 ### Outputs
 
-For `--output-prefix results/block_ld`:
+For `--output-prefix ${region}_ld`:
 
 | Suffix | Contents |
 | --- | --- |
