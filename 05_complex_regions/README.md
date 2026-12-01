@@ -135,8 +135,7 @@ Simple repeats were annotated using `TRF` with parameters:
 
 Repeats satisfying:
 
-- ≥80% identity
-- >600 bp length
+- ≥70% identity
 
 were masked before decomposition.
 
