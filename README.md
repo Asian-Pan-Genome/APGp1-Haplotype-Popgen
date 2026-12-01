@@ -53,6 +53,3 @@ Navigation:
 
 For questions or issues, please contact the corresponding author or open an issue on the GitHub repository.
 
-<!-- directory-scaffold:start -->
-
-<!-- directory-scaffold:end -->
