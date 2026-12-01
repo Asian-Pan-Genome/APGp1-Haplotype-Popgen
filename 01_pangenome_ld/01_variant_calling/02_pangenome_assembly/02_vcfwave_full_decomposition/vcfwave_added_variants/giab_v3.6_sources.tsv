@@ -1,0 +1,7 @@
+relative_path	md5	url
+CHM13@all/Union/CHM13_notinalldifficultregions.bed.gz	7682899cff147e35b77b3446e64f0993	https://ftp-trace.ncbi.nlm.nih.gov/ReferenceSamples/giab/release/genome-stratifications/v3.6/CHM13@all/Union/CHM13_notinalldifficultregions.bed.gz
+CHM13@all/Union/CHM13_alldifficultregions.bed.gz	61a798ac5149a9372a143be848938b23	https://ftp-trace.ncbi.nlm.nih.gov/ReferenceSamples/giab/release/genome-stratifications/v3.6/CHM13@all/Union/CHM13_alldifficultregions.bed.gz
+CHM13@all/LowComplexity/CHM13_AllTandemRepeats.bed.gz	70be8caec218f3e7b0015b0da54b0c1a	https://ftp-trace.ncbi.nlm.nih.gov/ReferenceSamples/giab/release/genome-stratifications/v3.6/CHM13@all/LowComplexity/CHM13_AllTandemRepeats.bed.gz
+CHM13@all/LowComplexity/CHM13_AllHomopolymers_ge7bp_imperfectge11bp_slop5.bed.gz	9e9cf0200f9e101d5647e6147dfc89d5	https://ftp-trace.ncbi.nlm.nih.gov/ReferenceSamples/giab/release/genome-stratifications/v3.6/CHM13@all/LowComplexity/CHM13_AllHomopolymers_ge7bp_imperfectge11bp_slop5.bed.gz
+CHM13@all/Mappability/CHM13_lowmappabilityall.bed.gz	c6222caeb935450edac098886249a4ef	https://ftp-trace.ncbi.nlm.nih.gov/ReferenceSamples/giab/release/genome-stratifications/v3.6/CHM13@all/Mappability/CHM13_lowmappabilityall.bed.gz
+CHM13@all/SegmentalDuplications/CHM13_segdups.bed.gz	d9bd8c50cf96cd6dcb506116d32a658d	https://ftp-trace.ncbi.nlm.nih.gov/ReferenceSamples/giab/release/genome-stratifications/v3.6/CHM13@all/SegmentalDuplications/CHM13_segdups.bed.gz
