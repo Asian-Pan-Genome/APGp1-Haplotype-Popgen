@@ -20,8 +20,6 @@ remapping, repeat-aware processing, multiple alignment, and overlap reconciliati
 - [Outputs and logs](#outputs-and-logs)
 - [Restarting and resuming](#restarting-and-resuming)
 - [Optional short-bundle filtering](#optional-short-bundle-filtering)
-- [Other workflows](#other-workflows)
-- [Validation](#validation)
 
 ## Requirements
 
