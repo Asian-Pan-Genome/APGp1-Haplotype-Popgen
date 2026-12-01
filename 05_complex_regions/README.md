@@ -7,8 +7,10 @@ This directory contains workflows for graph-based stratification of structurally
 ```text
 05_complex_regions/
 ├── 01_SCRs/                  # SCR identification and linkage analyses
-├── 02_structural_haplotype/  # Structural haplotype construction and refinement
+├── 02_structural_haplotype/  # Structural Haplotype Construction and Refinement, and LD Analysis
 └── 03_dolores/               # DoLoReS scan for long-persisting ARG clades
+└── 03_gene_conversion/       # Gene conversion analysis of SCR
+└── 04_locus_case_studies/    # SCR case study
 ```
 
 ---
