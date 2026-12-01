@@ -15,4 +15,4 @@ Rscript draw.R
 
 ### Flanking LD Analysis
 
-Flanking linkage disequilibrium (LD) analysis is performed following the same procedure described in the [05_complex_regions/02_structural_haplotype/Flank_LD/README.md](../README.md), using the provided run examples.
+Flanking linkage disequilibrium (LD) analysis is performed following the same procedure described in the [README.md](../README.md), using the provided run examples.
