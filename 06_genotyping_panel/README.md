@@ -217,3 +217,16 @@ Main tools used in this workflow:
 - `minigraph-cactus`
 - `bcftools`
 - `SVR-based genotype filtering`
+
+<!-- directory-scaffold:start -->
+## Directory navigation
+
+Revision task IDs: `T049`, `T050`, `T051`, `T052`, `T053`, `T054`.
+
+- [00_panel_design/](00_panel_design/README.md)
+- [01_pangenie/](01_pangenie/README.md)
+- [02_locityper/](02_locityper/README.md)
+- [Parent directory](../README.md)
+- [Directory and task index](../docs/DIRECTORY_STRUCTURE.md)
+
+<!-- directory-scaffold:end -->
