@@ -1,4 +1,6 @@
 **Some scripts were borrowed from [Locityper](https://github.com/tprodanov/locityper/tree/main/extra).**
+
+See [revision analysis](revision_analysis/README.md) for the updated locus classification, classification reproducibility, and controlled-panel analyses. The commands below document the original workflow.
 # Requirements
 - jellyfish
 - locityper
