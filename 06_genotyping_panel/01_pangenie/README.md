@@ -1,5 +1,7 @@
 **This pipeline was borrowed from [Ebler](https://github.com/eblerjana/hgsvc3/tree/main/experiments/genotyping), please visit this repo for associated scripts.**
 
+The revision's [controlled reference-panel comparisons](controlled_panels/README.md) have a separate evaluation and plotting workflow.
+
 
 # Requirments
 - Pangenie
