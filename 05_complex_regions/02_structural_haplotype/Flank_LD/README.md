@@ -1,6 +1,6 @@
 # Flanking linkage disequilibrium analysis
 
-These two scripts compare LD between the regions flanking a target SCR
+The scripts compare LD between the regions flanking a target SCR
 with LD in matched genomic backgrounds.
 ## Contents
 
