@@ -11,7 +11,7 @@ All genomic coordinates in input and output tables are **0-based, half-open**.
 
 - Python 3.9 or later
 - [minimap2](https://github.com/lh3/minimap2)
-- [rustybam](https://github.com/vollgerlab/rustybam), or an executable named `rb`
+- [rustybam](https://github.com/vollgerlab/rustybam)
 
 Optional plotting requires R with the Bioconductor packages `karyoploteR`,
 `GenomicRanges`, and `IRanges`.
@@ -181,15 +181,6 @@ chromosome; individual events are not collapsed. Use `--color-by sample` or
 `--color-by haplotype` for alternative color schemes. A BED file can be used
 without a `.fai` file. See the script help for layout, transparency, strand,
 and output-format options.
-
-## Intermediate-file cleanup
-
-Disposable FASTA/PAF files and generated `.mmi` indexes are removed as soon as
-their stage is complete. Final result tables and the files required for variant
-analysis are retained. Use `--keep-intermediates` to preserve all intermediates
-for debugging or a full audit trail. Files removed by cleanup are recorded in
-`cleanup.log.tsv`; a failed run leaves files from unfinished stages available
-for diagnosis.
 
 ## Method reference
 
