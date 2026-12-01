@@ -1,0 +1,23 @@
+#!/usr/bin/env bash
+set -euo pipefail
+SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
+export PIPELINE_DIR="${SCRIPT_DIR}"
+source "${SCRIPT_DIR}/00.config.sh"
+command -v sbatch >/dev/null || { echo "ERROR: cmd requires Slurm sbatch" >&2; exit 1; }
+bash "${SCRIPT_DIR}/00.setup_samples.sh"
+
+# afterok waits for successful completion of every task in the preceding array.
+submit(){
+  local label="$1"; shift
+  sbatch --parsable --chdir="${SCRIPT_DIR}" \
+    --output="${WORK}/log/${label}.%A_%a.o" \
+    --error="${WORK}/log/${label}.%A_%a.e" "$@"
+}
+target_job=$(submit 01.targets "${SCRIPT_DIR}/01.prepare_targets.sh")
+target_job="${target_job%%;*}"
+validation_job=$(submit 02.validate --dependency="afterok:${target_job}" "${SCRIPT_DIR}/02.validate_sample.sh")
+validation_job="${validation_job%%;*}"
+summary_job=$(submit 03.summary --dependency="afterok:${validation_job}" "${SCRIPT_DIR}/03.summarize.sh")
+category_job=$(submit 04.sample_category --dependency="afterok:${validation_job}" "${SCRIPT_DIR}/04.private_sample_stratified.sh")
+printf 'targets=%s\nvalidation=%s\nsummary=%s\nsample_category=%s\n' \
+  "$target_job" "$validation_job" "$summary_job" "$category_job"
