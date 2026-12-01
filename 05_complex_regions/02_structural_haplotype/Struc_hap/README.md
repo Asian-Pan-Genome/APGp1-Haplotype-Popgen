@@ -395,13 +395,3 @@ union. The default permits at most 5% of sequences below 95% coverage. Filtering
 is a sequential single pass, not automatic iteration to convergence. It writes
 a BED and decision audits; it does not alter the consensus FASTA.
 
-<!-- directory-scaffold:start -->
-## Directory navigation
-
-Revision task IDs: `T038`.
-
-- [scripts/](scripts/README.md)
-- [Parent directory](../README.md)
-- [Directory and task index](../../../docs/DIRECTORY_STRUCTURE.md)
-
-<!-- directory-scaffold:end -->

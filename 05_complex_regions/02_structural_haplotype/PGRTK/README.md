@@ -29,10 +29,3 @@ pgrtk.sh ${complex}.mask 17 10 8 8
 ```
 Finally, ```best_hap_getter.sh``` is used to obtain the final haplotype structure of this complex region.
 
-<!-- directory-scaffold:start -->
-## Directory navigation
-
-- [Parent directory](../README.md)
-- [Directory and task index](../../../docs/DIRECTORY_STRUCTURE.md)
-
-<!-- directory-scaffold:end -->

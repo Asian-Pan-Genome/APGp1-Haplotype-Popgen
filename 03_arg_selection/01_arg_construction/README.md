@@ -9,13 +9,3 @@ Contents:
 * `run_singer_convert.py`, `singer.sh`: Creating SINGER-based ARGs
 * `intersect_sites.md`: Description of commands to create dataset of intersecting sites between the assembly and short-read data
 
-<!-- directory-scaffold:start -->
-## Directory navigation
-
-Revision task IDs: `T020`.
-
-- [config/](config/README.md)
-- [Parent directory](../README.md)
-- [Directory and task index](../../docs/DIRECTORY_STRUCTURE.md)
-
-<!-- directory-scaffold:end -->

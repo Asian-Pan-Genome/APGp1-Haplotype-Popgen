@@ -212,18 +212,3 @@ Genome-wide and phenome-wide association analyses were performed using UK Bioban
 
 If you use this repository, please cite the corresponding study and the original software packages referenced above.
 
-<!-- directory-scaffold:start -->
-## Directory navigation
-
-Revision task IDs: `T002`, `T025`, `T026`, `T027`, `T028`, `T029`, `T030`, `T031`, `T032`, `T033`, `T034`, `T035`, `T036`.
-
-- [00_sv_allele_polorization/](00_sv_allele_polorization/README.md)
-- [01_selection_scan/](01_selection_scan/README.md)
-- [02_functional_relevance/](02_functional_relevance/README.md)
-- [03_demographic_calibration/](03_demographic_calibration/README.md)
-- [04_independent_replication/](04_independent_replication/README.md)
-- [05_candidate_genotypability/](05_candidate_genotypability/README.md)
-- [Parent directory](../README.md)
-- [Directory and task index](../docs/DIRECTORY_STRUCTURE.md)
-
-<!-- directory-scaffold:end -->
