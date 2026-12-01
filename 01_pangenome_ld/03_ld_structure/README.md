@@ -262,3 +262,16 @@ If you use this repository, please cite:
 ```text
 [Manuscript information to be added after publication]
 ```
+
+<!-- directory-scaffold:start -->
+## Directory navigation
+
+Revision task IDs: `T012`, `T013`.
+
+- [01_ld_decay/](01_ld_decay/README.md)
+- [02_haploblock/](02_haploblock/README.md)
+- [03_sv_centric_linkage/](03_sv_centric_linkage/README.md)
+- [Parent directory](../README.md)
+- [Directory and task index](../../docs/DIRECTORY_STRUCTURE.md)
+
+<!-- directory-scaffold:end -->

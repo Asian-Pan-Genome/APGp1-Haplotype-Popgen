@@ -18,3 +18,11 @@ SLURM scripts; paths are placeholders (`/path/to/...`) to set for your cluster.
 ## Notebook
 
 - `dolores_significant_hits.ipynb` — clade filtering, significant clades and regions (Table 1), genome-wide p-values (Fig. 1) and the HLA class II hit (Fig. 2).
+
+<!-- directory-scaffold:start -->
+## Directory navigation
+
+- [Parent directory](../README.md)
+- [Directory and task index](../../docs/DIRECTORY_STRUCTURE.md)
+
+<!-- directory-scaffold:end -->

@@ -169,3 +169,14 @@ python3 median_flanking_r2.py \
 Empirical P values may be `NA` if the target flanks are shorter than requested,
 too few valid backgrounds are available, or background flanks fail the applicable
 completeness requirement. Check `status` and `valid_backgrounds` for details.
+
+<!-- directory-scaffold:start -->
+## Directory navigation
+
+Revision task IDs: `T040`, `T041`, `T042`.
+
+- [sd_validation/](sd_validation/README.md)
+- [Parent directory](../README.md)
+- [Directory and task index](../../../docs/DIRECTORY_STRUCTURE.md)
+
+<!-- directory-scaffold:end -->

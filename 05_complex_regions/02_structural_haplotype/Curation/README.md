@@ -33,3 +33,11 @@ bedtools coverage -a <(awk 'OFS="\t" {print $1,0,$2}' /share/home/zhanglab/user/
 We check the ```sample.cov``` file for the bundle coverage of each sample and ```decom.sim.paf``` for truncated bundles. We repeatedly generate the CHM13 decomposition file ```chm13.seg.bed``` and perform the above process until:
 - (i) no more than five haplotypes showed a truncated alignment for any bundle, and 
 - (ii) no more than five haplotypes exhibited <95% coverage
+
+<!-- directory-scaffold:start -->
+## Directory navigation
+
+- [Parent directory](../README.md)
+- [Directory and task index](../../../docs/DIRECTORY_STRUCTURE.md)
+
+<!-- directory-scaffold:end -->

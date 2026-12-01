@@ -304,3 +304,17 @@ scripts/motif_decay/
 - Ebert P et al. 2021.
 
 ---
+
+<!-- directory-scaffold:start -->
+## Directory navigation
+
+Revision task IDs: `T014`, `T015`, `T016`, `T017`, `T018`, `T019`.
+
+- [01_recombination_map/](01_recombination_map/README.md)
+- [02_prdm9_genotyping/](02_prdm9_genotyping/README.md)
+- [03_recombination_landscape_analysis/](03_recombination_landscape_analysis/README.md)
+- [04_B_allele_rate/](04_B_allele_rate/README.md)
+- [Parent directory](../README.md)
+- [Directory and task index](../docs/DIRECTORY_STRUCTURE.md)
+
+<!-- directory-scaffold:end -->
