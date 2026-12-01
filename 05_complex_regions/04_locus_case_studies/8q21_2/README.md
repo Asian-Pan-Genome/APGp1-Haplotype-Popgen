@@ -1,5 +1,5 @@
 # 8q21.2 locus
-
+Characterization of repeat architecture and strand orientation at the 8q21.2 VNTR locus, including comparative analysis of repeat motifs across human and ape genomes. DNA methylation patterns are also analyzed and compared between the 8q21.2 VNTR locus and centromeric regions.  
 The following files are provided for repeat architecture characterization and methylation analysis:
 
 - `motif.fa`: VNTR repeat motif identified in humans.
