@@ -28,7 +28,7 @@ Navigation:
   + [CHM13v2.0](https://s3-us-west-2.amazonaws.com/human-pangenomics/T2T/CHM13/assemblies/analysis_set/chm13v2.0.fa.gz)
   + [CN1v1.0](https://genome.zju.edu.cn/Downloads)
   + [HG002](https://github.com/marbl/HG002)
-  + [APGp1 assemblies](https://ngdc.cncb.ac.cn/bioproject/browse/PRJCA030428) (NOTE: Access to the APGp1 assemblies is restricted to protect participant confidentiality. For details, see the [APGp1 repository](https://github.com/Asian-Pan-Genome/).)
+  + [APGp1 assemblies](https://ngdc.cncb.ac.cn/bioproject/browse/PRJCA030428) (NOTE: Access to the APGp1 assemblies is publicly available, whereas access to the raw data is restricted to protect participant confidentiality. For details, see the [APGp1 repository](https://github.com/Asian-Pan-Genome/).)
   + [HPRCy1 assemblies](https://data.humanpangenome.org/assemblies)
   + [HGSVC3 assemblies](https://ftp.1000genomes.ebi.ac.uk/vol1/ftp/data_collections/HGSVC3/working/)
   + [APGp1 + HPRCy1 + HGSVC3 pangenome graph](https://genome.zju.edu.cn/APG/Resources#graphs)
@@ -44,9 +44,10 @@ Navigation:
   + [QTL sites of GTEx v10](https://www.gtexportal.org/home/downloads/adult-gtex/qtl)
   + [GWAS catalog](https://www.ebi.ac.uk/gwas/docs/file-downloads)
   + [Regulatory elements annotation](https://downloads.wenglab.org/GRCh38-cCREs.Lifted-hs1.bed)
+  + [The 1000 Chinese Pangenome (1KCP) peripheral blood eQTLs](https://yanglab.westlake.edu.cn/1kcp/eqtls) or [download all summary here](https://yanglab.westlake.edu.cn/1kcp/download)
 
+- NGS BAM files for genotyping: [1,273 selected 1kGP & HGDP sample list](https://github.com/Asian-Pan-Genome/APGp1-Haplotype-Popgen/tree/main/06_genotyping_panel)
 
-- NGS BAM files for genotyping: [sample list](https://github.com/Asian-Pan-Genome/APGp1-Haplotype-Popgen/tree/main/06_genotyping_panel)
 
 
 ## Contact
