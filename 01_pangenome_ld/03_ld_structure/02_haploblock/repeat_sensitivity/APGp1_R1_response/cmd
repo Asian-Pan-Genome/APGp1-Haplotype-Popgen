@@ -1,0 +1,51 @@
+#!/usr/bin/env bash
+# Run one phase at a time; phases are synchronous, replacing cluster-only sbatch.
+set -euo pipefail
+SCRIPT_DIR=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)
+BC_CONDITION=APGp1_R1_response
+source "${SCRIPT_DIR}/../common.sh"
+stage=${1:-}
+[[ $# -gt 0 ]] || { echo "Usage: bash cmd prepare|blocks|marker-counts [chr1 ... chr22]" >&2; exit 2; }
+shift
+if [[ $# -eq 0 ]]; then
+    chromosomes=()
+    for ((n=1; n<=22; n++)); do chromosomes+=("chr${n}"); done
+else
+    chromosomes=("$@")
+fi
+for chr in "${chromosomes[@]}"; do bc_chr "${chr}"; done
+case "${stage}" in
+    prepare)
+        for chr in "${chromosomes[@]}"; do
+            bash "${SCRIPT_DIR}/00.plink.sh" "${chr}"
+            while IFS=$'\t' read -r variant label; do
+                bash "${SCRIPT_DIR}/00.plink.all.sh" "${chr}" "${variant}"
+            done < <(bc_pairs)
+        done
+        ;;
+    blocks)
+        for chr in "${chromosomes[@]}"; do
+            bash "${SCRIPT_DIR}/01.plink_hapblock.sh" "${chr}" snp
+            while IFS=$'\t' read -r variant label; do
+                bash "${SCRIPT_DIR}/01.plink_hapblock.all.sh" "${chr}" "${variant}" "${label}"
+            done < <(bc_pairs)
+        done
+        ;;
+    marker-counts)
+        # Preserve the separate MAF=0.05 preparation branch used for Fig.8d counts.
+        mkdir -p "${OUTPUT_ROOT}/${BC_CONDITION}"
+        counts="${OUTPUT_ROOT}/${BC_CONDITION}/marker_counts.maf5.tsv"
+        : > "${counts}"
+        for chr in "${chromosomes[@]}"; do
+            bash "${SCRIPT_DIR}/00.plink.maf5.sh" "${chr}"
+            while IFS=$'\t' read -r variant label; do
+                bash "${SCRIPT_DIR}/00.plink.all.maf5.sh" "${chr}" "${variant}"
+            done < <(bc_pairs)
+            for bim in "${BC_BLOCK_ROOT}/${chr}/maf5/"*.qc_passed.bim; do
+                bc_file "${bim}"
+                printf '%s\t%s\t%s\n' "${chr}" "$(basename "${bim}")" "$(wc -l < "${bim}" | tr -d '[:space:]')" >> "${counts}"
+            done
+        done
+        ;;
+    *) echo "Unknown phase: ${stage}" >&2; exit 2 ;;
+esac

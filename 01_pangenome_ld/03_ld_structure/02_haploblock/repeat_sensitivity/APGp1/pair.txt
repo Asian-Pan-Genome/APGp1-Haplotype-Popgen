@@ -1,0 +1,4 @@
+SNPs_INDELs	snp_indel
+SNPs_INDELs_SVs	snp_indel_sv
+SNPs_INDELs_MNPs	snp_indel_mnp
+ALLs	all
