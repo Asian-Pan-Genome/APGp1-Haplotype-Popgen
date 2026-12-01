@@ -15,4 +15,4 @@ Rscript draw.R
 
 ### Flanking LD Analysis
 
-Flanking linkage disequilibrium (LD) analysis is performed following the same procedure described in the [README.md](../README.md), using the provided run examples.
+Flanking linkage disequilibrium (LD) analysis is performed following the same procedure described in the [README.md](../README.md), using the provided **Run** examples.
