@@ -1,13 +1,11 @@
 # Frozen assembly demographic model
 
-This model describes the demographic history of CHA, OTH and AFR in the assembly-derived panel. PBS and haplotype-based simulations share it to generate neutral expectations for the selection analysis.
+PBS and haplotype-based assembly simulations share this fitted CHA/OTH/AFR model. Use the supplied values when reproducing the study; the PBS module retains the fitting workflow for provenance.
 
-| File | Use |
+| File | Purpose |
 | --- | --- |
-| `best_fit.yaml` | Demes model used as input to neutral simulations. |
-| `best_fit.tsv` | Fitted parameters, likelihood and fitting seed. |
+| `best_fit.yaml` | Demes model used by the simulations. |
+| `best_fit.tsv` | Parameters, likelihood and fitting seed. |
 | `all_restarts.tsv` | Recorded fitting run and likelihood. |
 
-Use the supplied model when reproducing the paper. The PBS module retains the model-fitting code for provenance. Times are in generations; the fitted parameter values are preserved as supplied.
-
-The single fitting run recorded here is separate from the ten neutral simulation replicates. The PanGenie CHB/CEU/YRI analysis uses its own demographic model.
+Times are in generations. The single fitting run recorded here is separate from the ten neutral simulation replicates. PanGenie CHB/CEU/YRI analyses use their independent demographic model.

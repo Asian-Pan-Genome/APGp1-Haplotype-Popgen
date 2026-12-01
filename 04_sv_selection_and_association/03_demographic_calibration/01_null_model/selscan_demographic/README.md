@@ -1,9 +1,9 @@
-# Haplotype-statistic demographic simulations
+# Haplotype-statistic neutral simulations
 
-This workflow generates neutral scores for XP-EHH, XP-nSL, nSL and iHH12. The assembly analysis shares the frozen demographic model used by PBS; the PanGenie CHB/CEU/YRI analysis remains independent.
+Each replicate and chromosome shares one neutral genealogy across the XP and within-population marker families. Marker templates preserve the observed ordering, density and frequency context before selscan scoring and autosome-wide normalization.
 
-Observed phased variants define the marker templates. Each replicate and chromosome shares one simulated genealogy across the XP and within-population marker families. The resulting scores are normalized and merged for downstream calibration. Ten replicates are configured. nSL is retained for diagnostics and is excluded from the paper's final four-statistic candidate set.
+The assembly analysis shares the frozen PBS model; PanGenie CHB/CEU/YRI uses its independent model. Ten replicates are configured. Preserve the complete observed XP templates, including low-focal-MAF markers where present, while using the within-population template appropriate to selscan 2.0.0. nSL is retained for diagnostics and excluded from the final candidate set.
 
-Configure input patterns, observed scores, software paths, environments and the Slurm partition in `config.sh`. Dependencies include Python with numpy, pandas, demes, msprime and stdpopsim; bcftools; selscan 2.0.0 and the matching norm binary; and R/qvalue for historical diagnostics. Run preflight before `submit_all.sh`.
+**Inputs:** Phased marker templates, observed scores, reference lengths and recombination maps. Set paths, binaries, environments and cluster resources in `config.sh`; run preflight before `submit_all.sh`.
 
-Outputs under `WORK` include templates, simulated variants, normalized all-marker/SV scores and neutral score tables. The original window summaries use SNPs only. The later all-marker, leave-focal-out site/region pairing step must be supplied separately for the revised calibration.
+**Outputs:** Simulated variants, normalized all-marker/SV scores and merged neutral tables. Python requires numpy, pandas, demes, msprime and stdpopsim; scoring uses selscan/norm and BCFtools. R/qvalue supports historical diagnostics. Native SNP-only window summaries precede the later all-marker, leave-focal-out pairing required for final calibration; that builder is not included here.

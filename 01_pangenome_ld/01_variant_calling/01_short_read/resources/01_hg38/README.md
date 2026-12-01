@@ -1,6 +1,5 @@
-# 01 hg38
+# GRCh38 variant resources
 
-Existing workflow files retained in their current location; see the parent workflow for context.
+Provide GRCh38-compatible known-site and truth VCFs for BQSR and VQSR, with tabix indexes and chromosome names matching the alignment FASTA. Record their paths in `../../config/hg38.config`.
 
-**Status:** Directory scaffold. Study-specific scripts, input/output definitions and run instructions will be added after the corresponding files are supplied.
-
+These resources support the GRCh38 comparison branch. CHM13-native analyses require their own coordinate-matched resources rather than reusing GRCh38 files directly.
