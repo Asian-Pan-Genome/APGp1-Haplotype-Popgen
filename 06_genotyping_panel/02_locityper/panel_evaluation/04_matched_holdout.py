@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Reviewer 7 sensitivity, uncertainty, and matched held-out validation."""
+"""Sensitivity, uncertainty, and matched held-out validation."""
 
 from __future__ import annotations
 
@@ -29,12 +29,12 @@ from matched_holdout import make_matched_holdout_assignments
 
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(
-        description="Run source- and metric-matched Reviewer 7 robustness analyses.",
+        description="Run source- and metric-matched robustness analyses.",
         formatter_class=argparse.ArgumentDefaultsHelpFormatter,
     )
     parser.add_argument("--workdir", default="work")
     parser.add_argument("--sample-pop", required=True)
-    parser.add_argument("--outdir", default="results/reviewer7_matched")
+    parser.add_argument("--outdir", default="results/matched_holdout")
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--bootstrap", type=int, default=1000)
     return parser.parse_args()
@@ -107,7 +107,7 @@ def main() -> None:
     )
     write_tsv(assignments, outdir / "cohort_assignment.tsv")
     split_summary = (
-        assignments.groupby(["reviewer7_group", "source_group", "population"], observed=True)
+        assignments.groupby(["cohort_group", "source_group", "population"], observed=True)
         .size()
         .rename("n_samples")
         .reset_index()

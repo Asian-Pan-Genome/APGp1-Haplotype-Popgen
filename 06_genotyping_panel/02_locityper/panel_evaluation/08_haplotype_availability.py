@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Summarize the three-replicate Reviewer 6 haplotype-availability benchmark."""
+"""Summarize the three-replicate haplotype-availability benchmark."""
 from __future__ import annotations
 
 import argparse

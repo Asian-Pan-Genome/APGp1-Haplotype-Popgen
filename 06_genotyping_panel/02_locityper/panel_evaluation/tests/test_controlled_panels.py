@@ -2,7 +2,7 @@ from pathlib import Path
 
 import pandas as pd
 
-from reviewer6_core import EvalRun, make_pair_effect, read_eval_run
+from controlled_panel_core import EvalRun, make_pair_effect, read_eval_run
 
 
 def test_historical_filter_and_no_call(tmp_path: Path):

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Source- and metric-matched cohort construction for Reviewer 7."""
+"""Source- and metric-matched cohort construction."""
 
 from __future__ import annotations
 
@@ -108,11 +108,11 @@ def make_matched_holdout_assignments(
     )
 
     assignment = meta[["sample", "population", "source_group"]].copy()
-    assignment["reviewer7_group"] = "not_used"
-    assignment.loc[assignment["sample"].isin(development.eas_samples), "reviewer7_group"] = "development_EAS"
-    assignment.loc[assignment["sample"].isin(development.non_eas_samples), "reviewer7_group"] = "development_non_EAS"
-    assignment.loc[assignment["sample"].isin(validation.eas_samples), "reviewer7_group"] = "validation_EAS"
-    assignment.loc[assignment["sample"].isin(validation.non_eas_samples), "reviewer7_group"] = "validation_non_EAS"
-    assignment.loc[assignment["sample"].isin(public_eas), "reviewer7_group"] = "excluded_public_EAS_metric_mismatch"
-    assignment = assignment.sort_values(["reviewer7_group", "population", "sample"]).reset_index(drop=True)
+    assignment["cohort_group"] = "not_used"
+    assignment.loc[assignment["sample"].isin(development.eas_samples), "cohort_group"] = "development_EAS"
+    assignment.loc[assignment["sample"].isin(development.non_eas_samples), "cohort_group"] = "development_non_EAS"
+    assignment.loc[assignment["sample"].isin(validation.eas_samples), "cohort_group"] = "validation_EAS"
+    assignment.loc[assignment["sample"].isin(validation.non_eas_samples), "cohort_group"] = "validation_non_EAS"
+    assignment.loc[assignment["sample"].isin(public_eas), "cohort_group"] = "excluded_public_EAS_metric_mismatch"
+    assignment = assignment.sort_values(["cohort_group", "population", "sample"]).reset_index(drop=True)
     return assignment, development, validation

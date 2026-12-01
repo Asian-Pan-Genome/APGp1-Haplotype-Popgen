@@ -67,7 +67,7 @@ QV is a Phred-like measure of sequence agreement. For classification, cap QV at 
 Apply the same rules to two non-overlapping subsets, each with 80 APGp1 EAS and 43 public non-EAS individuals. Assess agreement across nine settings (three no-call thresholds × three ΔQV cutoffs at QV cap 45) and estimate label retention by resampling individuals within ancestry groups.
 
 ```bash
-python panel_evaluation/04_reviewer7_matched_holdout.py \
+python panel_evaluation/04_matched_holdout.py \
   --workdir work --sample-pop sample_pop.tsv \
   --bootstrap 1000 --seed 42 --outdir reproducibility
 ```
@@ -83,7 +83,7 @@ Use the [shared controlled-panel design](../README.md#controlled-reference-panel
 Compare BAL160 with BAL40 at fixed ancestry composition. At fixed panel size, compare EAS80 with EAS20 for EAS test genomes and reverse the contrast for non-EAS test genomes so positive effects always indicate a benefit from ancestry matching. Bootstrap intervals account for panel replicates and held-out individuals. A positive effect is supported when its 95% confidence interval lies above zero.
 
 ```bash
-python panel_evaluation/05_reviewer6_controlled_panels.py \
+python panel_evaluation/05_controlled_panels.py \
   --eval-dir controlled_evals --heldout-metadata heldout_samples.tsv \
   --qv-cap 45 --bootstrap 1000 --seed 42 --expected-replicates 3 \
   --outdir controlled_effects
@@ -102,7 +102,7 @@ The first command estimates effects for all loci. The second combines those esti
 This step reads precomputed controlled-panel tables, not the single-panel summary from step 2. Supply `haplotype_availability.qv_bins.tsv`, `haplotype_availability.overall.tsv`, `haplotype_availability.by_locus.tsv`, `panel_qc.tsv`, `heldout_qc.tsv` and `failed_loci.tsv` in the input directory. Availability describes panel representation and is not used to assign the genotyping-effect subclasses.
 
 ```bash
-python panel_evaluation/08_reviewer6_haplotype_availability.py \
+python panel_evaluation/08_haplotype_availability.py \
   --input-dir availability_inputs --outdir availability_summary
 ```
 
