@@ -53,16 +53,3 @@ Navigation:
 
 For questions or issues, please contact the corresponding author or open an issue on the GitHub repository.
 
-<!-- directory-scaffold:start -->
-## Directory navigation
-
-Revision task IDs: `T001`.
-
-The [directory and task index](docs/DIRECTORY_STRUCTURE.md) records the revision layout. New directory scaffolds do not indicate that all workflows or data have been deposited.
-
-- [docs/](docs/README.md)
-- [envs/](envs/README.md)
-- [resources/](resources/README.md)
-- [scripts/](scripts/README.md)
-
-<!-- directory-scaffold:end -->

@@ -75,13 +75,3 @@ The script produces an overall PDF and three PDFs stratified by SV class, allele
 python3 -m unittest discover -s tests -v
 ```
 
-<!-- directory-scaffold:start -->
-## Directory navigation
-
-Revision task IDs: `T051`.
-
-- [tests/](tests/README.md)
-- [Parent directory](../README.md)
-- [Directory and task index](../../../docs/DIRECTORY_STRUCTURE.md)
-
-<!-- directory-scaffold:end -->

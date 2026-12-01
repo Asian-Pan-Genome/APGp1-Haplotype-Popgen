@@ -59,11 +59,3 @@ This step starts from precomputed controlled-panel availability tables: `haploty
 
 Study sample lists, raw evaluations and precomputed availability tables are inputs and are not bundled. Test the analysis with `python -m pytest -q`.
 
-<!-- directory-scaffold:start -->
-## Directory navigation
-
-- [tests/](tests/README.md)
-- [Parent directory](../README.md)
-- [Directory and task index](../../../docs/DIRECTORY_STRUCTURE.md)
-
-<!-- directory-scaffold:end -->

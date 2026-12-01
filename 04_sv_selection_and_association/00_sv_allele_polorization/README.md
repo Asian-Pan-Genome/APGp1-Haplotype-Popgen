@@ -87,14 +87,3 @@ rm temp/apes.aln
 done > SVid.info
 ```
 
-<!-- directory-scaffold:start -->
-## Directory navigation
-
-Revision task IDs: `T025`.
-
-- [01_inference/](01_inference/README.md)
-- [02_preprocessing/](02_preprocessing/README.md)
-- [Parent directory](../README.md)
-- [Directory and task index](../../docs/DIRECTORY_STRUCTURE.md)
-
-<!-- directory-scaffold:end -->

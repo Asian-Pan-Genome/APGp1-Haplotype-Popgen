@@ -173,14 +173,3 @@ If you use this workflow, please cite:
 - :contentReference[oaicite:20]{index=20}
 - :contentReference[oaicite:21]{index=21}
 
-<!-- directory-scaffold:start -->
-## Directory navigation
-
-- [config/](config/README.md)
-- [reference/](reference/README.md)
-- [resources/](resources/README.md)
-- [scripts/](scripts/README.md)
-- [Parent directory](../README.md)
-- [Directory and task index](../../../docs/DIRECTORY_STRUCTURE.md)
-
-<!-- directory-scaffold:end -->

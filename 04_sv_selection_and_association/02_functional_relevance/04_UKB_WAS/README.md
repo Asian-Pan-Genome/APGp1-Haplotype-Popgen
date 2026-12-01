@@ -272,12 +272,3 @@ If you use this workflow or codebase, please cite the corresponding study and th
 - Carss et al. 2025. UKB DRAGEN SV callsets
 - PheWAS R package: https://github.com/PheWAS/PheWAS
 
-<!-- directory-scaffold:start -->
-## Directory navigation
-
-Revision task IDs: `T034`.
-
-- [Parent directory](../README.md)
-- [Directory and task index](../../../docs/DIRECTORY_STRUCTURE.md)
-
-<!-- directory-scaffold:end -->

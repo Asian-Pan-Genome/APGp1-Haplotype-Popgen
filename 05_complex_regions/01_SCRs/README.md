@@ -14,12 +14,3 @@ halLiftover CHM13v2_APGp1-HPRCp1-HGSVCp3_MC_${chrom}.full.hal CHM13_Hap_${chrom}
 sort -k1,1 -k2,2n ${sample}.lift_regions.bed | bedtools merge -i - -d 10000000 > ${sample}.region.bed
 ```
 
-<!-- directory-scaffold:start -->
-## Directory navigation
-
-Revision task IDs: `T037`.
-
-- [Parent directory](../README.md)
-- [Directory and task index](../../docs/DIRECTORY_STRUCTURE.md)
-
-<!-- directory-scaffold:end -->

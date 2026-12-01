@@ -70,15 +70,3 @@ Assembly/pangenome-based variant processing and downstream filtering workflows.
 
 ---
 
-<!-- directory-scaffold:start -->
-## Directory navigation
-
-Revision task IDs: `T006`, `T007`, `T008`.
-
-- [01_short_read/](01_short_read/README.md)
-- [02_pangenome_assembly/](02_pangenome_assembly/README.md)
-- [03_validation/](03_validation/README.md)
-- [Parent directory](../README.md)
-- [Directory and task index](../../docs/DIRECTORY_STRUCTURE.md)
-
-<!-- directory-scaffold:end -->

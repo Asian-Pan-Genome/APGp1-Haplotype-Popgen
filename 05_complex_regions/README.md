@@ -365,17 +365,3 @@ Main tools used in this workflow:
 - `Relate`
 - `DoLoReS`
 
-<!-- directory-scaffold:start -->
-## Directory navigation
-
-Revision task IDs: `T037`, `T038`, `T039`, `T040`, `T041`, `T042`, `T043`, `T044`, `T045`, `T046`, `T047`, `T048`.
-
-- [01_SCRs/](01_SCRs/README.md)
-- [02_structural_haplotype/](02_structural_haplotype/README.md)
-- [03_dolores/](03_dolores/README.md)
-- [03_gene_conversion/](03_gene_conversion/README.md)
-- [04_locus_case_studies/](04_locus_case_studies/README.md)
-- [Parent directory](../README.md)
-- [Directory and task index](../docs/DIRECTORY_STRUCTURE.md)
-
-<!-- directory-scaffold:end -->
