@@ -17,8 +17,6 @@ remapping, repeat-aware processing, multiple alignment, and overlap reconciliati
 - [External software commands](#external-software-commands)
 - [Pipeline parameter defaults](#pipeline-parameter-defaults)
 - [MAFFT configuration and quick mode](#mafft-configuration-and-quick-mode)
-- [Outputs and logs](#outputs-and-logs)
-- [Restarting and resuming](#restarting-and-resuming)
 - [Optional short-bundle filtering](#optional-short-bundle-filtering)
 
 ## Requirements
