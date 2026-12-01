@@ -1,6 +1,7 @@
-# 01 ld decay
+# LD decay across populations
 
-Existing workflow files retained in their current location; see the parent workflow for context.
+Compare the decline of SNP linkage with physical distance in assembly-derived and statistically phased short-read callsets. Use the same unrelated individuals and genomic intervals for paired callset comparisons.
 
-Existing files are retained. Study-specific inputs, run settings and outputs will be documented when finalized.
+The study uses PopLDdecay v3.43 with autosomal biallelic SNPs at MAF ≥0.01 and a primary maximum distance of 100 kb. The supplied wrappers calculate population/chromosome summaries and generate comparison plots.
 
+**Inputs:** Phased VCFs, population sample lists and configured output paths. **Outputs:** Distance-binned LD statistics and decay plots. Additional plotting/classification helpers support the related LD and haplotype-block analyses.

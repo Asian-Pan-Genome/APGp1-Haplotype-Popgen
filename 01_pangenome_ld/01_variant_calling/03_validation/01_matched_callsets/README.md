@@ -1,6 +1,7 @@
-# 01 matched callsets
+# Matched-callset comparisons
 
-Matched-callset heterozygous variant summaries and the short-read Manta comparison.
+Compare normalized autosomal biallelic variants in the same APGp1 individuals and matching callable intervals. Exact CHROM/POS/REF/ALT matching with `bcftools isec -c none` defines shared alleles and variants private to either callset.
 
-**Status:** Directory scaffold. Study-specific scripts, input/output definitions and run instructions will be added after the corresponding files are supplied.
+Use the same genomic masks and sample subset when comparing allele frequencies, heterozygous counts and frequency spectra. Outputs should retain the allele IDs, private/shared status and genomic context needed for downstream HiFi assessment.
 
+This folder documents the matched comparison in the revised study; a dedicated comparison workflow is not yet included here.

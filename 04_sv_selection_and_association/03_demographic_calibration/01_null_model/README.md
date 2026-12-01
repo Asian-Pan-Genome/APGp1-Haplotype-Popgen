@@ -1,9 +1,7 @@
-# Neutral demographic models and simulations
+# Neutral models and score simulations
 
-Neutral simulations provide a reference for distinguishing unusually strong selection statistics from patterns expected under population history.
+The assembly scan uses a folded CHA/OTH/AFR frequency spectrum from callable autosomal SNPs without MAF prefiltering, projected to 80 haploid chromosomes per population. moments fits an AFR,(CHA,OTH) model with population-specific sizes, splits and symmetric migration.
 
-For the assembly panel, PBS and haplotype-based simulations use the same frozen CHA/OTH/AFR model in `models/assembly/`. The PBS module also retains the folded-SFS fitting workflow. Haplotype simulations preserve the observed marker templates and generate ten neutral replicates. PanGenie CHB/CEU/YRI simulations form an independent supporting analysis.
+The supplied frozen assembly model is shared by [PBS](pbs_demographic/README.md) and [haplotype-statistic simulations](selscan_demographic/README.md). PBS simulates neutral sites across recombination bins; the haplotype workflow generates ten autosomal replicates with observed marker templates. PanGenie CHB/CEU/YRI simulations use the separate OutOfAfrica_3G09 model.
 
-Inputs include the supplied model and sample lists, phased variant data, observed scores, the CHM13 recombination map and callable-region information. Outputs are neutral variants, scores and matching metadata for downstream calibration. Edit each module's `config.sh` for local data, software and cluster settings before running.
-
-The calibration and final candidate-assembly steps are tracked separately in `02_calibration_and_fdr/`.
+**Inputs:** Frozen model/sample definitions, observed variants and scores, a CHM13 recombination map and callable-region resources. **Outputs:** Neutral variants, normalized scores and matching metadata. Edit module configurations for local data, software and cluster settings. Paired site/regional construction and final discovery-count FDR are downstream steps documented in the [calibration module](../02_calibration_and_fdr/README.md).

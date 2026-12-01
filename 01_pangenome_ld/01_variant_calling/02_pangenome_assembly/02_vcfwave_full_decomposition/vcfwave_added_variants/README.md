@@ -1,30 +1,9 @@
 # Variants added by full vcfwave decomposition
 
-This workflow compares primary and fully decomposed pangenome callsets to identify added SNP, indel and structural variant records and characterize their genomic context.
+This analysis describes which variant records become explicit after complex pangenome alleles are fully decomposed.
 
-## Workflow
+First, exact allele matching separates vcfwave-added records from records shared with the primary callset. Their frequency distributions and overlap with GIAB accessibility, repeat and duplication annotations then describe where the added records occur. Finally, source-allele IDs connect decomposition yield with the size of the original graph allele.
 
-1. **Identify added records.** Compare the two callsets to distinguish shared records from those present only in the fully decomposed callset.
-2. **Summarize genomic context and frequency.** Compare added and shared records across GIAB genomic stratifications and minor allele frequency groups.
-3. **Link added records to source alleles.** Trace added records to their original multiallelic loci (source bubbles) and examine how their number relates to source allele lengths.
+**Inputs:** Primary and fully decomposed autosomal VCFs, the source VCF and GIAB v3.6 CHM13 masks. Resource URLs are recorded in `giab_v3.6_sources.tsv`.
 
-## Inputs and requirements
-
-- Prepared primary and fully decomposed VCFs, together with the original multiallelic source VCF, in T2T-CHM13v2.0 coordinates.
-- CHM13 stratifications from [GIAB genome stratifications v3.6](https://ftp-trace.ncbi.nlm.nih.gov/ReferenceSamples/giab/release/genome-stratifications/v3.6/).
-- Bash, bcftools and Python with NumPy, pandas, Matplotlib and SciPy.
-
-## Run
-
-Set your input and output paths in the configuration:
-
-```bash
-cp config.example.sh config.sh
-# Edit config.sh for your files.
-bash cmd all config.sh
-```
-
-## Outputs
-
-Autosomal summary tables describe genomic context, allele frequency and added-record counts per source bubble. Plots show the relationship between these counts and source allele lengths.
-
+Set paths in a copy of `config.example.sh`, then run `bash cmd all config.sh` from this directory. Outputs include comparison VCFs, frequency/context tables and source-size plots. Genomic annotation categories can overlap. The added records resolve existing assembly sequence differences and do not represent new sequence discovery.

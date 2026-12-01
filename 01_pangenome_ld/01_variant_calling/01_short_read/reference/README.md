@@ -1,6 +1,5 @@
-# reference
+# Reference sequences
 
-Reference resources for the parent workflow.
+Supply the reference FASTA selected in the matching configuration, together with its BWA indexes, FASTA index and GATK sequence dictionary. `../scripts/00.prepare_reference.sh` provides the indexing stage.
 
-**Status:** Directory scaffold. Study-specific scripts, input/output definitions and run instructions will be added after the corresponding files are supplied.
-
+The study's assembly-based comparisons use T2T-CHM13v2.0; GRCh38 is supported for reference comparisons. Large reference files are obtained separately. Use the identical FASTA for alignment, variant calling and normalization.

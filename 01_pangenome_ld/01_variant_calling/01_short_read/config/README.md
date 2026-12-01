@@ -1,6 +1,5 @@
-# config
+# Reference-specific configurations
 
-Configuration files for the parent workflow.
+`chm13.config` and `hg38.config` specify the reference and variant resources used by the short-read scripts. Set local FASTA, known-site and VQSR truth-resource paths before running the workflow.
 
-Existing files are retained. Study-specific inputs, run settings and outputs will be documented when finalized.
-
+All resources in a configuration must use the same reference assembly and chromosome naming. Keep CHM13 and GRCh38 calls and output directories separate so that downstream allele comparisons use an explicit coordinate system.

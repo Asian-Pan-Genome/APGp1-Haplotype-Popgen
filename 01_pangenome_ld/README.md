@@ -1,56 +1,9 @@
-# Variant-Phasing-Linkage Analysis Pipeline
+# Assembly-derived variants, phasing and linkage
 
-This repository contains workflows for variant discovery, haplotype phasing, and linkage disequilibrium (LD) structure analysis using short-read and pangenome-based genomic data.
+These workflows compare assembly-derived and short-read callsets and examine how the recovered variant spectrum changes haplotype and linkage structure. Study analyses use T2T-CHM13v2.0 coordinates unless a reference comparison is explicitly specified.
 
----
+1. [Variant calling and validation](01_variant_calling/README.md) prepares comparable callsets, resolves complex graph alleles and assesses HiFi support for pangenome-private SNPs.
+2. [Phasing comparisons](02_phasing/README.md) distinguish pedigree concordance from phase disagreement between assembly-native and statistically inferred haplotypes.
+3. [Linkage analyses](03_ld_structure/README.md) compare LD decay, marker-defined haplotype blocks and SV linkage with nearby small variants.
 
-## Directory Overview
-
-```text
-.
-├── 01_variant_calling/   # Variant discovery and filtering workflows
-├── 02_phasing/           # Haplotype phasing and comparison analyses
-└── 03_ld_structure/      # LD, haplotype block, and recombination analyses
-```
-
----
-
-# 01_variant_calling
-
-Variant calling workflows from short-read sequencing and pangenome assemblies.
-
-## Contents
-
-```text
-01_variant_calling/
-├── 01_short_read/            # Short-read alignment and GATK-based variant calling
-└── 02_pangenome_assembly/    # Assembly/pangenome-based variant processing
-```
-
----
-
-# 02_phasing
-
-Haplotype phasing workflows and reference panel analyses.
-
-## Includes
-
-- Reference panel preparation
-- Haplotype phasing
-- Phasing comparison and evaluation
-
----
-
-# 03_ld_structure
-
-Analyses of linkage disequilibrium and haplotype structure across genomic regions.
-
-## Includes
-
-- LD calculation
-- Haplotype block inference
-- Structural variant effects on LD structure
-
-
----
-
+Use the sample subset and masks specified for each analysis. The combined unrelated panel contains 258 individuals; matched APGp1 comparisons use their own overlapping sample sets. Inputs include phased VCFs, sample lists and genomic masks; outputs are filtered callsets and comparison tables or figures.

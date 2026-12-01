@@ -1,9 +1,9 @@
 # Supplementary observed-data rescreen
 
-This analysis checks selection candidates against the complete observed SV background. Site and regional ranks are rebuilt before applying demographic P-value filters, allowing differences from the historical candidate lists to be inspected.
+This analysis checks candidate nomination using the complete eligible SV and window backgrounds. It rebuilds site/region ranks, removes each focal SV from its haplotype window, and applies the frozen demographic calibration.
 
-Each statistic must pass both observed top-5% criteria and both demographic P < 0.05 criteria. The supplied implementation processes PBS, XP-EHH, XP-nSL, nSL and iHH12; its five-statistic outputs are supplementary to the paper's final four-statistic set.
+A statistic must pass both observed top-5% criteria and both demographic P <0.05 criteria. PBS, XP-EHH, XP-nSL, nSL and iHH12 are processed; historical candidate lists provide annotations rather than restrict discovery. These five-statistic results support comparison with the paper's four-statistic set.
 
-Supply the existing runtime configuration and score/pair tables listed in `../INPUTS.md`. Set `REVISED_CONDA_ACTIVATE` to the local activation script, or use an already active Python environment with `REVISED_NO_CONDA=1`. Python requires numpy, pandas and PyYAML. Run preflight before the per-statistic wrappers and merge.
+Supply the runtime configuration and observed/null pairs listed in [input requirements](../INPUTS.md). Python needs numpy, pandas and PyYAML. Configure `REVISED_CONDA_ACTIVATE`, or use an active environment with `REVISED_NO_CONDA=1`. Run the parent `run/` preflight before its per-statistic and merge wrappers.
 
-Outputs contain per-statistic SV results, combined candidate tables, counts and frozen rules. This step neither generates new neutral simulations nor estimates FDR.
+Outputs include per-statistic SV tables, candidate lists, counts and frozen selection rules. This step consumes existing null scores; it does not generate neutral simulations or estimate FDR.

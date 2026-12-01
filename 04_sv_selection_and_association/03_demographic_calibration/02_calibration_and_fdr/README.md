@@ -1,9 +1,9 @@
-# Calibration and candidate assembly
+# Calibrated support and final candidate assembly
 
-The formal goal is to reproduce the paper's 378 SV candidates using PBS, XP-EHH, XP-nSL and iHH12. Candidate support requires site and region demographic P < 0.05 from the same statistic. Support from at least one statistic defines inclusion; support from two or more is a separate summary.
+The paper retains candidates from the nominated empirical outliers when the same statistic has both site and regional demographic P <0.05. The final union uses PBS, XP-EHH, XP-nSL and iHH12 and contains 378 SVs. Support from at least two statistics is a separate summary, not the inclusion threshold.
 
-The code currently supplied here is a supplementary observed-data rescreen. It ranks the complete eligible SV and window backgrounds, applies demographic calibration, and reports candidate counts and support across five statistics, including nSL. Historical candidate lists are annotations rather than restrictions on discovery.
+Empirical upper-tail probabilities use a plus-one correction and retain the matching criteria/control counts. Final FDR is estimated from observed and ten-null discovery counts under the identical procedure; site-level q values are a different output.
 
-Run it using the configuration, complete observed scores and demographic site/region pairs described in `INPUTS.md`. Outputs include per-statistic results, candidate tables, counts and frozen selection rules.
+The supplied [observed-data rescreen](revised_observed_v1/README.md) reranks the complete eligible background across five statistics, including nSL. It is a supplementary difference check and does not itself export the paper's final set or estimate FDR.
 
-This rescreen does not estimate FDR or export the paper's final four-statistic set. The final exporter and the ten-replicate discovery-count FDR workflow remain to be added; their outputs are not included in this upload.
+**Inputs:** Complete observed scores, frozen matching configurations and neutral site/regional pairs, detailed in `INPUTS.md`. **Outputs:** Per-statistic support, combined candidates, counts and frozen rules. The original pair builders, final four-statistic exporter and replicate-count aggregation still need to be supplied for a complete rerun.
