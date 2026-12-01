@@ -53,6 +53,12 @@ Subsequent processing included:
 ---
 
 
+## Added-variant analysis
+
+[`vcfwave_added_variants/`](vcfwave_added_variants/) compares prepared primary and fully vcfwave-decomposed SNP, indel and SV callsets. It summarizes added and shared records by GIAB v3.6 genomic context and MAF, and relates added-record counts to source-bubble allele lengths. See its README for configuration and commands; downstream summaries use autosomes.
+
+---
+
 # Citation
 
 If you use this repository, please cite:
