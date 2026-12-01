@@ -13,9 +13,9 @@ Scripts in `balancing_selection/`:
 
 **Inputs:** Polarized CHA SNP/SV VCFs, the assembly-derived chromosome 14 SNP/SV VCF and the HPRC2 VCF. The included `acot.bed` contains the original top-1% SNPs at the locus.
 
-**Outputs:** Genome-wide BetaScan scores, percentile-based candidate lists, and locus-specific VCFs and genotypes for LD inspection. The original unfolded top-1% and top-5% score thresholds were 9.124872 and 5.183568, respectively.
+**Outputs:** Genome-wide BetaScan scores, percentile-based candidate lists, and locus-specific VCFs and genotypes for LD inspection.
 
-Run `run.sh` from `balancing_selection/` to generate the genome-wide scores and candidate lists, then run `04.extract_acot_variants.sh` for the locus-specific analysis. Set `VCF_ROOT` and `BETASCAN` for the scan, and `ASSEMBLY_VCF` and `HPRC2_VCF` for locus extraction.
+Run `run.sh` from `balancing_selection/` to generate the genome-wide scores and candidate lists, then run `04.extract_acot_variants.sh` for the locus-specific analysis. Set `VCF_ROOT` and `BETASCAN` for the scan, and `VCF` for locus extraction.
 
 ## 2. Long-read validation
 

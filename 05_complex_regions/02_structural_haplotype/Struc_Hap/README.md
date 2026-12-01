@@ -79,8 +79,7 @@ bash run_pgrtk_remap_pipeline.sh \
   --fasta data/population.fa \
   --trf-bed data/population.trf.bed \
   --output-dir results/region1 \
-  --threads 8 \
-  > region1.pipeline.log 2>&1
+  --threads 8 
 ```
 
 Use a separate output directory for each region or parameter configuration.
