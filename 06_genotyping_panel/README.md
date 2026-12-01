@@ -9,10 +9,10 @@ This directory contains scripts and workflows for graph-based SV genotyping usin
 ├── 01_pangenie/           # Genome-wide SV genotyping and evaluation
 │   └── controlled_panels/  # Controlled-panel evaluation and plotting
 └── 02_locityper/          # Targeted genotyping and evaluation
-    └── revision_analysis/ # Controlled panels and revised locus classification
+    └── panel_evaluation/ # Locus classification and controlled-panel evaluation
 ```
 
-See the original [PanGenie](01_pangenie/README.md) and [Locityper](02_locityper/README.md) workflows for genotyping and evaluation. For the revision analyses, start with the [PanGenie controlled-panel guide](01_pangenie/controlled_panels/README.md) or [Locityper revision-analysis guide](02_locityper/revision_analysis/README.md).
+See the [PanGenie workflow](01_pangenie/README.md) for genome-wide SV genotyping and the [Locityper workflow](02_locityper/README.md) for targeted genotyping, locus classification and panel evaluation.
 
 ---
 
@@ -148,7 +148,7 @@ Genotypes were discarded if either:
    - 1000 reads
    - and 20% of total reads
 
-The original panel evaluations used:
+The APGp1 panel evaluations used:
 
 - APGp1+
 - APGp1+ leave-one-out
@@ -183,7 +183,7 @@ FER > 1
 
 indicates improved genotyping accuracy after APGp1 inclusion.
 
-The revised analysis applies the no-call criterion first, then classifies the remaining loci by median EAS ΔQV:
+Locus classification applies the no-call criterion first, then classifies the remaining loci by median EAS ΔQV:
 
 | Category | Definition | Loci |
 |---|---|---:|
@@ -191,7 +191,7 @@ The revised analysis applies the no-call criterion first, then classifies the re
 | Panel-saturated | Median EAS ΔQV ≤ 1 among the remaining loci | 54 |
 | Panel-responsive | Median EAS ΔQV > 1 among the remaining loci | 211 |
 
-The [revision analysis](02_locityper/revision_analysis/README.md) includes the full-cohort classification and assessment of reproducibility across two non-overlapping sample subsets and nine threshold settings.
+The [Locityper workflow](02_locityper/README.md#3-compare-the-full-reference-panels) covers full-cohort classification and assessment of reproducibility across two non-overlapping sample subsets and nine threshold settings.
 
 ---
 
@@ -204,7 +204,7 @@ PanGenie and Locityper used the same 20 held-out individuals (10 East Asian [EAS
 
 [PanGenie](01_pangenie/controlled_panels/README.md) evaluates representation of eligible non-reference SV alleles in the panel, recovery of their exact genotype dosage, and non-reference F1 based on allele presence regardless of dosage.
 
-[Locityper](02_locityper/revision_analysis/README.md) estimates genotyping QV effects of panel size and ancestry composition with bootstrap confidence intervals. Among the 211 Panel-responsive loci, 46 supported a size effect only, 8 an ancestry-composition effect only, and 56 both effects; 101 were unresolved. The workflow also summarizes precomputed haplotype availability across the controlled panels. Availability is not used to assign these subclasses.
+[Locityper](02_locityper/README.md#4-separate-panel-size-and-ancestry-composition-effects) estimates genotyping QV effects of panel size and ancestry composition with bootstrap confidence intervals. Among the 211 Panel-responsive loci, 46 supported a size effect only, 8 an ancestry-composition effect only, and 56 both effects; 101 were unresolved. The workflow also summarizes precomputed haplotype availability across the controlled panels. Availability is not used to assign these subclasses.
 
 ---
 
