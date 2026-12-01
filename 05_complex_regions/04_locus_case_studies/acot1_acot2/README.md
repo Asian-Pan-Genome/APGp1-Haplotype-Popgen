@@ -2,7 +2,13 @@
 
 This workflow examines balancing selection at the ACOT1/ACOT2 copy-number polymorphism using assembly-derived variants and supporting long-read alignments. All genomic coordinates refer to T2T-CHM13v2.0.
 
-## 1. Balancing selection
+## 1. Comparative Analysis of ACOT structural haplotype
+
+Comparative analysis of ACOT-containing sequence bundles across humans, gorillas, chimpanzees, bonobos, orangutans, and macaques haplotype-resolved assemblies. Analyses include the characterization of intraspecific copy-number variation and comparative mapping of deletion breakpoints to investigate the evolutionary origins and recurrence of deletion events across primate lineages.
+1. `Struc_Hap/bundle.fa` and `Struc_Hap/mfa.seg.fa`: Decomposed sequence bundles of human and macaque, respectively.
+2. `Struc_Hap/break_point_view.sh`: Script for generating sequence alignments to visualize deletion breakpoints, using `Struc_Hap/pon_ref.fa` as the reference sequence.
+
+## 2. Balancing selection
 
 Scripts in `balancing_selection/`:
 
@@ -17,7 +23,7 @@ Scripts in `balancing_selection/`:
 
 Run `run.sh` from `balancing_selection/` to generate the genome-wide scores and candidate lists, then run `04.extract_acot_variants.sh` for the locus-specific analysis. Set `VCF_ROOT` and `BETASCAN` for the scan, and `VCF` for locus extraction.
 
-## 2. Long-read validation
+## 3. Long-read validation
 
 `read_validation/01.extract_reads.sh` extracts and indexes HiFi and available parental ONT alignments at chr14:67,735,000–67,793,500 for the samples listed in `samples.tsv`. These regional BAM files support read-level inspection of the ACOT structural haplotypes and deletion breakpoints.
 
