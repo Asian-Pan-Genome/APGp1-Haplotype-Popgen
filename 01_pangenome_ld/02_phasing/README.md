@@ -315,3 +315,17 @@ FER measures the proportion of consecutive heterozygous variants exhibiting back
 
 If you use this repository, please cite the corresponding study and the original software packages referenced above.
 
+<!-- directory-scaffold:start -->
+## Directory navigation
+
+Revision task IDs: `T009`, `T010`, `T011`.
+
+- [01_in_panel/](01_in_panel/README.md)
+- [02_out_of_panel/](02_out_of_panel/README.md)
+- [03_pedigree_concordance/](03_pedigree_concordance/README.md)
+- [04_matched_callset_rephasing/](04_matched_callset_rephasing/README.md)
+- [05_trio_hic_comparison/](05_trio_hic_comparison/README.md)
+- [Parent directory](../README.md)
+- [Directory and task index](../../docs/DIRECTORY_STRUCTURE.md)
+
+<!-- directory-scaffold:end -->

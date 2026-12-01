@@ -6,9 +6,13 @@ This directory contains scripts and workflows for graph-based SV genotyping usin
 
 ```text
 06_genotyping_panel/
-├── 01_pangenie/    # PanGenie genotyping and evaluation
-└── 02_locityper/   # Locityper targeted genotyping analyses
+├── 01_pangenie/           # Genome-wide SV genotyping and evaluation
+│   └── controlled_panels/  # Controlled-panel evaluation and plotting
+└── 02_locityper/          # Targeted genotyping and evaluation
+    └── revision_analysis/ # Controlled panels and revised locus classification
 ```
+
+See the original [PanGenie](01_pangenie/README.md) and [Locityper](02_locityper/README.md) workflows for genotyping and evaluation. For the revision analyses, start with the [PanGenie controlled-panel guide](01_pangenie/controlled_panels/README.md) or [Locityper revision-analysis guide](02_locityper/revision_analysis/README.md).
 
 ---
 
@@ -129,14 +133,7 @@ Scripts are available in:
 
 #### Haplotype Availability Evaluation
 
-For each sample:
-
-1. Reads were aligned to unrelated panel haplotypes
-2. Sequence divergence was calculated as:
-   - edit distance / alignment length
-3. Divergence values were transformed into Phred-like quality values (QV)
-
-The haplotype pair with the highest QV was retained for comparison.
+Haplotype availability measures how closely an eligible reference-panel haplotype matches a target haplotype. Sequence divergence is the edit distance divided by alignment length, expressed as a Phred-like quality value (QV). This is a measure of panel representation, separate from short-read genotyping accuracy.
 
 #### Genotyping Accuracy Assessment
 
@@ -151,7 +148,7 @@ Genotypes were discarded if either:
    - 1000 reads
    - and 20% of total reads
 
-All analyses were performed for:
+The original panel evaluations used:
 
 - APGp1+
 - APGp1+ leave-one-out
@@ -186,21 +183,28 @@ FER > 1
 
 indicates improved genotyping accuracy after APGp1 inclusion.
 
-Loci were assigned into three mutually exclusive categories:
+The revised analysis applies the no-call criterion first, then classifies the remaining loci by median EAS ΔQV:
 
-| Category | Definition |
-|---|---|
-| SR-infeasible | ≥5% no-calls in both leave-one-out panels |
-| Ceiling-effected | median EAS ΔQV ≤ 1 |
-| Panel/ancestry-dependent | median EAS ΔQV > 1 |
+| Category | Definition | Loci |
+|---|---|---:|
+| Locityper-refractory under the tested panels | ≥10% no-calls in both leave-one-out panels | 3 |
+| Panel-saturated | Median EAS ΔQV ≤ 1 among the remaining loci | 54 |
+| Panel-responsive | Median EAS ΔQV > 1 among the remaining loci | 211 |
 
-Final classification counts:
+The [revision analysis](02_locityper/revision_analysis/README.md) includes the full-cohort classification and assessment of reproducibility across two non-overlapping sample subsets and nine threshold settings.
 
-| Category | Number of Loci |
-|---|---|
-| SR-infeasible | 11 |
-| Ceiling-effected | 54 |
-| Panel/ancestry-dependent | 203 |
+---
+
+## Controlled Reference-Panel Comparisons
+
+PanGenie and Locityper used the same 20 held-out individuals (10 East Asian [EAS] and 10 non-EAS), excluded from all reference panels. Each of three subsampling replicates included two comparison series:
+
+- **Panel size:** BAL40, BAL100 and BAL160 contained 40, 100 and 160 individuals, respectively, with ancestry composition fixed at 50% EAS and 50% non-EAS.
+- **Ancestry composition:** EAS20, BAL100 and EAS80 contained 100 individuals each, with 20%, 50% and 80% EAS representation, respectively.
+
+[PanGenie](01_pangenie/controlled_panels/README.md) evaluates representation of eligible non-reference SV alleles in the panel, recovery of their exact genotype dosage, and non-reference F1 based on allele presence regardless of dosage.
+
+[Locityper](02_locityper/revision_analysis/README.md) estimates genotyping QV effects of panel size and ancestry composition with bootstrap confidence intervals. Among the 211 Panel-responsive loci, 46 supported a size effect only, 8 an ancestry-composition effect only, and 56 both effects; 101 were unresolved. The workflow also summarizes precomputed haplotype availability across the controlled panels. Availability is not used to assign these subclasses.
 
 ---
 
@@ -213,3 +217,16 @@ Main tools used in this workflow:
 - `minigraph-cactus`
 - `bcftools`
 - `SVR-based genotype filtering`
+
+<!-- directory-scaffold:start -->
+## Directory navigation
+
+Revision task IDs: `T049`, `T050`, `T051`, `T052`, `T053`, `T054`.
+
+- [00_panel_design/](00_panel_design/README.md)
+- [01_pangenie/](01_pangenie/README.md)
+- [02_locityper/](02_locityper/README.md)
+- [Parent directory](../README.md)
+- [Directory and task index](../docs/DIRECTORY_STRUCTURE.md)
+
+<!-- directory-scaffold:end -->

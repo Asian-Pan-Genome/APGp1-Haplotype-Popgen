@@ -9,6 +9,7 @@ This directory contains scripts for ancestral recombination graph (ARG) inferenc
 ├── 01_arg_construction/      # ARG inference and dating
 ├── 02_positive_selection/    # ARG-based positive selection scans
 └── 03_balancing_selection/   # Balancing selection analyses in the MHC region
+```
 
 ## Overview
 
@@ -95,3 +96,18 @@ Main tools used in this workflow:
 - `SLiM`
 - `stdpopsim`
 - `msprime`
+
+<!-- directory-scaffold:start -->
+## Directory navigation
+
+Revision task IDs: `T020`, `T021`, `T022`, `T023`, `T024`.
+
+- [01_arg_construction/](01_arg_construction/README.md)
+- [02_positive_selection/](02_positive_selection/README.md)
+- [03_balancing_selection/](03_balancing_selection/README.md)
+- [04_sv_signatures_dolores/](04_sv_signatures_dolores/README.md)
+- [diagnostics/](diagnostics/README.md)
+- [Parent directory](../README.md)
+- [Directory and task index](../docs/DIRECTORY_STRUCTURE.md)
+
+<!-- directory-scaffold:end -->

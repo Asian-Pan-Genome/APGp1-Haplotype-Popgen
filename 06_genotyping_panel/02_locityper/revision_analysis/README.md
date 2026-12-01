@@ -58,3 +58,12 @@ python 08_reviewer6_haplotype_availability.py \
 This step starts from precomputed controlled-panel availability tables: `haplotype_availability.qv_bins.tsv`, `haplotype_availability.overall.tsv`, `haplotype_availability.by_locus.tsv`, `panel_qc.tsv`, `heldout_qc.tsv` and `failed_loci.tsv`. Availability does not determine the subclasses in step 07.
 
 Study sample lists, raw evaluations and precomputed availability tables are inputs and are not bundled. Test the analysis with `python -m pytest -q`.
+
+<!-- directory-scaffold:start -->
+## Directory navigation
+
+- [tests/](tests/README.md)
+- [Parent directory](../README.md)
+- [Directory and task index](../../../docs/DIRECTORY_STRUCTURE.md)
+
+<!-- directory-scaffold:end -->

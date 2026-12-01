@@ -53,3 +53,16 @@ Analyses of linkage disequilibrium and haplotype structure across genomic region
 
 
 ---
+
+<!-- directory-scaffold:start -->
+## Directory navigation
+
+Revision task IDs: `T006`, `T007`, `T008`, `T009`, `T010`, `T011`, `T012`, `T013`.
+
+- [01_variant_calling/](01_variant_calling/README.md)
+- [02_phasing/](02_phasing/README.md)
+- [03_ld_structure/](03_ld_structure/README.md)
+- [Parent directory](../README.md)
+- [Directory and task index](../docs/DIRECTORY_STRUCTURE.md)
+
+<!-- directory-scaffold:end -->
