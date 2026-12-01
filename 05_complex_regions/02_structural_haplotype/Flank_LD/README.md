@@ -42,15 +42,27 @@ reference-distance pool and 1,000 background regions per target:
 
 ```bash
 python3 background_block_ld.py \
-  target.bed background.bed cohort.phased.vcf.gz \
-  --output-prefix results/block_ld \
-  --window-bp 2500 --block-count 20 --max-flank-bp 50000 \
-  --min-snps-per-block 3 --max-snps-per-block 7 \
-  --min-maf 0.05 \
+  ${region}.bed simple.bed pan_phased.maf5.vcf.gz \
+  --output-prefix ${region}_ld \
+  --window-bp 2500 \
+  --block-count 20 \
+  --max-flank-bp 50000 \
   --background-pairs-per-distance 1000 \
+  --min-snps-per-block 3 \
+  --max-snps-per-block 7 \
   --background-regions 1000 \
-  --background-region-attempts 20000 \
-  --threads 4 --seed 23
+  --pair-significance-threshold 0.01 \
+  --seed 23 --threads 2 \
+  --skip-region-entropy-matching \
+  --skip-background-region-pair-p \
+  --max-attempt-factor 50 \
+  --region-match-fallback nearest \
+  --region-fallback-max-score 5 \
+  --region-batch-size 5000 \
+  --pair-batch-size 20000 \
+  --min-maf 0.05 \
+  --skip-pair-test \
+  --background-region-attempts 20000
 ```
 
 <a id="block-ld-parameters"></a>
@@ -82,7 +94,7 @@ The table lists **script defaults**; the example overrides several of them.
 
 ### Outputs
 
-For `--output-prefix results/block_ld`:
+For `--output-prefix ${region}_ld`:
 
 | Suffix | Contents |
 | --- | --- |
@@ -101,8 +113,8 @@ flanks independently, run this postprocessing step:
 
 ```bash
 python3 summarize_flanking_pair_significance.py \
-  results/block_ld.target_pairs.tsv \
-  --output-prefix results/block_ld.fractions \
+  block_ld.target_pairs.tsv \
+  --output-prefix block_ld.fractions \
   --p-threshold 0.01 --expansion-mode independent
 ```
 
@@ -130,15 +142,11 @@ flanks and 1,000 valid background regions from 20,000 candidate-generation attem
 mkdir -p results
 
 python3 median_flanking_r2.py \
-  target_one.bed background.bed cohort.phased.vcf.gz \
-  --output-prefix results/median_r2 \
+  ${region}.bed simple.bed pan_phased.maf5.vcf.gz \
+  --output-prefix results/${region}_flanking_r2 \
   --flank-bp 100000 \
-  --min-maf 0.05 --max-site-missing-rate 0.05 \
-  --length-tolerance-bp 10000 --snp-count-tolerance 0.10 \
-  --attempts 20000 --backgrounds 1000 \
-  --allow-background-flank-extension \
-  --seed 23 \
-  2> results/median_r2.log
+  --min-maf 0.05 \
+  --max-site-missing-rate 0.05
 ```
 
 <a id="median-r2-parameters"></a>
