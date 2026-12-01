@@ -9,3 +9,10 @@ Build a fine-scale recombination map for the CHA cohort from the pangenome VCF.
 - `03_pyrho_hyperparam.sh` — run `pyrho hyperparam` to choose the `bpen`/`w` hyperparameters for the optimize step.
 - `04_pyrho_optimize.sh` — run `pyrho optimize` on each chromosome to produce the final recombination map.
 
+<!-- directory-scaffold:start -->
+## Directory navigation
+
+- [Parent directory](../README.md)
+- [Directory and task index](../../docs/DIRECTORY_STRUCTURE.md)
+
+<!-- directory-scaffold:end -->

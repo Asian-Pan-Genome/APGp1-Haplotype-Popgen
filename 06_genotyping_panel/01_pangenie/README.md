@@ -52,3 +52,14 @@ bash prepare_for_SVM.sh
 python3 analysis-stepwise.py -t summary_bi_all.tsv -o plot_bi_all -n 20 --regression-only
 python3 analysis-stepwise.py -t plot_bi_all_regression.tsv -o plot_bi_all -n 20 --plot-only
 ```
+
+<!-- directory-scaffold:start -->
+## Directory navigation
+
+Revision task IDs: `T050`, `T051`.
+
+- [controlled_panels/](controlled_panels/README.md)
+- [Parent directory](../README.md)
+- [Directory and task index](../../docs/DIRECTORY_STRUCTURE.md)
+
+<!-- directory-scaffold:end -->

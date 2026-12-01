@@ -10,7 +10,7 @@ Main contents:
 * [01](https://github.com/Asian-Pan-Genome/APGp1-Haplotype-Popgen/tree/main/01_pangenome_ld) - variants and phasing comparison
 * [02](https://github.com/Asian-Pan-Genome/APGp1-Haplotype-Popgen/tree/main/02_recombination_map) - recombination landscape and PRDM9 genotyping
 * [03](https://github.com/Asian-Pan-Genome/APGp1-Haplotype-Popgen/tree/main/03_arg_selection) - ARG reconstruction and ARG-based selection scan
-* [04](https://github.com/Asian-Pan-Genome/APGp1-Haplotype-Popgen/tree/main/04_adaptive_sv) - positively selected SVs and functional relevance
+* [04](./04_sv_selection_and_association/) - SV selection scans, calibration and functional associations
 * [05](https://github.com/Asian-Pan-Genome/APGp1-Haplotype-Popgen/tree/main/05_complex_regions) - LD, recombination feature, and selection in genomic complex regions
 * [06](https://github.com/Asian-Pan-Genome/APGp1-Haplotype-Popgen/tree/main/06_genotyping_panel) - pangenome-based genotyping for short-read data
 
@@ -52,3 +52,17 @@ Navigation:
 ## Contact
 
 For questions or issues, please contact the corresponding author or open an issue on the GitHub repository.
+
+<!-- directory-scaffold:start -->
+## Directory navigation
+
+Revision task IDs: `T001`.
+
+The [directory and task index](docs/DIRECTORY_STRUCTURE.md) records the revision layout. New directory scaffolds do not indicate that all workflows or data have been deposited.
+
+- [docs/](docs/README.md)
+- [envs/](envs/README.md)
+- [resources/](resources/README.md)
+- [scripts/](scripts/README.md)
+
+<!-- directory-scaffold:end -->

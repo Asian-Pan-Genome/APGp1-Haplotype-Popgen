@@ -49,3 +49,16 @@ python locityper_locus_performance.py \
   --make-plots \
   --make-qv-stack-plot
 ```
+
+<!-- directory-scaffold:start -->
+## Directory navigation
+
+Revision task IDs: `T052`, `T053`, `T054`.
+
+- [controlled_panels/](controlled_panels/README.md)
+- [revision_analysis/](revision_analysis/README.md)
+- [robustness/](robustness/README.md)
+- [Parent directory](../README.md)
+- [Directory and task index](../../docs/DIRECTORY_STRUCTURE.md)
+
+<!-- directory-scaffold:end -->
