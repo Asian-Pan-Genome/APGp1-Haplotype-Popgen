@@ -14,7 +14,7 @@ PANELS = ("BAL40", "BAL100", "BAL160", "EAS20", "EAS80")
 DEFAULT_QV_CAP = 45.0
 
 
-class Reviewer6Error(ValueError):
+class ControlledPanelError(ValueError):
     pass
 
 
@@ -34,12 +34,12 @@ def discover_eval_runs(eval_dir: str | Path) -> list[EvalRun]:
         if match:
             runs.append(EvalRun(match.group(1), int(match.group(2)), path))
     if not runs:
-        raise Reviewer6Error(f"No controlled-panel eval files found in {eval_dir}")
+        raise ControlledPanelError(f"No controlled-panel eval files found in {eval_dir}")
     seen = {(run.panel, run.replicate) for run in runs}
     replicates = sorted({run.replicate for run in runs})
     missing = [(panel, rep) for rep in replicates for panel in PANELS if (panel, rep) not in seen]
     if missing:
-        raise Reviewer6Error(f"Incomplete five-panel replicate(s): {missing}")
+        raise ControlledPanelError(f"Incomplete five-panel replicate(s): {missing}")
     return runs
 
 
@@ -49,7 +49,7 @@ def _read_ragged_tsv(path: str | Path) -> pd.DataFrame:
     with path.open("rt", encoding="utf-8") as handle:
         content = [line.rstrip("\n") for line in handle if not line.startswith("#")]
     if not content:
-        raise Reviewer6Error(f"No table content in {path}")
+        raise ControlledPanelError(f"No table content in {path}")
     header = content[0].split("\t")
     rows: list[list[str]] = []
     for line in content[1:]:
@@ -57,7 +57,7 @@ def _read_ragged_tsv(path: str | Path) -> pd.DataFrame:
         if len(fields) < len(header):
             fields.extend([""] * (len(header) - len(fields)))
         elif len(fields) > len(header):
-            raise Reviewer6Error(
+            raise ControlledPanelError(
                 f"{path}: encountered {len(fields)} fields but header has {len(header)}"
             )
         rows.append(fields)
@@ -73,7 +73,7 @@ def read_eval_run(
     required = {"sample", "locus", "genotype", "query_type", "qv", "div"}
     missing = required - set(raw.columns)
     if missing:
-        raise Reviewer6Error(f"{run.path}: missing columns {sorted(missing)}")
+        raise ControlledPanelError(f"{run.path}: missing columns {sorted(missing)}")
 
     qc: dict[str, object] = {
         "panel": run.panel,
@@ -94,11 +94,11 @@ def read_eval_run(
     # analysis "No call".
     df = raw.loc[(raw["genotype"] != "*") & (raw["query_type"] != "gt")].copy()
     if df.empty:
-        raise Reviewer6Error(f"{run.path}: no haplotype rows remain after filtering")
+        raise ControlledPanelError(f"{run.path}: no haplotype rows remain after filtering")
 
     unknown = sorted(set(df["sample"]) - set(ancestry_map))
     if unknown:
-        raise Reviewer6Error(f"{run.path}: held-out ancestry missing for {unknown[:10]}")
+        raise ControlledPanelError(f"{run.path}: held-out ancestry missing for {unknown[:10]}")
     df["ancestry"] = df["sample"].map(ancestry_map)
     df["qv"] = pd.to_numeric(df["qv"], errors="coerce")
     df["div"] = pd.to_numeric(df["div"], errors="coerce")
@@ -116,7 +116,7 @@ def read_eval_run(
     counts = df.groupby(["sample", "locus"], sort=False).size()
     bad = counts[counts != 2]
     if not bad.empty:
-        raise Reviewer6Error(
+        raise ControlledPanelError(
             f"{run.path}: retained sample-locus pairs must have exactly two hap rows; "
             f"examples={bad.head(10).to_dict()}"
         )
@@ -141,13 +141,13 @@ def read_eval_run(
 def read_heldout_metadata(path: str | Path) -> pd.DataFrame:
     df = pd.read_csv(path, sep="\t", dtype=str)
     if "sample" not in df.columns:
-        raise Reviewer6Error("held-out metadata requires a 'sample' column")
+        raise ControlledPanelError("held-out metadata requires a 'sample' column")
     ancestry_col = next(
         (c for c in ("ancestry", "pop", "population", "superpopulation") if c in df.columns),
         None,
     )
     if ancestry_col is None:
-        raise Reviewer6Error(
+        raise ControlledPanelError(
             "held-out metadata requires ancestry/pop/population/superpopulation"
         )
     out = df[["sample", ancestry_col]].rename(columns={ancestry_col: "ancestry"}).copy()
@@ -155,7 +155,7 @@ def read_heldout_metadata(path: str | Path) -> pd.DataFrame:
         out["ancestry"].str.upper() == "EAS", "EAS", "Non-EAS"
     )
     if out["sample"].duplicated().any():
-        raise Reviewer6Error("duplicated held-out sample IDs")
+        raise ControlledPanelError("duplicated held-out sample IDs")
     return out
 
 
@@ -299,7 +299,7 @@ def bootstrap_effects(
         & set(ancestry_total.loc[ancestry_total["ancestry"] == "Non-EAS", "sample"])
     )
     if not reps or not eas or not non:
-        raise Reviewer6Error("Cannot bootstrap: missing replicate or ancestry stratum")
+        raise ControlledPanelError("Cannot bootstrap: missing replicate or ancestry stratum")
 
     arrays: dict[tuple[str, str, str], np.ndarray] = {}
     for name, df in (("size", size_total), ("ancestry", ancestry_total)):
@@ -421,5 +421,5 @@ def read_locus_list(path: str | Path | None) -> set[str] | None:
             if x and not x.startswith("#"):
                 values.append(x)
     if not values:
-        raise Reviewer6Error(f"No loci found in {path}")
+        raise ControlledPanelError(f"No loci found in {path}")
     return set(values)

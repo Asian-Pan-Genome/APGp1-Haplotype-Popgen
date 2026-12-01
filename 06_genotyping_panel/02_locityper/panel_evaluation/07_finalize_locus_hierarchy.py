@@ -26,11 +26,11 @@ def main() -> None:
     ap.add_argument("--classification", required=True,
                     help="full260_default_classification.tsv from step 02")
     ap.add_argument("--driver-attribution", required=True,
-                    help="Output from 05_reviewer6_controlled_panels.py")
+                    help="Output from 05_controlled_panels.py")
     ap.add_argument("--analysis-metadata",
                     help="analysis_metadata.json from 05; used to label final vs provisional status")
     ap.add_argument("--availability-effects",
-                    help="Optional availability_locus_effects.tsv from 06_reviewer6_availability_mechanism.py")
+                    help="Optional availability_locus_effects.tsv from the haplotype-availability analysis")
     ap.add_argument("--outdir", required=True)
     args = ap.parse_args()
 

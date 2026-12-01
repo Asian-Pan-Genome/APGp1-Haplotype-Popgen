@@ -207,14 +207,14 @@ def make_cohort_assignments(sample_population: pd.DataFrame, evaluation_samples:
     validation = CohortDefinition(name='validation', samples=tuple(validation_eas + validation_non_eas), eas_samples=tuple(validation_eas), non_eas_samples=tuple(validation_non_eas))
     assignment = meta[['sample', 'population']].copy()
     assignment['source_group'] = np.where(assignment['sample'].str.startswith(tuple(direct_prefixes)), 'APGp1', 'public')
-    assignment['reviewer7_group'] = 'not_used'
-    assignment.loc[assignment['sample'].isin(development.eas_samples), 'reviewer7_group'] = 'development_EAS'
-    assignment.loc[assignment['sample'].isin(development.non_eas_samples), 'reviewer7_group'] = 'development_non_EAS'
-    assignment.loc[assignment['sample'].isin(validation.eas_samples), 'reviewer7_group'] = 'validation_EAS'
-    assignment.loc[assignment['sample'].isin(validation.non_eas_samples), 'reviewer7_group'] = 'validation_non_EAS'
+    assignment['cohort_group'] = 'not_used'
+    assignment.loc[assignment['sample'].isin(development.eas_samples), 'cohort_group'] = 'development_EAS'
+    assignment.loc[assignment['sample'].isin(development.non_eas_samples), 'cohort_group'] = 'development_non_EAS'
+    assignment.loc[assignment['sample'].isin(validation.eas_samples), 'cohort_group'] = 'validation_EAS'
+    assignment.loc[assignment['sample'].isin(validation.non_eas_samples), 'cohort_group'] = 'validation_non_EAS'
     secondary = set(apgp1_eas) - set(development.eas_samples)
-    assignment.loc[assignment['sample'].isin(secondary), 'reviewer7_group'] = 'secondary_APGp1_EAS_not_analyzed'
-    assignment = assignment.sort_values(['reviewer7_group', 'population', 'sample']).reset_index(drop=True)
+    assignment.loc[assignment['sample'].isin(secondary), 'cohort_group'] = 'secondary_APGp1_EAS_not_analyzed'
+    assignment = assignment.sort_values(['cohort_group', 'population', 'sample']).reset_index(drop=True)
     return (assignment, development, validation)
 
 def _sample_locus_matrices(panel: pd.DataFrame, sample_order: Sequence[str], loci: Sequence[str]) -> tuple[np.ndarray, np.ndarray]:

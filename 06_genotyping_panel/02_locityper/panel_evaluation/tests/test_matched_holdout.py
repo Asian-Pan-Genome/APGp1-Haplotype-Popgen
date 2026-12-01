@@ -27,7 +27,7 @@ def test_matched_holdout_split_is_source_and_size_matched():
     assert len(development.non_eas_samples) == len(validation.non_eas_samples) == 43
     assert not (set(development.samples) & set(validation.samples))
     excluded = assignments.loc[
-        assignments["reviewer7_group"] == "excluded_public_EAS_metric_mismatch",
+        assignments["cohort_group"] == "excluded_public_EAS_metric_mismatch",
         "sample",
     ]
     assert len(excluded) == 14

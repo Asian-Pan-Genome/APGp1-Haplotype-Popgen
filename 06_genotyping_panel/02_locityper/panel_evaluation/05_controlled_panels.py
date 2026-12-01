@@ -7,9 +7,9 @@ from pathlib import Path
 
 import pandas as pd
 
-from reviewer6_core import (
+from controlled_panel_core import (
     DEFAULT_QV_CAP,
-    Reviewer6Error,
+    ControlledPanelError,
     assign_driver,
     bootstrap_effects,
     comparison_summary,
@@ -25,7 +25,7 @@ from reviewer6_core import (
 
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(
-        description="Reviewer 6 controlled-panel Locityper analysis"
+        description="Controlled-panel Locityper analysis"
     )
     parser.add_argument("--eval-dir", required=True)
     parser.add_argument("--heldout-metadata", required=True)
@@ -118,7 +118,7 @@ def main() -> None:
         effects["attribution_scope"] = "provided_panel_responsive_loci"
         missing = sorted(responsive - set(effects["locus"]))
         if missing:
-            raise Reviewer6Error(
+            raise ControlledPanelError(
                 "Panel-responsive locus list contains loci absent from controlled "
                 f"benchmark: {missing[:10]}"
             )
@@ -172,7 +172,7 @@ def main() -> None:
     )
 
     summary = [
-        "# Reviewer 6 controlled-panel Locityper analysis",
+        "# Controlled-panel Locityper analysis",
         "",
         f"Observed panel-subsampling replicates: **{len(replicates)}** "
         f"({', '.join(map(str, replicates))}); planned final design: "
