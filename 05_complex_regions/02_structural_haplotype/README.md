@@ -1,7 +1,7 @@
 # Structural haplotype analysis pipelines
 
-This repository contains three workflows for characterizing structural
-haplotypes, their flanking variation, and sequence exchange between loci.
+This repository contains workflows for characterizing structural
+haplotypes and their flanking LD.
 
 ## Pipelines
 
@@ -25,23 +25,3 @@ based on matched controls.
 
 See the [flanking LD README](flanking_block_ld/README.md) for methods, inputs,
 commands, and output descriptions.
-
-### Structural-haplotype gene conversion
-
-Searches for candidate gene-conversion events by comparing samples with a
-representative reference assembly for each structural haplotype. It identifies
-syntenic regions, remaps sequence windows to candidate donor loci, and reports
-candidate events and supporting variant evidence.
-
-See the [gene-conversion workflow guide](GENE_CONVERSION.md) for input formats,
-run instructions, and interpretation of the event and variant outputs. The
-pipeline entry point is
-[`pgrtk_refine/scripts/gene_conversion/run_gene_conversion_pipeline.sh`](pgrtk_refine/scripts/gene_conversion/run_gene_conversion_pipeline.sh).
-
-## How the workflows relate
-
-PGR-TK refinement provides a consistent structural-haplotype representation.
-Flanking LD analysis tests population-level association across regions around a
-target. Gene-conversion analysis investigates sequence exchange among loci
-within structural haplotypes. Each workflow has its own inputs and assumptions;
-use the linked guide for the workflow you plan to run.
