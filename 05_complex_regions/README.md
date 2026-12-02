@@ -1,6 +1,6 @@
 # Structurally complex loci
 
-This directory contains scripts and workflows for (1) identifying 2,259 SCRs and characterizing structural haplotypes across 2,111 autosomal SCRs.
+This directory contains scripts and workflows for (1) identifying 2,259 SCRs and (2) characterizing structural haplotypes across 2,111 autosomal SCRs.
 
 | Workflow | Contents |
 | --- | --- |
