@@ -25,7 +25,7 @@ Site/window scores and per-statistic empirical probabilities, followed by final 
 | Analysis | Contents |
 | --- | --- |
 | [01_PBS/README.md](01_PBS/README.md) | Site and window PBS |
-| [03_iHH12/README.md](03_iHH12/README.md) | Within-CHA haplotype homozygosity |
-| [04_XP-nSL/README.md](04_XP-nSL/README.md) | Cross-population XP-nSL |
-| [05_XP-EHH/README.md](05_XP-EHH/README.md) | Cross-population XP-EHH |
-| [../03_demographic_calibration/README.md](../03_demographic_calibration/README.md) | Neutral simulation, calibration and FDR |
+| [02_iHH12/README.md](03_iHH12/README.md) | Within-CHA haplotype homozygosity |
+| [03_XP-nSL/README.md](04_XP-nSL/README.md) | Cross-population XP-nSL |
+| [04_XP-EHH/README.md](05_XP-EHH/README.md) | Cross-population XP-EHH |
+| [../02_demographic_calibration/README.md](../02_demographic_calibration/README.md) | Neutral simulation, calibration and FDR |
