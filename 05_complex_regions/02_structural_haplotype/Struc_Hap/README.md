@@ -26,8 +26,7 @@ remapping, repeat-aware processing, multiple alignment, and overlap reconciliati
 - [MAFFT](https://mafft.cbrc.jp/alignment/software/)
 - [EMBOSS Needle](https://emboss.sourceforge.net/apps/release/6.6/emboss/apps/needle.html)
 
-[PGR-TK](https://github.com/GeneDx/pgr-tk) and Tandem Repeats Finder ([TRF](https://tandem.bu.edu/trf/trf.html)) are **upstream data-generation tools**. TRF annotations
-are optional.
+[PGR-TK](https://github.com/GeneDx/pgr-tk) and Tandem Repeats Finder ([TRF](https://tandem.bu.edu/trf/trf.html)) are **upstream data-generation tools**. See `PGRTK` for instructions on generating the input files. TRF annotations are optional.
 
 Use `--mafft /path/to/mafft`, `--minimap2 /path/to/minimap2`, or
 `--needle /path/to/needle` to select executables.

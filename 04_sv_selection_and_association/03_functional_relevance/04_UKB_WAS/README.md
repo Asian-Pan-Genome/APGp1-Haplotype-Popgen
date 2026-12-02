@@ -6,9 +6,9 @@ This repository contains the scripts and workflows used for structural variant (
 
 # Overview
 
-The final manuscript analysis starts from the 378 discovery candidates and reports 162 candidates intersecting UK Biobank, with 35 showing significant associations after Bonferroni correction (Fig. 4d; Supplementary Table 20). The QC-passed association cohort contains 328,896 individuals.
+The analysis starts from the 378 discovery candidates and reports 162 candidates intersecting UK Biobank, with 35 showing significant associations after Bonferroni correction.
 
-The original matching stage processed 490,086 UKB individuals and retained 970 merged SV representations. Those historical representation counts are not the number of final candidate IDs. Preserve the representation-to-candidate mapping and restrict summaries to the final378 set.
+The original matching stage processed 490,086 UKB individuals; the QC-passed association cohort contains 328,896 UKB European individuals.
 
 Association testing was performed for:
 
@@ -273,7 +273,3 @@ If you use this workflow or codebase, please cite the corresponding study and th
 - English et al. 2022. Truvari
 - Carss et al. 2025. UKB DRAGEN SV callsets
 - PheWAS R package: https://github.com/PheWAS/PheWAS
-
-## Final figure and reporting
-
-Use Bonferroni-corrected P values, rank associations consistently and retain biomarker/PheWAS phenotype-group labels. Proteomic, metabolomic and PheWAS tests have separate correction families. Export candidate ID, resource SV ID, beta or odds ratio, standard error, raw/corrected P, tested sample size and phenotype label. A historical merged SV representation is not an additional discovery candidate.
