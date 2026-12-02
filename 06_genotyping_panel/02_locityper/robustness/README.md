@@ -1,6 +1,6 @@
 # Locityper classification robustness
 
-Assess sample-split reproducibility and retention of locus labels under thresholds/resampling (Supplementary Tables 31–33).
+Assess sample-split reproducibility and retention of locus labels under thresholds/resampling.
 
 ## Inputs and study settings
 
@@ -18,11 +18,5 @@ Subset-specific labels, confusion matrices, agreement metrics and per-locus thre
 
 | Entry | Role |
 | --- | --- |
-| [../README.md](../README.md) | Current classification overview |
-| [../panel_evaluation/02_classify_loci.py](../panel_evaluation/02_classify_loci.py) | Existing classification entry |
-
-## Availability
-
-The current locus-classification implementation is linked above. Separate final sample-splitting, nine-setting comparison and bootstrap-retention drivers and frozen split memberships are not included in this directory.
-
-Source: revised manuscript, response and supplementary information (28 November 2026); [study resources and access](../../../README.md#data-access).
+| [../README.md](../README.md) | Classification overview |
+| [../panel_evaluation/02_classify_loci.py](../panel_evaluation/02_classify_loci.py) | Classification script |
