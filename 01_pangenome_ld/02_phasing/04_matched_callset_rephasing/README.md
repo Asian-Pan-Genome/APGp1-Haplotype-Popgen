@@ -1,18 +1,32 @@
-# Fixed-callset statistical rephasing
+# Statistical rephasing of fixed assembly genotypes
 
-Hold assembly-derived genotypes constant while comparing native and statistically inferred phase. The study considers 160 individuals against assembly-native phase and a separate 136-proband comparison against pedigree-informed phase.
+Hold assembly-derived genotypes constant while comparing native and statistically inferred phase. The assembly-relative comparison uses 160 individuals. The GZ3 pedigree-relative comparison uses 136 probands and evaluates both phases on identical markers and common phase blocks.
 
-## Inputs
+## Workflow
 
-Original and rephased assembly BCFs, the actual scaffold BCF, the CHM13-native reference panel, genetic maps and the sample list for each comparison. The pedigree comparison also requires the same pedigree reference for both phase estimates.
+| Order | Directory | Operation |
+| --- | --- | --- |
+| 1 | [scripts](scripts/README.md) | Rephase the assembly callset with the actual scaffold and audit unchanged genotypes. |
+| 2 | [assembly_reference](assembly_reference/README.md) | Prepare allele catalogues, exclude scaffold alleles and compare statistical phase with native assembly phase. |
+| 3 | [../03_pedigree_concordance](../03_pedigree_concordance/README.md) | Generate the strict pedigree reference and original-genotype eligibility files. This branch can run independently of steps 1–2. |
+| 4 | [pedigree_reference](pedigree_reference/README.md) | Combine the two upstream result trees, evaluate both assembly phases against pedigree phase, then summarize and plot. |
 
-## Analysis
+Existing completed outputs can be supplied at the relevant stage. GZ3 reads the assembly and strict pedigree results and runs new comparisons on their common markers; it does not rerun SHAPEIT5 or combine previously calculated rates.
 
-1. Scaffold statistical phasing at selected assembly-native sites. Check genotype dosage, missingness and ploidy across the full callset to establish that the comparison changes phase only.
-2. Match exact alleles and exclude every allele used in the actual scaffold. Define all non-scaffold, in-panel non-scaffold and out-of-panel marker sets separately.
-3. Compare genotype-concordant heterozygotes in compatible phase blocks. Use the same eligible markers for the native and statistical arms of the pedigree comparison.
-4. Pool chromosome counts within individuals and calculate mixed-marker switch/flip metrics using the [shared definitions](../README.md#metrics).
+## Inputs and marker sets
 
-## Outputs
+Provide native assembly genotypes, the full statistically rephased callset, the **actual scaffold BCF used in that phasing run**, the complete panel allele catalogue and CHM13 genetic maps. GZ3 also requires the pre-intersection `strict/chrN/SAMPLE/input/reference.bcf` and `input/raw.eligible.bcf` from the pedigree workflow. `ALL/reference.bcf` already carries restrictions imposed by the short-read comparison and is not the GZ3 reference.
 
-Genotype-concordance checks and per-individual counts/rates for each reference and marker set. Keep assembly-relative and pedigree-relative results separate because their comparators and eligible markers differ. The [scaffold-extension scripts](../02_out_of_panel/README.md) describe the earlier implementation.
+Let `C` denote each comparison's shared genotype-concordant phased heterozygotes, `S` all exact alleles in the actual scaffold and `P` the complete panel allele catalogue.
+
+| Marker set | Definition |
+| --- | --- |
+| `ALL_NON_SCAFFOLD` | `C` minus `S`. |
+| `OUT_OF_PANEL` | `C` minus the union of `S` and `P`. |
+| `IN_PANEL_NON_SCAFFOLD` | `C` intersect `P`, excluding `S`. |
+
+Keys use CHROM/POS/REF/ALT. All scaffold alleles are excluded, including alleles absent from the panel or carrying unusable sample calls. Multiallelic catalogue ALT alleles are expanded for membership only. GZ3 additionally requires original complete heterozygous child genotypes in `raw.eligible.bcf` and refines phase blocks across all three phase sources.
+
+Each marker set is scored independently on a mixed SNP–indel–SV chain. Chromosome counts are summed within individuals before calculating the [shared metrics](../README.md#metrics). The comparisons use different references and eligible markers. Pedigree-informed phase and native assemblies share parental information.
+
+Software: BCFtools, WhatsHap v2.8 and the Python packages in [requirements.txt](requirements.txt). New statistical phasing uses SHAPEIT5 v5.1.1. No additional region mask or cohort MAF filter is imposed by the evaluation modules. Set `MISSING_PS=chromosome` only for ligated chromosome-wide phase without PS tags.
