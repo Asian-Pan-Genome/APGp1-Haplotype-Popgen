@@ -6,7 +6,6 @@ export PIPE_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 export WORK="${ROOT}/4.demographic_simulation"
 export ASM_DEMES_MODEL="${PIPE_DIR}/../models/assembly/best_fit.yaml"
 export CONDA_ENV="popgen"
-export CONDA_R_ENV="R4.3.1"
 export CONDA_ACTIVATE="${CONDA_ACTIVATE:-/path/to/conda/bin/activate}"
 export PARTITION="your_partition"
 

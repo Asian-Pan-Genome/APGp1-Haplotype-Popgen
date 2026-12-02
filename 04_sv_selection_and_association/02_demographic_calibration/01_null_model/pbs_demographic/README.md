@@ -11,10 +11,10 @@ Observed PBS scores, SV VCFs, population sample lists and a recombination bedGra
 1. Build the folded assembly SFS, fit population history with moments and select model parameters (`01`–`03`).
 2. Annotate observed SVs with allele-frequency and recombination context (`04`).
 3. Simulate neutral sites in 2-Mb blocks and score PBS for the assembly model and OutOfAfrica_3G09 model separately (`05`–`06`). Array indices identify five recombination bins.
-4. Merge neutral scores and calculate matched site-level P values and diagnostic q values (`07`). These q values describe individual site tests; set-level discovery FDR is defined in the [calibration workflow](../../02_calibration_and_fdr/README.md).
+4. Merge neutral scores and calculate matched site-level empirical P values ([07.merge_and_p.sh](07.merge_and_p.sh)).
 
-[submit_all.sh](submit_all.sh) schedules the preparation, fitting and simulation stages with Slurm. Dependencies include BCFtools/HTSlib, Python with NumPy, pandas, pysam, moments, demes, msprime and stdpopsim, and R/qvalue.
+[submit_all.sh](submit_all.sh) schedules the preparation, fitting and simulation stages with Slurm. Dependencies include BCFtools/HTSlib and Python with NumPy, pandas, pysam, moments, demes, msprime and stdpopsim.
 
 ## Outputs
 
-Model fits, annotated observed scores, neutral-site tables and empirical site-level probabilities under `WORK`.
+Model fits, annotated observed scores, neutral-site tables and empirical site-level probabilities under `WORK`. The final tables are `assembly.PBS.empirical.p.tsv` and `pangenie.PBS.empirical.p.tsv`; [08.plot_pbs_diagnostics.sh](08.plot_pbs_diagnostics.sh) reads these files to generate the diagnostic plots.
