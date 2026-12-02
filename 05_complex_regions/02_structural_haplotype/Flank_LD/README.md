@@ -177,9 +177,3 @@ python3 median_flanking_r2.py \
 Empirical P values may be `NA` if the target flanks are shorter than requested,
 too few valid backgrounds are available, or background flanks fail the applicable
 completeness requirement. Check `status` and `valid_backgrounds` for details.
-
-## Revised primary analysis and outputs
-
-The main analysis uses median cross-flank SNP r² in the two 100-kb flanks, with SNP MAF ≥0.05 and missingness ≤0.05. Compare against 1,000 simple-region controls selected from up to 20,000 attempts, matching core length within 10 kb and prioritizing flanking SNP counts within 10%, allowing a left/right swap. Apply the same statistic/filtering to local controls within ±5 Mb for nominal outliers. Report a P value only with complete target flanks and the requested valid-control count. The study identifies 139 nominal outliers, 103 retaining local-background support (Fig. 5a; Supplementary Fig. 39; Supplementary Table 21).
-
-The multiallelic D′ analysis is complementary: 20 × 2.5-kb blocks per 50-kb flank, pair-specific complete haplotypes and up to seven informative SNPs per block. Region maxima must be compared with background maxima; pair tests use distance-matched background pairs. Keep region-level P values, significant-pair fractions and boundary-prefix maxima as separate outputs. The detailed run recipes above describe the included implementation.
