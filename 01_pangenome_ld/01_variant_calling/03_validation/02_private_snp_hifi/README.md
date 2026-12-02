@@ -1,6 +1,6 @@
 # HiFi support for pangenome-private SNPs
 
-This module measures how conventional HiFi read alignment and variant calling reproduce pangenome-private SNP alleles and genotypes in 160 APGp1 individuals. The HiFi reads also contributed to the assemblies, so the comparison measures agreement with another analysis of the same sequencing data.
+This module measures how conventional HiFi read alignment and variant calling reproduce pangenome-private SNP alleles and genotypes in 160 APGp1 individuals.
 
 ## Workflow
 
