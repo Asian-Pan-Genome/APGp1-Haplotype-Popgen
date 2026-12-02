@@ -2,7 +2,7 @@
 
 Retrieve population frequencies from the phased 1,019-individual 1kGP ONT SV resource for matched candidate alleles.
 
-## Inputs and study settings
+## Inputs
 
 Use the release-v1.1 shapeit5-phased callset and population metadata from the source 1KG_ONT_VIENNA resource, together with representation-aware candidate matches.
 
