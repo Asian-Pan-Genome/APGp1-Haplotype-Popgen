@@ -86,7 +86,3 @@ rm temp/human.aln
 rm temp/apes.aln
 done > SVid.info
 ```
-
-## Selection-input boundary
-
-The final selection scans use autosomal biallelic SNPs/SVs at MAF ≥0.05 and the stringent pm151b-v3 mask. The commands above retain historical path conventions and require the external `pyscript/cutbyBed.py` helper plus resource-specific contig mappings. [Preprocessing](02_preprocessing/README.md) documents phase-preserving allele recoding; no finalized orchestration/audit is bundled there.
