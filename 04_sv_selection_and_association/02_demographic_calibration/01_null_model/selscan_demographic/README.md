@@ -1,6 +1,8 @@
 # Haplotype-statistic neutral simulations
 
-Generate neutral XP-EHH, XP-nSL, nSL and iHH12 scores while retaining the observed marker context. Assembly and PanGenie analyses use separate population-history models.
+Generate neutral XP-EHH, XP-nSL, nSL and iHH12 scores while retaining the observed marker context.
+
+Assembly and PanGenie analyses use separate population-history models.
 
 ## Inputs
 
