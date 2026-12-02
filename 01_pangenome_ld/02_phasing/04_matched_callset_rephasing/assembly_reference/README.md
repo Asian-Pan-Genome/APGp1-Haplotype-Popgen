@@ -35,4 +35,4 @@ Outputs include `prepared/chrN/` membership catalogues, per-sample WhatsHap resu
 
 `nonflip_SER=s/P` differs from total `SER=S/P`; `FER_per_variant=F/N`. See [classification helpers](classification/README.md) for marker classes and phase blocks.
 
-The [GZ3 comparison](../pedigree_reference/README.md) uses `prepared/chrN/` and `assembly/chrN/SAMPLE/ALL_NON_SCAFFOLD/` from this workflow together with the strict pedigree outputs. Keep those upstream files when proceeding to GZ3.
+The [pedigree-relative comparison](../pedigree_reference/README.md) uses `prepared/chrN/` and `assembly/chrN/SAMPLE/ALL_NON_SCAFFOLD/` from this workflow together with the strict pedigree outputs. Keep those upstream files for the pedigree-relative comparison.

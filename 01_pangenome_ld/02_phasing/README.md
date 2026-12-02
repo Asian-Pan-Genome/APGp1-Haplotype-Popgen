@@ -20,7 +20,7 @@ Reference resources: [CHM13-native 1kGP panel](https://s3-us-west-2.amazonaws.co
 
 ## Main analysis order
 
-Prepare pedigree and short-read phases with `03_pedigree_concordance/upstream`, then run the strict pedigree comparison. Independently, rephase fixed assembly genotypes and run the assembly-relative comparison in `04_matched_callset_rephasing`. GZ3 then reads both result trees, matches the two assembly phases to the same pedigree reference and common blocks, and produces chromosome and per-individual comparisons. The [fixed-callset workflow](04_matched_callset_rephasing/README.md#workflow) lists these dependencies; its [GZ3 entry points](04_matched_callset_rephasing/pedigree_reference/README.md#run) cover input checks, comparison, summary and plotting.
+Prepare pedigree and short-read phases with `03_pedigree_concordance/upstream`, then run the strict pedigree comparison. Independently, rephase fixed assembly genotypes and run the assembly-relative comparison in `04_matched_callset_rephasing`. The pedigree-relative comparison then reads both result trees, matches the two assembly phases to the same pedigree reference and common blocks, and produces chromosome and per-individual comparisons. The [fixed-callset workflow](04_matched_callset_rephasing/README.md#workflow) lists these dependencies; the [pedigree-relative entry points](04_matched_callset_rephasing/pedigree_reference/README.md#run) cover input checks, comparison, summary and plotting.
 
 ## Metrics
 

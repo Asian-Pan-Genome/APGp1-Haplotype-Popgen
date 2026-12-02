@@ -44,7 +44,7 @@ REQUIRED = {
     "sample", "scope", "method", "chromosome_coverage", "n_chromosomes",
     "n_expected_chromosomes", "chromosomes", "missing_chromosomes", *COUNTS, *METRICS,
 }
-STEM = "gz3_nonflip_SER_FER"
+STEM = "pedigree_comparison_nonflip_SER_FER"
 
 def canonical_scope(value):
     return value.strip().upper().replace("-", "_")
@@ -88,7 +88,7 @@ def read_summary(path):
     report_path = path.parent / "report.json"
     report = json.loads(report_path.read_text()) if report_path.is_file() else None
     if report is not None and report.get("status") != "COMPLETE":
-        raise ValueError("The source report is INCOMPLETE. Finish the original GZ3 report before replotting.")
+        raise ValueError("The source report is INCOMPLETE. Complete the pedigree-comparison report before plotting.")
     expected_chroms = None
     if report is not None:
         expected_chroms = frozenset(report["expected_chromosomes"])
@@ -100,13 +100,13 @@ def read_summary(path):
             raise ValueError("Repeated input column")
         missing = REQUIRED - set(fields)
         if missing:
-            raise ValueError("Missing GZ3 summary columns: " + ", ".join(sorted(missing)))
+            raise ValueError("Missing pedigree-comparison summary columns: " + ", ".join(sorted(missing)))
         for line, raw in enumerate(reader, 2):
             if None in raw or any(v is None for v in raw.values()):
                 raise ValueError(f"Malformed/truncated input at line {line}")
             scope, method = raw["scope"], raw["method"]
             if scope not in SCOPES or method not in METHODS:
-                raise ValueError(f"Unexpected scope/method at line {line}; use GZ3 ser_fer.individual.tsv")
+                raise ValueError(f"Unexpected scope/method at line {line}; use ser_fer.individual.tsv from the pedigree-relative comparison")
             if not raw["sample"].strip():
                 raise ValueError(f"Empty sample ID at line {line}")
             key = (raw["sample"], scope, method)
@@ -135,9 +135,9 @@ def read_summary(path):
                 check_rate(raw[metric], r[num], r[den], f"line {line}, {metric}")
             rows.append(r)
     if not rows:
-        raise ValueError("No GZ3 summary rows found")
+        raise ValueError("No pedigree-comparison summary rows found")
     if set(r["scope"] for r in rows) != set(SCOPES):
-        raise ValueError("The input must contain all three GZ3 scopes; the fixed Holm family is 3 scopes x 2 metrics.")
+        raise ValueError("The input must contain all three pedigree-comparison marker sets; the fixed Holm family is 3 scopes x 2 metrics.")
     if report is not None and len({r["sample"] for r in rows}) != report["expected_individuals"]:
         raise ValueError("Input/report individual count mismatch")
     return rows, report
@@ -351,8 +351,8 @@ def plot_figure(scopes, data, tests, summary, args, destination, stem):
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     source = parser.add_mutually_exclusive_group(required=True)
-    source.add_argument("--summary", type=Path, help="GZ3 ser_fer.individual.tsv")
-    source.add_argument("--summary-dir", type=Path, help="Existing GZ3 report directory containing ser_fer.individual.tsv")
+    source.add_argument("--summary", type=Path, help="ser_fer.individual.tsv from the pedigree-relative comparison")
+    source.add_argument("--summary-dir", type=Path, help="Pedigree-comparison report directory containing ser_fer.individual.tsv")
     parser.add_argument("-o", "--outdir", type=Path, required=True)
     parser.add_argument("--scope", "--scopes", nargs="+", type=canonical_scope, choices=SCOPES, default=list(DISPLAY_SCOPES))
     parser.add_argument("--tests", choices=("holm", "raw", "none"), default="holm")

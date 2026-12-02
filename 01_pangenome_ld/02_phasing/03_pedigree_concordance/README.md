@@ -37,4 +37,4 @@ python3 workflow/03.classify_isolated_flips.py merge \
 
 Per-individual switch/flip counts and rates, variant-class isolated-flip counts, marker denominators and chromosome coverage tables. Duplicate positions are excluded before genotype filtering. Counts are summed within individuals across chromosomes; definitions are in the [parent metric table](../README.md#metrics).
 
-See [workflow](workflow/README.md) for individual stages and [plots](plots/README.md) for visualization. The pre-intersection pedigree outputs also supply the [GZ3 comparison](../04_matched_callset_rephasing/pedigree_reference/README.md). The comparison measures pedigree concordance because parental information also contributes to native assembly phase.
+See [workflow](workflow/README.md) for individual stages and [plots](plots/README.md) for visualization. The pre-intersection pedigree outputs also supply the [pedigree-relative comparison](../04_matched_callset_rephasing/pedigree_reference/README.md). The comparison measures pedigree concordance because parental information also contributes to native assembly phase.
