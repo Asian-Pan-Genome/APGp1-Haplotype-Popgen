@@ -1,6 +1,6 @@
 # Assembly demographic model
 
-Fit population sizes, split times and migration in an AFR,(CHA,OTH) model using the folded joint site-frequency spectrum (SFS). The fitted model supplies neutral expectations for assembly-based selection analyses.
+Fit population sizes, split times and migration in an AFR,(CHA,OTH) model using the folded joint site-frequency spectrum (SFS). PBS and haplotype-based selection statistics share this model.
 
 ## Inputs and requirements
 
@@ -28,10 +28,12 @@ bash 02.fit_model.sh 0
 bash 03.select_best_fit.sh
 ```
 
-Additional run indices can be processed before selecting the best fit.
+For Slurm, set `PARTITION` and `MOMENTS_RESTARTS` in the configuration, then run [04.submit_inference.sh](04.submit_inference.sh). It schedules SFS preparation, the fit array and best-fit selection in order. The default remains one optimization run.
+
+To submit an additional range of run indices after SFS preparation, use [05.submit_fit_range.sh](05.submit_fit_range.sh) with `FIRST_INDEX LAST_INDEX`, then select the best fit after those jobs finish.
 
 ## Outputs
 
 Under `WORK/assembly/`, the workflow writes the callable length, folded SFS, per-run model/parameter files and optimizer logs. Selected results are written to `moments/best/` as `best_fit.yaml`, `best_fit.tsv` and `all_restarts.tsv`.
 
-The root [best_fit.yaml](best_fit.yaml), [best_fit.tsv](best_fit.tsv) and [all_restarts.tsv](all_restarts.tsv) record the study model used by PBS and haplotype-statistic simulations. Model optimization runs and neutral simulation replicates are separate stages.
+The root [best_fit.yaml](best_fit.yaml), [best_fit.tsv](best_fit.tsv) and [all_restarts.tsv](all_restarts.tsv) record the study model used by PBS and haplotype-statistic simulations. Both simulation configurations default to the same root `best_fit.yaml`. To use a new fit, set `ASM_DEMES_MODEL` in both configurations to its selected YAML. Model optimization runs and neutral simulation replicates are separate stages.

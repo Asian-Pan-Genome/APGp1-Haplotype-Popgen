@@ -67,8 +67,9 @@ export RECOMB_COORDS="one_based_inclusive"
 export RECOMB_BEDGRAPH="/path/to/autosome.bedGraph"
 export RECOMB_UNIT="per_bp"      # cM_Mb or per_bp
 
-# Existing PBS v2 work. Assembly reuses your frozen moments/Demes model; no demographic re-fitting here.
+# PBS results used for optional score-table joins.
 export PBS_V2_WORK="/path/to/pbs_project/4.demographic_simulation"
+# Shared assembly model; model inference is managed in models/assembly.
 export ASM_DEMES_MODEL="${PIPE_DIR}/../models/assembly/best_fit.yaml"
 
 # ------------------------- A. assembly track -------------------------

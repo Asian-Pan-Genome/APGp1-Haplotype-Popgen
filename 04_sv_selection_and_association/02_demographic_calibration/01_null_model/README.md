@@ -10,8 +10,8 @@ Callable autosomal SNPs, population sample lists, observed variants/scores and a
 
 | Module | Analysis |
 | --- | --- |
-| [Assembly model](models/assembly/README.md) | Shared fitted AFR,(CHA,OTH) model with population sizes, splits and symmetric migration. |
-| [PBS](pbs_demographic/README.md) | Model fitting and neutral site simulations across recombination bins. |
+| [Assembly model](models/assembly/README.md) | Infer and store the shared AFR,(CHA,OTH) model, with population sizes, splits and symmetric migration. |
+| [PBS](pbs_demographic/README.md) | Generate neutral PBS site distributions across recombination bins using the shared model. |
 | [Haplotype statistics](selscan_demographic/README.md) | Simulate observed marker contexts, calculate selscan statistics and normalize across autosomes. |
 
 Assembly simulations share the supplied fitted model. PanGenie CHB/CEU/YRI simulations use the independent OutOfAfrica_3G09 model.

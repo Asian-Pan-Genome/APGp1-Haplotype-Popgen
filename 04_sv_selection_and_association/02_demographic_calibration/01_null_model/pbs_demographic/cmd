@@ -1,28 +1,4 @@
-# Historical interactive command examples; not a workflow driver.
-# Configure config.sh and use the documented numbered stages.
-	 nohup bash 00.prepare.sh > 00.prepare.sh.log 2>&1 &
-	 sbatch  -J ASMsfs -N 1 --ntasks=1 --cpus-per-task=4 -p cpu64,cpu128 --mem=64G -e log/01.prepare_assembly_sfs.e -o log/01.prepare_assembly_sfs.o --wrap "bash 01.prepare_assembly_sfs.sh"
-	 sbatch --parsable -J ASMmom -N 1 --ntasks=1 --cpus-per-task=4 -p cpu64,cpu128 --mem=32G --array=0-$((MOMENTS_RESTARTS-1)) -e log/02.%A_%a.e -o log/02.%A_%a.o --wrap "bash 02.fit_assembly_moments.sh \${SLURM_ARRAY_TASK_ID}"
-	 sed -i '/^generation_time:/d' models/assembly.initial.yaml
-	 for i in 0; do sbatch -J fit.$i -N 1 --ntasks=1 --cpus-per-task=2 -p cpu64,cpu128 --mem=10G -e log/02.fit_assembly_moments.$i.e -o log/02.fit_assembly_moments.$i.o --wrap "bash 02.fit_assembly_moments.sh $i" ;done 
-	 for i in 0; do sbatch -J fit.$i -N 1 --ntasks=1 --cpus-per-task=1 -p cpu64,cpu128 --mem=10G -e log/02.fit_assembly_moments.$i.v2.e -o log/02.fit_assembly_moments.$i.v2.o --wrap "bash 02.fit_assembly_moments.sh $i" ;done
-	 WORK=/path/to/pbs_project/4.demographic_simulation/
-	 mkdir -p ${WORK}/assembly/moments/frozen
-
-cp models/assembly.initial.yaml \
-   ${WORK}/assembly/moments/frozen/assembly.final.yaml
-
-cp models/assembly.options.yaml \
-   ${WORK}/assembly/moments/frozen/assembly.options.final.yaml
-
-cp ${WORK}/assembly/moments/fits/run_0/fit.tsv \
-   ${WORK}/assembly/moments/frozen/final.fit.tsv
-	 bash 03.select_best_assembly.sh 
-	 sbatch -J PBSobs -N 1 --ntasks=1 --cpus-per-task=1 -p cpu64,cpu128 --mem=32G -e log/04.annotate_observed.e -o log/04.annotate_observed.o --wrap "bash 04.annotate_observed.sh"
-	 sbatch -J ASMnull -N 1 --ntasks=1 --cpus-per-task=1 -p cpu64,cpu128 --mem=32G -e log/05.simulate_assembly.e -o log/05.simulate_assembly.o --wrap "bash 05.simulate_assembly.sh"
-	 sbatch -J PGnull -N 1 --ntasks=1 --cpus-per-task=1 -p cpu64,cpu128 --mem=32G -e log/06.simulate_pangenie.e -o log/06.simulate_pangenie.o --wrap "bash 06.simulate_pangenie.sh"
-	 for i in {0..4}; do sbatch -J ASMnull.$i -N 1 --ntasks=1 --cpus-per-task=1 -p cpu64,cpu128 --mem=32G -e log/05.simulate_assembly.$i.e -o log/05.simulate_assembly.$i.o --wrap "bash 05.simulate_assembly.sh $i" ;done
-	 for i in {0..4}; do sbatch -J PGnull.$i -N 1 --ntasks=1 --cpus-per-task=1 -p cpu64,cpu128 --mem=32G -e log/06.simulate_pangenie.$i.e -o log/06.simulate_pangenie.$i.o --wrap "bash 06.simulate_pangenie.sh $i" ;done
-	 sbatch -J PBSemp -N 1 --ntasks=1 --cpus-per-task=1 -p cpu64,cpu128 --mem=32G -e log/07.merge_and_p.e -o log/07.merge_and_p.o --wrap "bash 07.merge_and_p.sh"
-	 bash 08.plot_pbs_diagnostics.sh
-
+#!/usr/bin/env bash
+# Submit the PBS preparation, annotation, simulation and empirical-P workflow.
+HERE="$(cd "$(dirname "$0")" && pwd)"
+exec bash "${HERE}/submit_all.sh"

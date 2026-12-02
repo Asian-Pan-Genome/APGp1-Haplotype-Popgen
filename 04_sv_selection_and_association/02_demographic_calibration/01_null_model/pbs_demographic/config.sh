@@ -4,6 +4,7 @@
 export ROOT="/path/to/pbs_project"
 export PIPE_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 export WORK="${ROOT}/4.demographic_simulation"
+export ASM_SAMPLES_DIR="${PIPE_DIR}/../models/assembly/samples"
 export ASM_DEMES_MODEL="${PIPE_DIR}/../models/assembly/best_fit.yaml"
 export CONDA_ENV="popgen"
 export CONDA_ACTIVATE="${CONDA_ACTIVATE:-/path/to/conda/bin/activate}"
@@ -35,30 +36,13 @@ export RECOMB_UNIT="per_bp"
 #    PBS1 is therefore the CHA branch.
 # ================================================================
 
-# High-quality neutral AUTOSOMAL SNP VCF from the assembly-derived panel.
-# It must contain the sample IDs in samples/CHA.txt, samples/non_EAS_AFR.txt,
-# and samples/AFR.txt. Do NOT pre-filter by MAF for demographic fitting.
-export ASM_NEUTRAL_SNP_VCF="/path/to/assembly.neutral.snps.vcf.gz"
-
-# Neutral callable mask for fitting the demographic SFS.
-# Prefer easy/callable minus coding/conserved/known-selected/centromeric intervals.
-export ASM_NEUTRAL_BED="/path/to/chm13.pm151b-v3.easy.bed.gz"
-
 # Observed SV PBS output made by:
 # pbscan -vcf <assembly SV VCF> -pop1 CHA.txt -pop2 non_EAS_AFR.txt -pop3 AFR.txt ...
 export ASM_OBS_PBS="/path/to/assembly.sv.pbs"
 export ASM_OBS_SV_VCF="/path/to/assembly.svs.vcf"
 
-# Folded 3D SFS projection, in HAPLOID chromosomes.
-# All three populations are projected to 80; OTH has exactly 80 chromosomes.
-export ASM_SFS_PROJ=80
+# Mutation rate for assembly neutral simulations.
 export ASM_MU="1.25e-8"
-#export MOMENTS_RESTARTS=30
-#export MOMENTS_PERTURB=1
-export MOMENTS_RESTARTS=1
-export MOMENTS_PERTURB=0
-export MOMENTS_MAXITER=5000
-#export MOMENTS_MAXITER=3000
 
 # ================================================================
 # B. 1KGP PANGENIE-GENOTYPED PBS SUPPORT
