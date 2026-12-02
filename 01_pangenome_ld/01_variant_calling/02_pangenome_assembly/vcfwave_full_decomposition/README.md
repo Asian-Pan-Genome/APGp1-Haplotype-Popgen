@@ -19,7 +19,6 @@ The downstream workflow includes:
 
 ---
 
-
 # Requirements
 
 ## Software
@@ -56,23 +55,3 @@ Subsequent processing included:
 ## Added-variant analysis
 
 [`vcfwave_added_variants/`](vcfwave_added_variants/) compares prepared primary and fully vcfwave-decomposed SNP, indel and SV callsets. It summarizes added and shared records by GIAB v3.6 genomic context and MAF, and relates added-record counts to source-bubble allele lengths. See its README for configuration and commands; downstream summaries use autosomes.
-
----
-
-# Citation
-
-If you use this repository, please cite:
-
-> Asian Pan-Genome Project (APGp1) study manuscript.
-
----
-
-# Notes
-
-- All analyses were performed on the T2T-CHM13v2.0 coordinate system.
-- Telomeric and centromeric regions were masked prior to downstream analyses.
-- Structural variants were sequence-resolved and fully normalized before filtering.
-
-## Study version and implementation boundary
-
-The study uses Minigraph–Cactus v2.7.2 and vcfwave v1.0.13. The supplied added-variant module compares prepared callsets; it does not regenerate the full graph/decomposition pipeline. Keep the original bubble identity when tracing added primitive records and distinguish a representation change from newly discovered biological variation.
