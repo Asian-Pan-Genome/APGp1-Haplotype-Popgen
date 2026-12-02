@@ -8,7 +8,7 @@ Use the 97-unrelated-person CHA LR/SR comparison, Relate ARGs and the correspond
 
 ## Analysis
 
-The canonical implementation is in `05_complex_regions/03_dolores`; this directory provides a navigation entry rather than a second implementation. Retain clades with ≥10 supporting mutations, span ≥50 kb and 10 to N−10 carrier haplotypes. Significance requires both DoLoReS tests to exceed −log10(P) = 12.
+The canonical implementation is in `05_complex_regions/05_dolores`; this directory provides a navigation entry rather than a second implementation. Retain clades with ≥10 supporting mutations, span ≥50 kb and 10 to N−10 carrier haplotypes. Significance requires both DoLoReS tests to exceed −log10(P) = 12.
 
 ## Outputs
 
@@ -18,7 +18,7 @@ Filtered clades, merged significant intervals and SCR/inversion intersections.
 
 | Entry | Role |
 | --- | --- |
-| [../../05_complex_regions/03_dolores/README.md](../../05_complex_regions/03_dolores/README.md) | Canonical DoLoReS workflow |
+| [../../05_complex_regions/05_dolores/README.md](../../05_complex_regions/05_dolores/README.md) | Canonical DoLoReS workflow |
 
 ## Availability
 
