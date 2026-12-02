@@ -1,6 +1,6 @@
 # Structural haplotypes and flanking linkage
 
-The revised study applies a common automated refinement across 2,111 autosomal SCRs. Extract each SCR with ±5-kb flanks from the 536 sampled haplotypes and exclude gapped sequences. Initial TRF v4.10.0 masking uses identity ≥80% and repeat length >600 bp. PGR-TK v0.6.0 tests the three (k,w,min-span) combinations (56,48,12), (31,20,12), (17,10,8), crossed with branch sizes 32/16/8 and a 1,000-bp bundle cutoff; select the parameter set with maximum mean principal-bundle coverage. The -r setting follows sequence length.
+This directory contains scripts and workflows for PGR-TK refinement, calculating flanking LD and estimating population differentiation.
 
 | Workflow | Contents |
 | --- | --- |
