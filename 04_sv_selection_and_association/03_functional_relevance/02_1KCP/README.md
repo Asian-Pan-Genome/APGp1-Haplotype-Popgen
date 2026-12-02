@@ -27,7 +27,7 @@ The representative-association table from step 03 summarizes candidates. Enrichm
 
 ## Run
 
-Matching and extraction require Bash, Truvari, bcftools, bedtools and standard Unix utilities. Enrichment requires Python 3 with pandas, NumPy and SciPy.
+Matching and extraction require `Bash`, `Truvari`, `bcftools`, `bedtools`. Enrichment requires `Python 3` with `pandas`, `NumPy` and `SciPy`.
 
 Run from the directory containing the input files, or set their paths in the script:
 
