@@ -4,21 +4,25 @@ Nominate linked SV candidates using allele-frequency differentiation and haploty
 
 ## Inputs and Analysis
 
-Assembly discovery uses CHA/OTH/AFR = 99/40/49 diploid individuals. PBS population order is CHA, OTH, AFR; XP statistics compare CHA with AFR; iHH12 is within CHA. Use polarized biallelic variants with MAF ≥0.05 and the stringent selection mask. selscan is v2.0.0 and norm is v1.3.0.
+Assembly discovery uses CHA/OTH/AFR = 99/40/49 diploid individuals. PBS population order is CHA, OTH, AFR; XP statistics compare CHA with AFR; iHH12 is within CHA. Use polarized biallelic variants with MAF ≥0.05 and the stringent genomic mask (pm151b-v3).
 
-The final discovery set uses **PBS, XP-EHH, XP-nSL and iHH12**. Signed positive XP scores support CHA. nSL is retained only as a historical/diagnostic analysis.
+The final discovery set uses **PBS, XP-EHH, XP-nSL and iHH12**. Signed positive XP scores support CHA.
 
-Nominate observed outliers using the upper tails of focal-site and regional statistics. Regional PBS is the maximum from overlapping 100-SNP windows with 50-SNP steps. For haplotype statistics, regional evidence is the fraction of markers with normalized score ≥2 in the same non-overlapping 100-kb interval after removing the focal SV, requiring at least ten remaining markers. These scan markers can include SNPs and SVs.
+Nominate observed outliers using the upper tails of focal-site and regional statistics.
 
-Calibrate site and region scores separately under the demographic model. Candidate support requires both demographic P values <0.05 for the same statistic. The formal 378-SV list is the union of four-statistic support; 120 SVs have support from at least two statistics. Mean-score Manhattan tracks are visualizations and do not replace the regional-tail-fraction test.
+Regional PBS is the maximum from overlapping 100-SNP windows with 50-SNP steps.
+
+For haplotype statistics, regional evidence is the fraction of markers with normalized score ≥2 in the same non-overlapping 100-kb interval after removing the focal SV, requiring at least ten remaining markers.
+
+Calibrate site and region scores separately under the demographic model (see [02_demographic_calibration](https://github.com/Asian-Pan-Genome/APGp1-Haplotype-Popgen/tree/main/04_sv_selection_and_association/02_demographic_calibration)). Candidate support requires both demographic P values <0.05 for the same statistic.
 
 ## Outputs
 
-Site/window scores and per-statistic empirical probabilities, followed by final support labels and candidate IDs. Candidate filtering and plug-in FDR are documented in the demographic-calibration directory.
+Site/window scores and per-statistic empirical probabilities, followed by final support labels and candidate IDs.
 
-## Available files
+## Workflow & Available files
 
-| Entry | Role |
+| Analysis | Contents |
 | --- | --- |
 | [01_PBS/README.md](01_PBS/README.md) | Site and window PBS |
 | [03_iHH12/README.md](03_iHH12/README.md) | Within-CHA haplotype homozygosity |
