@@ -7,7 +7,7 @@ Generate GATK small-variant callsets, Manta SV callsets & PanGenie-genotyped SV 
 Use paired-end 150-bp reads, fastp v0.23.4 (`-u 30 -q 20`) and 33× downsampled clean data.
 For small variants: Align with BWA-MEM; call with GATK HaplotypeCaller v4.1.8.1.
 For Manta SV discovery: Align with BWA-MEM; call with Manta v1.16.
-For PanGenie SV genotyping: QC-passed reads were genotyped with HPRCy1+HGSVC3 pangenome[download here](https://s3-us-west-2.amazonaws.com/human-pangenomics/pangenomes/scratch/2024_02_23_minigraph_cactus_hgsvc3_hprc/hgsvc3-hprc-2024-02-23-mc-chm13.vcf.gz)
+For PanGenie SV genotyping: QC-passed reads were genotyped with HPRCy1+HGSVC3 pangenome [download here](https://s3-us-west-2.amazonaws.com/human-pangenomics/pangenomes/scratch/2024_02_23_minigraph_cactus_hgsvc3_hprc/hgsvc3-hprc-2024-02-23-mc-chm13.vcf.gz)
 
 ## Outputs
 
@@ -26,4 +26,4 @@ Per-sample alignments/gVCFs and merged, cohort-level SNP/indel/SV VCFs.
 | [scripts/06.vqsr_snp.sh](scripts/06.vqsr_snp.sh) | SNP VQSR |
 | [scripts/07.vqsr_indel.sh](scripts/07.vqsr_indel.sh) | Indel VQSR |
 | [scripts/](scripts/) | Manta calling |
-| [see PanGenie cmd part here](https://github.com/Asian-Pan-Genome/APGp1-Haplotype-Popgen/tree/main/06_genotyping_panel/01_pangenie) | Genotyping pipeline |
+| [see PanGenie part here](https://github.com/Asian-Pan-Genome/APGp1-Haplotype-Popgen/tree/main/06_genotyping_panel/01_pangenie) | Genotyping pipeline |
