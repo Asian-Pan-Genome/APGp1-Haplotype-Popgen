@@ -1,3 +1,8 @@
+"""Restore original haplotype orientation after imputation.
+
+Inputs are plain-text VCFs with unique variant IDs and GT-only sample fields.
+The corrected VCF is written to standard output; -c reports disagreements,
+and -m masks one randomly selected allele at each listed variant."""
 import argparse
 import sys
 import textwrap
@@ -9,14 +14,14 @@ parser = argparse.ArgumentParser(prog='VCF_cor',
                                  description=textwrap.dedent('''\
 Description
 
-    Correct the pangenome vcf to the original phasing state after shapit5 or beagle imputation
+    Restore original haplotype orientation after SHAPEIT5 or Beagle imputation
 '''))
 
 parser.add_argument('-org', metavar='file', help='original vcf')
 parser.add_argument('-ph', metavar='file', help='phased vcf')
 parser.add_argument('-l', metavar='file', help='variant list')
-parser.add_argument('-c', default=False, action='store_true', help='check concordance when ignoring missing')
-parser.add_argument('-m', default=False, action='store_true', help='random get missing sites')
+parser.add_argument('-c', default=False, action='store_true', help='report genotype or phase disagreements at called alleles')
+parser.add_argument('-m', default=False, action='store_true', help='mask one random allele at each listed variant')
 
 if len(sys.argv) == 1:
     parser.print_help()
@@ -32,7 +37,6 @@ def read_vcf(fh):
             header.append(line.strip())
             continue
         elif line.startswith('#'):
-            #header.append(line.strip())
             head = line.strip().split('\t')
             continue
         fields = line.strip().split('\t')
@@ -55,11 +59,9 @@ def check(org, ph, sample):
         orgal = row.org.split("|")
         phal = row.ph.split("|")
         if orgal[0] == "." and (phal[1] != orgal[1] and phal[0] != orgal[1]):
-        #if orgal[0] == "." and phal[1] != orgal[1]:
             print("%s\t%i\t%s\t%s\t%s" % (sample, row.pos, row.id, row.org, row.ph))
             continue
         if orgal[1] == "." and (phal[1] != orgal[0] and phal[0] != orgal[0]):
-        #if orgal[1] == "." and phal[0] != orgal[0]:
             print("%s\t%i\t%s\t%s\t%s" % (sample, row.pos, row.id, row.org, row.ph))
             continue
         if orgal[0] != "." and orgal[1] != ".":
@@ -69,9 +71,7 @@ def check(org, ph, sample):
             if phal[1] != orgal[1] and phal[0] != orgal[0]:
                 if phal[1] == orgal[0] and phal[0] == orgal[1]:
                     print("%s\t%i\t%s\t%s\t%s\tsw" % (sample, row.pos, row.id, row.org, row.ph))
-        #if orgal[1] != phal[1] and orgal[1] != ".":
-        #    print("%s\t%i\t%s\t%s\t%s" % (sample, row.pos, row.id, row.org, row.ph))
-     
+
 def maskvialist(fh, l):
     changelog = []
     num = 0
@@ -80,7 +80,6 @@ def maskvialist(fh, l):
             print(line.rstrip())
             continue
         elif line.startswith('#'):
-            #header.append(line.strip())
             head = line.strip().split('\t')
             print(line.rstrip())
             num = len(head)
@@ -89,8 +88,6 @@ def maskvialist(fh, l):
         if fields[2] in l:
             random_number = random.randint(10, num)
             al = random.randint(0, 1)
-            #print(random_number)
-            #print(fields)
             orgalt = fields[random_number - 1]
             alt = fields[random_number - 1].split("|")
             alt[al] = "."
@@ -135,8 +132,6 @@ def fix_phased(org, ph, sample):
         prepos = row.pos
     j = 0
     i = 0
-    #for sd in strand:
-    #    print(sd)
     while i < len(final):
         info = final[i]
         if j == len(strand):
@@ -223,7 +218,6 @@ with open(args.org, 'r') as org_fh, open(args.ph, 'r') as ph_fh:
     org_header, org_df = read_vcf(org_fh)
     ph_header, ph_df = read_vcf(ph_fh)
 
-
 if args.c:
     columns_index = org_df.columns.tolist()
     for sam in columns_index:
@@ -246,14 +240,13 @@ for sam in columns_index:
 
 print("\n".join(org_header))
 
-
 columns_index = dfinfo.columns.tolist()
 ilen = len(columns_index)
 print("\t".join([str(a) for a in list(dfinfo.columns)]))
 for row in dfinfo.itertuples():
     outline = []
     i = 1
-    while i <= ilen: 
+    while i <= ilen:
         outline.append(str(row[i]))
         i = i + 1
     print("\t".join(outline))

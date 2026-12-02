@@ -1,0 +1,7 @@
+# Python dependencies; bcftools and SHAPEIT5 are external executables.
+whatshap==2.8
+pysam>=0.22
+numpy
+scipy
+pandas
+matplotlib
