@@ -1,41 +1,20 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-###############################################################################
 # Summarize out-of-panel phasing switch and flip error statistics
-#
-# This script:
-#   1. Aggregates chromosome-level WhatsHap statistics
-#   2. Computes autosome-wide switch and flip error rates
-#   3. Summarizes out-of-panel phasing accuracy across samples
-#
-# Requirements:
-#   - awk
-#   - sed
-#   - sort
-#
-# Usage:
-#   bash 02.summarize_switch_flip_error_statistics.sh
-#
-###############################################################################
-
-SAMPLE_LIST=160.sample.child-01.list
+script_dir=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)
+SAMPLE_LIST=${SAMPLE_LIST:-$script_dir/160.sample.child-01.list}
+RESULT_ROOT=${RESULT_ROOT:-.}
 
 METHOD=assem
 
-OUTDIR=1.stat
-
-###############################################################################
-# Start
-###############################################################################
+OUTDIR=${OUTDIR:-1.stat}
 
 date
 
 mkdir -p ${OUTDIR}
 
-###############################################################################
 # Step 1. Generate chromosome-level statistics
-###############################################################################
 
 echo "[INFO] Generating chromosome-level statistics..."
 
@@ -49,7 +28,7 @@ for chr in chr{1..22}; do
         while read -r sample; do
 
             cut -f9-13 \
-                ${chr}/${sample}.${METHOD}.1kgp.out_of_panel.pairwise.tsv | \
+                ${RESULT_ROOT}/${chr}/${sample}.${METHOD}.1kgp.out_of_panel.pairwise.tsv | \
             sed '1d;s#/#\t#g' | \
             awk -v sample="${sample}" '
                 BEGIN{OFS="\t"}
@@ -67,9 +46,7 @@ for chr in chr{1..22}; do
 
 done
 
-###############################################################################
 # Step 2. Generate autosome-wide statistics
-###############################################################################
 
 echo "[INFO] Calculating autosome-wide statistics..."
 
@@ -81,7 +58,7 @@ echo "[INFO] Calculating autosome-wide statistics..."
         for chr in chr{1..22}; do
 
             sed '1d' \
-                ${chr}/${sample}.${METHOD}.1kgp.out_of_panel.pairwise.tsv | \
+                ${RESULT_ROOT}/${chr}/${sample}.${METHOD}.1kgp.out_of_panel.pairwise.tsv | \
             cut -f9-13 | \
             sed 's#/#\t#g'
 
@@ -114,10 +91,6 @@ echo "[INFO] Calculating autosome-wide statistics..."
     done < ${SAMPLE_LIST}
 
 } > ${OUTDIR}/autosome.${METHOD}.stat.tsv
-
-###############################################################################
-# Done
-###############################################################################
 
 echo "[INFO] Out-of-panel switch error summary completed successfully."
 

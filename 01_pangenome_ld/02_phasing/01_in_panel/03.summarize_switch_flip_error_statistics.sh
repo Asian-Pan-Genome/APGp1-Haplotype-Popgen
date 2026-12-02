@@ -1,42 +1,18 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-###############################################################################
 # Summarize phasing switch and flip error statistics
-#
-# This script:
-#   1. Aggregates chromosome-level WhatsHap statistics
-#   2. Computes autosome-wide switch and flip error rates
-#   3. Merges NGS- and assembly-based phasing statistics
-#   4. Performs paired statistical comparisons in R
-#
-# Requirements:
-#   - awk
-#   - sed
-#   - paste
-#   - sort
-#   - Rscript
-#
-# Usage:
-#   bash 03.summarize_switch_flip_error_statistics.sh
-#
-###############################################################################
+script_dir=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)
+SAMPLE_LIST=${SAMPLE_LIST:-$script_dir/136.sample.child-01.list}
+RESULT_ROOT=${RESULT_ROOT:-.}
 
-SAMPLE_LIST=136.sample.child-01.list
-
-OUTDIR=1.stat
-
-###############################################################################
-# Start
-###############################################################################
+OUTDIR=${OUTDIR:-1.stat}
 
 date
 
 mkdir -p ${OUTDIR}
 
-###############################################################################
 # Step 1. Generate chromosome-level statistics
-###############################################################################
 
 echo "[INFO] Generating chromosome-level statistics..."
 
@@ -52,7 +28,7 @@ for chr in chr{1..22}; do
             while read -r sample; do
 
                 cut -f9-13 \
-                    ${chr}/${sample}.overlap.${method}.1kgp.pairwise.tsv | \
+                    ${RESULT_ROOT}/${chr}/${sample}.overlap.${method}.1kgp.pairwise.tsv | \
                 sed '1d;s#/#\t#g' | \
                 awk -v sample="${sample}" '
                     BEGIN{OFS="\t"}
@@ -71,9 +47,7 @@ for chr in chr{1..22}; do
     done
 done
 
-###############################################################################
 # Step 2. Generate autosome-wide statistics
-###############################################################################
 
 echo "[INFO] Calculating autosome-wide statistics..."
 
@@ -87,7 +61,7 @@ for method in ngs assem; do
             for chr in chr{1..22}; do
 
                 sed '1d' \
-                    ${chr}/${sample}.overlap.${method}.1kgp.pairwise.tsv | \
+                    ${RESULT_ROOT}/${chr}/${sample}.overlap.${method}.1kgp.pairwise.tsv | \
                 cut -f9-13 | \
                 sed 's#/#\t#g'
 
@@ -123,9 +97,7 @@ for method in ngs assem; do
 
 done
 
-###############################################################################
 # Step 3. Merge NGS and assembly statistics
-###############################################################################
 
 echo "[INFO] Merging NGS and assembly statistics..."
 
@@ -139,9 +111,7 @@ sed '1d' | \
 sed '1i sample\tngs_ser\tassem_ser\tngs_fer\tassem_fer' \
 > ${OUTDIR}/autosome.merge.stat.tsv
 
-###############################################################################
 # Step 4. Sort final summary table
-###############################################################################
 
 echo "[INFO] Sorting final summary table..."
 
@@ -155,17 +125,11 @@ cat \
     ) \
 > ${OUTDIR}/136.autosome.merge.stat.tsv
 
-###############################################################################
 # Step 5. Statistical testing
-###############################################################################
 
 echo "[INFO] Running paired statistical tests..."
 
-Rscript 04.136.paired.calculate.ser_fer.p_value.R
-
-###############################################################################
-# Done
-###############################################################################
+Rscript "$script_dir/04.136_paired.calculate.ser_fer.p_value.R" "$OUTDIR/136.autosome.merge.stat.tsv"
 
 echo "[INFO] Switch error summary completed successfully."
 
