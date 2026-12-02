@@ -1,6 +1,6 @@
 # Variant callsets and validation
 
-Generate and process short-read and assembly-derived callsets, then compare matched recovery and read support. Exact coordinate/allele representation and the analysis-specific mask define every comparison.
+Generate and process short-read and assembly-derived callsets, then compare matched recovery and read support.
 
 | Workflow | Contents |
 | --- | --- |
