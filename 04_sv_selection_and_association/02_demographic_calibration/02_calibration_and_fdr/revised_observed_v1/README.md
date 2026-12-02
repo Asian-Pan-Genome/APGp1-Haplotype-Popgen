@@ -1,19 +1,37 @@
-# Observed-score rescreen
+# Shared score calibration
 
-Reassess candidate nomination using complete eligible observed SV and window backgrounds, together with existing paired demographic null scores.
+Rank eligible SV site and regional scores and calculate demographic empirical P values for PBS, XP-EHH, XP-nSL, nSL and iHH12. The same Python script processes observed and neutral datasets.
 
 ## Inputs
 
-Supply the runtime configuration and observed/null tables specified in [INPUTS.md](../INPUTS.md). Set the paths and thresholds in [config.yaml](config.yaml), including its `base_config` and calibration settings. Python requires NumPy, pandas and PyYAML; use `REVISED_CONDA_ACTIVATE` or an active environment with `REVISED_NO_CONDA=1`.
+Use the tables described in [INPUTS.md](../INPUTS.md). Configure paths in [config.yaml](config.yaml) and the original base and calibration YAML files. Python requires NumPy, pandas and PyYAML. Set REVISED_CONDA_ACTIVATE or activate the environment and set REVISED_NO_CONDA=1.
 
-## Workflow
+## Observed data
 
-1. Check input paths, columns and chromosome coverage with [12_revised_observed_preflight.sh](../run/12_revised_observed_preflight.sh).
-2. Process PBS, XP-EHH, XP-nSL, nSL and iHH12 using [12_revised_observed_stat.sh](../run/12_revised_observed_stat.sh). Rebuild observed ranks, remove focal SVs from haplotype windows and apply the configured demographic matching.
-3. Combine statistic-specific results with [13_revised_observed_merge.sh](../run/13_revised_observed_merge.sh). [SLURM_commands.sh](SLURM_commands.sh) gives the corresponding job sequence.
+Run from 02_calibration_and_fdr:
 
-Run the wrappers from `02_calibration_and_fdr`. Nomination requires both site and regional top-5% ranks and both demographic P < 0.05. Inclusive-tail ranks keep tied scores together. Existing candidate lists supply annotations rather than define the testing background.
+```bash
+bash run/12_revised_observed_preflight.sh
+for stat in pbs xpehh xpnsl nsl ihh12; do
+    bash run/12_revised_observed_stat.sh "$stat"
+done
+bash run/13_revised_observed_merge.sh
+```
+
+For Slurm, use [SLURM_commands.sh](SLURM_commands.sh).
+
+## Neutral replicates
+
+Copy [neutral_replicate.example.yaml](neutral_replicate.example.yaml) for each replicate. Set the complete query score tables, regional backgrounds, paired reference pools and separate output directory. Preserve the observed discovery settings.
+
+```bash
+for rep in {01..10}; do
+    bash run/14_neutral_replicate.sh "configs/rep${rep}.yaml"
+done
+```
+
+Each invocation calls revise_observed.py with --task all. It uses the same score construction, inclusive upper-tail ranking, focal-SV exclusion, matching and P-value rules as the observed rescreen.
 
 ## Outputs
 
-Per-statistic SV tables, candidate lists, candidate counts and recorded selection rules under `result_dir`. These five-statistic observed-data results can be compared with the study's four-statistic set; neutral-score generation and discovery-count FDR are separate stages.
+Each dataset produces candidate_counts.tsv, per-statistic SV tables, window scores and candidate lists under result_dir. Compare the same statistic and stage across datasets to estimate plug-in FDR: mean of ten neutral counts / observed count. This is the five-statistic rescreen, not the final four-statistic candidate procedure. The neutral interface requires the original replicate inputs and has not been validated on the study's HPC data.
