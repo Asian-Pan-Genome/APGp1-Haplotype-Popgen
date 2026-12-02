@@ -28,7 +28,7 @@ MASK=$2
 
 REF_MAP="chm13v2.0/1kgp_3202/genetic_map/masked/averaged/${CHR}.no_chr.masked.map.txt"
 
-QUERY_POS=../04_XP-nSL/vcf/${CHR}/${CHR}.CHA.${MASK}.maf5pct.pos.txt
+QUERY_POS=../03_XP-nSL/vcf/${CHR}/${CHR}.CHA.${MASK}.maf5pct.pos.txt
 
 OUTDIR=./recom_map
 
