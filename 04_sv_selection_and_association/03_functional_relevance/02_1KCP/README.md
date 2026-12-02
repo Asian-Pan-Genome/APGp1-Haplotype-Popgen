@@ -1,6 +1,6 @@
 # Published 1KCP SV–expression associations
 
-Match candidate SVs to 1KCP and summarize published peripheral-blood cis-eQTL evidence (Fig. 4c; Supplementary Tables 18–19). This study reuses summary statistics and does not remap expression data.
+Match candidate SVs to 1KCP and summarize published peripheral-blood cis-eQTL evidence. Please note: This study reuses summary statistics and does not remap expression data.
 
 ## Inputs and study settings
 

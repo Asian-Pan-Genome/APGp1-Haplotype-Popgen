@@ -14,6 +14,10 @@ We use the corresponding [OutOfAfrica_3G09 neutral model](./OutOfAfrica_3G09.yam
 
 Replication requires concordant focal-population evidence meeting the same site/region criteria, rather than copying discovery scores.
 
+Phased small variant callset:[CHM13 based 1kGP 3202 reference panel](https://s3-us-west-2.amazonaws.com/human-pangenomics/index.html?prefix=T2T/CHM13/assemblies/variants/1000_Genomes_Project/chm13v2.0/Phased_SHAPEIT5_v1.1/)
+
+Aligned reads against hg38 for 103 CHB, 99 CEU and 108 YRI unrelated individuals:[1kGP CRAMs](https://ftp.1000genomes.ebi.ac.uk/vol1/ftp/data_collections/1000G_2504_high_coverage/1000G_2504_high_coverage.sequence.index)
+ 
 ## Outputs
 
 Replicated candidates.
