@@ -1,11 +1,12 @@
 # Demographic calibration of SV selection
 
-This workflow tests whether the nominated SV signals exceed neutral expectations under population history.
+Compare observed selection signals with neutral expectations under population history.
 
-PBS, XP-EHH, XP-nSL and iHH12 define the final set. The same statistic must satisfy both site and regional P <0.05, and at least one statistic must support inclusion.
+| Workflow | Analysis |
+| --- | --- |
+| [Neutral models and simulations](01_null_model/README.md) | Fit or reuse population-history models and generate neutral PBS and haplotype-statistic scores. |
+| [Calibration and candidate definition](02_calibration_and_fdr/README.md) | Match neutral controls, rescreen observed scores and define candidate support and set-level FDR. |
 
-The plug-in FDR is the mean discovery count across ten neutral replicates divided by the observed count under identical rules.
+PBS, XP-EHH, XP-nSL and iHH12 define the study's final candidate set. Inclusion requires site and regional demographic P < 0.05 for the same statistic, with support from at least one statistic.
 
-[Neutral-model workflows](01_null_model/README.md) provide fitting and simulation code.
-
-[Calibration and assembly](02_calibration_and_fdr/README.md) describes the final rules and the supplied supplementary rescreen.
+Estimate plug-in FDR as the mean discovery count across ten neutral replicates divided by the observed count under identical discovery rules. Model fitting, neutral-score generation and discovery-count calibration are separate stages.

@@ -1,17 +1,18 @@
 # Fixed-callset statistical rephasing
 
-Hold assembly-derived genotypes constant while comparing native and statistically inferred phase (Supplementary Fig. 5; Response Fig. 3). Keep two experiments distinct: 160 individuals compared with assembly-native phase, and 136 probands with both phase estimates compared to the same pedigree reference.
+Hold assembly-derived genotypes constant while comparing native and statistically inferred phase. The study considers 160 individuals against assembly-native phase and a separate 136-proband comparison against pedigree-informed phase.
 
-## Inputs and study method
+## Inputs
 
-Use the original assembly BCF, rephased BCF, actual scaffold BCF, full CHM13-native panel, genetic maps and the experiment-specific sample list. The 136-proband comparison also needs the original pedigree reference and raw eligibility data before restrictions introduced by comparisons with other short-read methods.
+Original and rephased assembly BCFs, the actual scaffold BCF, the CHM13-native reference panel, genetic maps and the sample list for each comparison. The pedigree comparison also requires the same pedigree reference for both phase estimates.
 
-Scaffold statistical rephasing with assembly-native phase at selected panel sites. Audit the whole-callset genotype dosage, missingness and ploidy to establish that the experiment changes phase only. Match exact alleles, exclude every actual scaffold allele, and evaluate genotype-concordant heterozygotes with compatible phase blocks. Keep all non-scaffold, in-panel non-scaffold and out-of-panel scopes distinct.
+## Analysis
 
-Calculate switch/flip and isolated-flip metrics on each scope’s mixed SNP–indel–SV marker chain. Require identical denominators for the native/statistical arms of the pedigree comparison. Aggregate original counts within individuals across chromosomes and report N, P, total/non-flip switches and flip counts with the resulting rates.
+1. Scaffold statistical phasing at selected assembly-native sites. Check genotype dosage, missingness and ploidy across the full callset to establish that the comparison changes phase only.
+2. Match exact alleles and exclude every allele used in the actual scaffold. Define all non-scaffold, in-panel non-scaffold and out-of-panel marker sets separately.
+3. Compare genotype-concordant heterozygotes in compatible phase blocks. Use the same eligible markers for the native and statistical arms of the pedigree comparison.
+4. Pool chromosome counts within individuals and calculate mixed-marker switch/flip metrics using the [shared definitions](../README.md#metrics).
 
-The approximately 0.78% assembly-relative and 1.38% pedigree-relative switch values are nonflip_SER. The corresponding statistical FER values are approximately 2.13% and 3.96%. They use different references/eligible marker sets and must not be substituted for one another. The experiment measures scaffold-conditioned disagreement or pedigree concordance, not independent absolute phasing accuracy.
+## Outputs
 
-## Availability
-
-Documentation only: the expanded fixed-callset scripts, actual scaffold/genotype inputs and individual-level result snapshots are not included in this public directory. The [earlier scaffold-extension scripts](../02_out_of_panel/README.md) remain a separate historical implementation. Full-cohort genotype/scaffold audits must be run on locally authorized inputs.
+Genotype-concordance checks and per-individual counts/rates for each reference and marker set. Keep assembly-relative and pedigree-relative results separate because their comparators and eligible markers differ. The [scaffold-extension scripts](../02_out_of_panel/README.md) describe the earlier implementation.
