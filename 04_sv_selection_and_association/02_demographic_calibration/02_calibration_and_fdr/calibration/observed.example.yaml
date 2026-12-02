@@ -1,6 +1,6 @@
-# Unpack this add-on inside SV_joint_FDR_pipeline_v1. Existing files are read-only.
+# Observed-score settings. Run from 02_calibration_and_fdr.
 base_config: config.yaml
-result_dir: results_revised_observed_v1
+result_dir: results_observed
 track: assembly
 top_fraction: 0.05
 demographic_alpha: 0.05

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Shared environment setup for the add-on wrappers only.
+# Shared environment for observed and neutral calibration.
 if [[ "${REVISED_NO_CONDA:-0}" != 1 ]]; then
     task_conda_activate="${REVISED_CONDA_ACTIVATE:-/path/to/conda/bin/activate}"
     task_conda_env="${REVISED_CONDA_ENV:-popgen}"
@@ -14,4 +14,4 @@ if [[ "${REVISED_NO_CONDA:-0}" != 1 ]]; then
 fi
 export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1
 task_python="${REVISED_PYTHON:-python}"
-task_settings="${REVISED_CONFIG:-$task_root/revised_observed_v1/config.yaml}"
+task_settings="${REVISED_CONFIG:-$task_root/calibration/observed.example.yaml}"
