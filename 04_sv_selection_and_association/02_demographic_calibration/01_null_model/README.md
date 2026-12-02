@@ -14,8 +14,12 @@ Callable autosomal SNPs, population sample lists, observed variants/scores and a
 | [PBS](pbs_demographic/README.md) | Model fitting and neutral site simulations across recombination bins. |
 | [Haplotype statistics](selscan_demographic/README.md) | Simulate observed marker contexts, calculate selscan statistics and normalize across autosomes. |
 
-Assembly simulations share the supplied fitted model. PanGenie CHB/CEU/YRI simulations use the independent OutOfAfrica_3G09 model. Set paths, software and cluster resources in each module's configuration.
+Assembly simulations share the supplied fitted model. PanGenie CHB/CEU/YRI simulations use the independent OutOfAfrica_3G09 model.
+
+Set paths, software and cluster resources in each module's configuration.
 
 ## Outputs
 
-Fitted models, simulated markers, normalized scores and metadata for neutral-control matching. The [calibration workflow](../02_calibration_and_fdr/README.md) specifies how observed and neutral site/regional scores are paired and used for candidate support.
+Fitted models, simulated markers, normalized scores and metadata for neutral-control matching.
+
+The [calibration workflow](../02_calibration_and_fdr/README.md) specifies how observed and neutral site/regional scores are paired and used for candidate support.
