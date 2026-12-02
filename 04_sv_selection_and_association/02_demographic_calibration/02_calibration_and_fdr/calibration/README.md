@@ -34,4 +34,6 @@ Each invocation calls calibrate_scores.py with --task all. It uses the same scor
 
 ## Outputs
 
-Each dataset produces candidate_counts.tsv, per-statistic SV tables, window scores and candidate lists under result_dir. Compare the same statistic and stage across datasets to estimate plug-in FDR: mean of ten neutral counts / observed count. This is the five-statistic rescreen, not the final four-statistic candidate procedure. The neutral interface requires the original replicate inputs and has not been validated on the study's HPC data.
+Each dataset produces candidate_counts.tsv, per-statistic SV tables, window scores and candidate lists under result_dir.
+
+Compare the same statistic and stage across datasets to estimate plug-in FDR: mean of ten neutral counts / observed count.
