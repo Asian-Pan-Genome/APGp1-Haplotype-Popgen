@@ -1,22 +1,25 @@
 # Pedigree comparison stages
 
-Set input paths in [config.sh](config.sh). `run_chr.sh chr22 OUTPUT_ROOT SAMPLE_LIST` runs strict evaluation, out-of-panel selection and isolated-flip classification for one chromosome.
+Set input paths in [config.sh](config.sh). Run `run_chromosome.sh chr22 OUTPUT_ROOT SAMPLE_LIST` for strict evaluation, out-of-panel selection and isolated-flip classification on one chromosome.
 
-| Script | Purpose |
-| --- | --- |
-| [01.ser_fer.sh](01.ser_fer.sh) | Build original-genotype eligibility, match phased heterozygotes and run WhatsHap for `ALL` and `IN_PANEL`. |
-| [04.out_of_panel_ser_fer.sh](04.out_of_panel_ser_fer.sh) | Remove exact panel-catalogue alleles from matched `ALL` inputs and rerun WhatsHap. |
-| [08.classify_flip_by_variant.py](08.classify_flip_by_variant.py) | Assign mixed-chain isolated flip centres to variant classes; `merge` pools chromosome counts within individuals. |
-| [02.discordance.sh](02.discordance.sh) | Classify blockwise Hamming disagreement from completed WhatsHap outputs. |
-| [04.summarize_discordance.py](04.summarize_discordance.py) | Aggregate completed blockwise class tables. |
-| [07.recover_merge_discordance.py](07.recover_merge_discordance.py) | Collect or complete existing blockwise classifications, then merge. |
-| [10.audit_sample_phase.py](10.audit_sample_phase.py) | Compare per-marker phase with informative parental transmissions. |
-| [12.fix_C069_strict.py](12.fix_C069_strict.py) | Reconstruct the archived C069 comparison after its parental SV correction. |
+| Order | Script | Purpose |
+| --- | --- | --- |
+| 1 | [01.compare_pedigree_phase.sh](01.compare_pedigree_phase.sh) | Build original-genotype eligibility, match phased heterozygotes and run WhatsHap for `ALL` and `IN_PANEL`. |
+| 2 | [02.compare_out_of_panel_phase.sh](02.compare_out_of_panel_phase.sh) | Remove exact panel-catalogue alleles from matched `ALL` inputs and rerun WhatsHap. |
+| 3 | [03.classify_isolated_flips.py](03.classify_isolated_flips.py) | Classify mixed-chain isolated flip centres; `merge` sums chromosome counts within individuals. |
+| All stages | [run_chromosome.sh](run_chromosome.sh) | Run stages 1–3 for one chromosome and a proband list. |
 
-[normalize_allele_case.awk](normalize_allele_case.awk) normalizes sequence-letter case without changing symbolic or breakend identifiers. [summarize_pairwise.awk](summarize_pairwise.awk) sums WhatsHap counts and recalculates rates. [classification](classification/README.md) contains shared variant and phase-block helpers.
+After chr1–22 finish, merge with:
 
-Outputs are organized as `OUTPUT_ROOT/strict/chrN/SAMPLE/TRACK/`. Zero denominators remain `NA`; failed or incomplete units are listed in the summary coverage tables. Isolated-flip class assignment requires the full comparison to be covered by one common block.
+```bash
+python3 03.classify_isolated_flips.py merge \
+  --root /path/to/results/pedigree/flip_calls \
+  --samples inputs/136.probands.list --mode strict \
+  --tracks ALL IN_PANEL OUT_OF_PANEL -o /path/to/results/pedigree/summary
+```
 
-For Slurm, [03.array.sbatch](03.array.sbatch) runs the SER/FER and blockwise-discordance stages for a chromosome/proband array. Submit with the absolute workflow directory, output root and mode as arguments; the array size is `22 × number_of_trios`. Run the out-of-panel and isolated-flip stages separately when using this array entry point.
+[normalize_allele_case.awk](normalize_allele_case.awk) normalizes sequence-letter case while preserving symbolic and breakend identifiers. [summarize_pairwise.awk](summarize_pairwise.awk) sums WhatsHap counts and recalculates rates. [classification](classification/README.md) contains the required variant and phase-block helpers.
 
-The C069 reconstruction uses the archived study files and preserves previous outputs with an `.old` suffix for the downstream [archived-input reconstruction](../../04_matched_callset_rephasing/pedigree_reference/archived_input_repair/README.md). It is separate from a fresh cohort run. Run each Python script with `--help` for its input options.
+Per-sample outputs are organized as `OUTPUT_ROOT/strict/chrN/SAMPLE/TRACK/`. Zero denominators remain `NA`; incomplete units appear in summary coverage tables. Isolated-flip class assignment requires full common-block coverage.
+
+The downstream [GZ3 workflow](../../04_matched_callset_rephasing/pedigree_reference/README.md) reads `input/reference.bcf` and `input/raw.eligible.bcf`, duplicate-position lists and run metadata from these outputs. Keep the pre-intersection `input/` files.

@@ -1,34 +1,52 @@
-# Pedigree-relative fixed-callset comparison
+# Pedigree-relative fixed-callset comparison (GZ3)
 
-Compare native and statistically rephased assembly genotypes with the same strict pedigree-informed phase in 136 probands. Both estimates use identical eligible markers and refined common phase blocks.
+Compare native and statistically rephased assembly genotypes with the same strict pedigree-informed phase in 136 probands. Both estimates use identical eligible markers and common phase blocks.
 
 ## Inputs
 
-Configure [config.sh](config.sh). `ASSEMBLY_RESULTS` points to the assembly-relative output root; `PEDIGREE_RESULTS` points to the pedigree output root containing `strict/`. The [136-proband list](inputs/136.probands.list) is included.
+Configure [config.sh](config.sh). Set `ASSEMBLY_RESULTS` to the output of [assembly-relative evaluation](../assembly_reference/README.md) and `PEDIGREE_RESULTS` to the output of [pedigree evaluation](../../03_pedigree_concordance/README.md), at the level containing `strict/`. The [136-proband list](inputs/136.probands.list) is included.
 
-The comparator is `strict/chrN/SAMPLE/input/reference.bcf`, restricted by `input/raw.eligible.bcf`. The already intersected `ALL/reference.bcf` has additional short-read-method restrictions and is not the source for this experiment. Actual scaffold and panel membership files come from assembly preparation.
+| Upstream output | Files used |
+| --- | --- |
+| Assembly comparison | `assembly/chrN/SAMPLE/ALL_NON_SCAFFOLD/{reference,statistical}.bcf`, run metadata and completion marker. |
+| Assembly preparation | `prepared/chrN/{panel.sites,scaffold.sites}.bcf`, excluded duplicate positions and source manifest. |
+| Strict pedigree comparison | `strict/chrN/SAMPLE/input/{reference,raw.eligible}.bcf`, raw/trio duplicate-position lists, run metadata and completion marker. |
+
+The pedigree reference comes from `input/reference.bcf`. The already intersected `ALL/reference.bcf` includes restrictions from the short-read methods. GZ3 matches exact alleles across the two assembly phases, pedigree phase and original eligible child genotypes, excludes scaffold alleles and the union of relevant duplicate positions, and scores each [marker set](../README.md#inputs-and-marker-sets) independently.
 
 ## Run
 
-From this directory:
+Run from this directory after completing both upstream workflows:
 
 ```bash
-bash 01.run_chr.sh chr22 /path/to/results/pedigree_rephasing inputs/136.probands.list
-# Repeat for chr1–22, then:
-bash 02.merge_stats_plot.sh /path/to/results/pedigree_rephasing inputs/136.probands.list
-bash plots/01.plot_gz3.sh \
-  --summary /path/to/results/pedigree_rephasing/latest_autosomes_report/ser_fer.individual.tsv \
-  --outdir /path/to/plots/pedigree_rephasing
+export ASSEMBLY_RESULTS=/path/to/results/assembly
+export PEDIGREE_RESULTS=/path/to/results/pedigree
+outroot=/path/to/results/pedigree_rephasing
+samples="$PWD/inputs/136.probands.list"
+
+bash 00.check_upstream_inputs.sh chr22 "$samples"
+for i in {1..22}; do
+  bash 01.compare_pedigree_phase.sh "chr${i}" "$outroot" "$samples"
+done
+bash 02.summarize_pedigree_comparison.sh "$outroot" "$samples"
+bash 03.plot_switch_flip_rates.sh \
+  --summary "$outroot/latest_autosomes_report/ser_fer.individual.tsv" \
+  --outdir "$outroot/plots_nonflip"
 ```
 
-For `sbatch`, export `GZ3_PACKAGE_DIR` as this directory's absolute path. The plotting wrapper similarly accepts `GZ3_PLOTS_DIR`. `ENV_SETUP` optionally names a shell file that activates the existing compute environment.
+For Slurm, export `GZ3_PACKAGE_DIR="$PWD"` and submit `01.compare_pedigree_phase.sh` once per chromosome with the same arguments. Submit `02.summarize_pedigree_comparison.sh` after all chromosome jobs finish. `ENV_SETUP` optionally names a shell file that activates the existing compute environment.
 
-## Outputs and metrics
+## Scripts and outputs
 
-`gz3_pipeline.py` writes matched BCFs, common-block metadata, both WhatsHap comparisons and count/class tables under `strict/chrN/SAMPLE/SCOPE/`. `gz3_report.py` sums counts across chromosomes, records coverage and generates paired statistics. Complete reports are linked as `latest_autosomes_report/`.
+| Stage | Entry point | Implementation |
+| --- | --- | --- |
+| 00 | [00.check_upstream_inputs.sh](00.check_upstream_inputs.sh) | `compare_pedigree_phase.py check` checks upstream run metadata and software availability. |
+| 01 | [01.compare_pedigree_phase.sh](01.compare_pedigree_phase.sh) | [compare_pedigree_phase.py](compare_pedigree_phase.py) matches markers, refines common blocks and runs both WhatsHap comparisons. |
+| 02 | [02.summarize_pedigree_comparison.sh](02.summarize_pedigree_comparison.sh) | [summarize_pedigree_comparison.py](summarize_pedigree_comparison.py) sums chromosome counts, records coverage and generates paired statistics and plots. |
+| 03 | [03.plot_switch_flip_rates.sh](03.plot_switch_flip_rates.sh) | [plots/plot_switch_flip_rates.py](plots/plot_switch_flip_rates.py) plots non-flip switch rates and flips per covered marker. |
 
-The original report uses total `SER=S/P` and `FER_per_variant=F/N`. The [plotting module](plots/README.md) explicitly recalculates `nonflip_SER=s/P` and its paired tests. Its Holm family contains three marker sets × two metrics. Keep these metric-specific P values separate. Bootstrap intervals in the original report resample paired individuals 5,000 times with seed 20261029.
+Stage 01 writes matched BCFs, common-block metadata, WhatsHap outputs and count/class tables under `strict/chrN/SAMPLE/SCOPE/`. Stage 02 writes per-individual tables, coverage, descriptive statistics, paired tests and plots; complete reports are linked as `latest_autosomes_report/`.
+
+Stage 02 retains total `SER=S/P` and `FER_per_variant=F/N` for its six core paired tests. Stage 03 recalculates `nonflip_SER=s/P` and its corresponding tests; its Holm family is three marker sets × two metrics. Use the P values associated with the plotted metric. Bootstrap intervals in stage 02 resample paired individuals 5,000 times with seed 20261029. Both stages retain the original statistical definitions.
 
 Set `MISSING_PS=chromosome` only for ligated chromosome-wide phase. No extra regional mask is imposed. Shared parental information makes this a pedigree-concordance comparison.
-
-The [archived C069 input reconstruction](archived_input_repair/README.md) applies to previously corrected outputs. [Synthetic tests](tests/README.md) exercise matched markers, common blocks, counts and reporting.

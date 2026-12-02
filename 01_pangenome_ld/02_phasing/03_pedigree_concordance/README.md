@@ -15,9 +15,9 @@ Software: BCFtools, WhatsHap v2.8 and the Python packages in [requirements.txt](
 From this directory, after configuring paths:
 
 ```bash
-bash workflow/run_chr.sh chr22 /path/to/results/pedigree workflow/inputs/136.probands.list
+bash workflow/run_chromosome.sh chr22 /path/to/results/pedigree workflow/inputs/136.probands.list
 # Repeat for chr1–22, then merge chromosome counts:
-python3 workflow/08.classify_flip_by_variant.py merge \
+python3 workflow/03.classify_isolated_flips.py merge \
   --root /path/to/results/pedigree/flip_calls \
   --samples workflow/inputs/136.probands.list --mode strict \
   --tracks ALL IN_PANEL OUT_OF_PANEL -o /path/to/results/pedigree/summary
@@ -37,4 +37,4 @@ python3 workflow/08.classify_flip_by_variant.py merge \
 
 Per-individual switch/flip counts and rates, variant-class isolated-flip counts, marker denominators and chromosome coverage tables. Duplicate positions are excluded before genotype filtering. Counts are summed within individuals across chromosomes; definitions are in the [parent metric table](../README.md#metrics).
 
-See [workflow](workflow/README.md) for individual stages and archived-output utilities, [plots](plots/README.md) for visualization, and [tests](tests/README.md) for synthetic verification. The comparison measures pedigree concordance because parental information also contributes to native assembly phase.
+See [workflow](workflow/README.md) for individual stages and [plots](plots/README.md) for visualization. The pre-intersection pedigree outputs also supply the [GZ3 comparison](../04_matched_callset_rephasing/pedigree_reference/README.md). The comparison measures pedigree concordance because parental information also contributes to native assembly phase.
