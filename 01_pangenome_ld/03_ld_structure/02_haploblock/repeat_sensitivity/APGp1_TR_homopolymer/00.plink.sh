@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 SCRIPT_DIR=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)
-BC_CONDITION=APGp1_R1_response
+BC_CONDITION=APGp1_TR_homopolymer
 source "${SCRIPT_DIR}/../common.sh"
 bc_args 1 "$#"
 chr=$1

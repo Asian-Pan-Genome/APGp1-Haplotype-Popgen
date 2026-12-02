@@ -16,7 +16,7 @@ source "${BC_CONFIG}"
 : "${BC_CONDITION:?The calling script must identify its source condition}"
 case "${BC_CONDITION}" in
     APGp1) BC_VCF_ROOT=${VCF_ROOT_ORIGINAL:?Set VCF_ROOT_ORIGINAL} ;;
-    APGp1_R1_response|APGp1_str) BC_VCF_ROOT=${VCF_ROOT_FILTERED:?Set VCF_ROOT_FILTERED} ;;
+    APGp1_TR_homopolymer|APGp1_str) BC_VCF_ROOT=${VCF_ROOT_FILTERED:?Set VCF_ROOT_FILTERED} ;;
     *) echo "Unknown condition: ${BC_CONDITION}" >&2; exit 2 ;;
 esac
 BC_BLOCK_ROOT="${OUTPUT_ROOT}/${BC_CONDITION}/block"

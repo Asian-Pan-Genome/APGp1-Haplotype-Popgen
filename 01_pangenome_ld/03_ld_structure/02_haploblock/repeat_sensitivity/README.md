@@ -13,7 +13,7 @@ Copy [config.example.sh](config.example.sh) to `config.local.sh` and set local p
 | Directory | Comparison |
 | --- | --- |
 | [APGp1](APGp1/) | Original callsets. |
-| [APGp1_R1_response](APGp1_R1_response/) | Tandem-repeat/homopolymer-filtered callsets. |
+| [APGp1_TR_homopolymer](APGp1_TR_homopolymer/) | Callsets filtered for tandem repeats and homopolymers. |
 | [APGp1_str](APGp1_str/) | STR-filtered callsets. |
 
 Within each condition, prepare the PLINK inputs, infer blocks with the same common-marker settings, then summarize block intervals and marker counts.

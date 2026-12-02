@@ -2,7 +2,7 @@
 # Existing descriptive formulas, organized into explicit phases; no plots.
 set -euo pipefail
 SCRIPT_DIR=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)
-BC_CONDITION=APGp1_R1_response
+BC_CONDITION=APGp1_TR_homopolymer
 source "${SCRIPT_DIR}/../../common.sh"
 stage=${1:-}
 [[ $# -gt 0 ]] || { echo "Usage: bash block/cmd merge|counts|lengths|medians|bins|easy-span|final-coverage [group ...]" >&2; exit 2; }

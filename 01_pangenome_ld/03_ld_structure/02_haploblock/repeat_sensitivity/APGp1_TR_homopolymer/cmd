@@ -2,7 +2,7 @@
 # Run one phase at a time; phases are synchronous, replacing cluster-only sbatch.
 set -euo pipefail
 SCRIPT_DIR=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)
-BC_CONDITION=APGp1_R1_response
+BC_CONDITION=APGp1_TR_homopolymer
 source "${SCRIPT_DIR}/../common.sh"
 stage=${1:-}
 [[ $# -gt 0 ]] || { echo "Usage: bash cmd prepare|blocks|marker-counts [chr1 ... chr22]" >&2; exit 2; }
