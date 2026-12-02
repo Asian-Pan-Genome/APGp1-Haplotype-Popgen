@@ -1,3 +1,3 @@
-# Locityper panel evaluation tests
+# Locityper evaluation checks
 
-From the parent `panel_evaluation` directory, install `requirements.txt` and run `python -m pytest -q`. The tests use synthetic inputs; study data are not required.
+See the [combined genotyping workflow](../../../README.md#checks) for test commands and required dependencies.
