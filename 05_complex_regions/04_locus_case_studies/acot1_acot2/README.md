@@ -17,7 +17,7 @@ Scripts in `balancing_selection/`:
 3. Combine scores across all 22 autosomes and identify the genome-wide top 1% and 5% of SNPs (`03.merge.sh`).
 4. Extract candidate SNPs and the ACOT deletion record to examine their haplotype association in the assembly-derived variant set and inspect the corresponding HPRC2 variants (`04.extract_acot_variants.sh`).
 
-**Inputs:** Polarized CHA SNP/SV VCFs, the assembly-derived chromosome 14 SNP/SV VCF and the HPRC2 VCF. The included `acot.bed` contains the original top-1% SNPs at the locus.
+**Inputs:** Polarized CHA SNP/SV VCFs, the assembly-derived chromosome 14 SNP/SV VCF (cross-validated by the HPRC2 VCF). The included `acot.bed` contains the original top-1% SNPs at the locus.
 
 **Outputs:** Genome-wide BetaScan scores, percentile-based candidate lists, and locus-specific VCFs and genotypes for LD inspection.
 
