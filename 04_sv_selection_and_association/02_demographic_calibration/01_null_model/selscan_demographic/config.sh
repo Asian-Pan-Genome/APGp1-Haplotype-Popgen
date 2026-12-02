@@ -7,7 +7,6 @@ export ROOT="/path/to/selection_results"
 export PIPE_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 export WORK="${ROOT}/selscan_demographic_simulation_v2"
 export CONDA_ENV="popgen"
-export CONDA_R_ENV="R4.3.1"
 export PARTITION="your_partition"
 
 # Exact binaries used for the observed scan.
@@ -96,7 +95,7 @@ export ASM_RAW_XPNSL_GLOB="${ROOT}/vcfwave/11.xp-nSL/CHA_vs_AFR/chr*/chr*.polar.
 export ASM_RAW_NSL_GLOB="${ROOT}/vcfwave/10.nSL/CHA/chr*/chr*.polar.panmasked.maf5pct.nsl.out"
 export ASM_RAW_IHH12_GLOB="${ROOT}/vcfwave/13.ihh12/CHA/chr*/chr*.polar.panmasked.maf5pct.ihh12.out"
 
-export ASM_PBS_SV_TABLE="${PBS_V2_WORK}/assembly/results/assembly.PBS.empirical.with_q.tsv"
+export ASM_PBS_SV_TABLE="${PBS_V2_WORK}/assembly/results/assembly.PBS.empirical.p.tsv"
 
 # ------------------------- B. PanGenie / 1KGP track -------------------------
 export PG_POPS="CHB CEU YRI"
@@ -119,7 +118,7 @@ export PG_RAW_XPNSL_GLOB="${PG_ROOT}/11.xp-nSL/CHB_vs_YRI/chr*/chr*.polar.panmas
 export PG_RAW_NSL_GLOB="${PG_ROOT}/10.nSL/CHB/chr*/chr*.polar.panmask.maf5pct.nsl.out"
 export PG_RAW_IHH12_GLOB="${PG_ROOT}/13.ihh12/CHB/chr*/chr*.polar.panmask.maf5pct.ihh12.out"
 
-export PG_PBS_SV_TABLE="${PBS_V2_WORK}/pangenie_1kgp/results/pangenie.PBS.empirical.with_q.tsv"
+export PG_PBS_SV_TABLE="${PBS_V2_WORK}/pangenie_1kgp/results/pangenie.PBS.empirical.p.tsv"
 
 # ------------------------- SLURM resources -------------------------
 export SIM_CPUS=4

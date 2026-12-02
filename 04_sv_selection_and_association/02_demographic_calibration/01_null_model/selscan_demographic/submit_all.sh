@@ -43,6 +43,6 @@ for track in assembly pangenie_1kgp; do
     --wrap "bash '${HERE}/06.merge_null.sh' '${track}'")
   ej=$(sbatch --parsable -p "$PARTITION" -c 2 --mem=48G -J "emp.${track}" \
     --dependency=afterok:${mj}:${obs_jid} -o "${WORK}/logs/07.${track}.%j.o" -e "${WORK}/logs/07.${track}.%j.e" \
-    --wrap "bash '${HERE}/07.empirical_p_q.sh' '${track}'")
+    --wrap "bash '${HERE}/07.empirical_p.sh' '${track}'")
   echo "$track merge=$mj empirical=$ej"
 done

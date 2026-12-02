@@ -21,11 +21,6 @@ for stat in xpehh xpnsl nsl ihh12; do
     --maf-edges "$MAF_EDGES" --ref-maf-edges "$REF_MAF_EDGES" \
     --recomb-bins "$RECOMB_BINS" --density-bins "$DENSITY_BINS" --min-null-cell "$MIN_NULL_CELL" \
     --out-sites "$res/${stat}.empirical.p.tsv" --out-windows "$res/${stat}.windows.empirical.p.tsv"
-  activate_env "${CONDA_R_ENV}"
-  Rscript "${HERE}/scripts/add_q_selscan_v2.R" \
-    "$res/${stat}.empirical.p.tsv" "$res/${stat}.windows.empirical.p.tsv" \
-    "$res/${stat}.empirical.with_q.tsv" "$res/${stat}.empirical.q05.primary.tsv"
-  activate_env "${CONDA_ENV}"
 done
 
 python "${HERE}/scripts/combine_sv_results_v2.py" \

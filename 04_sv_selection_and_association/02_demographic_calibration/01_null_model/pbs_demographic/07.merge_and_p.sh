@@ -36,17 +36,5 @@ python "${HERE}/scripts/empirical_p.py" \
   --min-cell "${MIN_NULL_CELL}" \
   --out "${WORK}/pangenie_1kgp/results/pangenie.PBS.empirical.p.tsv"
 
-source "${CONDA_ACTIVATE}" "${CONDA_R_ENV}"
-
-Rscript "${HERE}/scripts/add_q.R" \
-  "${WORK}/assembly/results/assembly.PBS.empirical.p.tsv" \
-  "${WORK}/assembly/results/assembly.PBS.empirical.with_q.tsv" \
-  "${WORK}/assembly/results/assembly.PBS.empirical.q05.tsv"
-
-Rscript "${HERE}/scripts/add_q.R" \
-  "${WORK}/pangenie_1kgp/results/pangenie.PBS.empirical.p.tsv" \
-  "${WORK}/pangenie_1kgp/results/pangenie.PBS.empirical.with_q.tsv" \
-  "${WORK}/pangenie_1kgp/results/pangenie.PBS.empirical.q05.tsv"
-
 echo "finish!"
 date
