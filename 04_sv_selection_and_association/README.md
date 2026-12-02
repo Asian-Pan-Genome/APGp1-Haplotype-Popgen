@@ -8,9 +8,9 @@ The plug-in FDR across statistics was estimated by dividing the mean discovery c
 
 | Workflow | Contents |
 | --- | --- |
-| [Ancestral orientation](00_sv_allele_polorization/README.md) | Ape sequence comparisons and phase-preserving preprocessing |
+| [Ancestral allele inference](00_sv_allele_polorization/README.md) | Ape sequence comparisons and phase-preserving preprocessing |
 | [Selection scan](01_selection_scan/README.md) | Site and regional evidence from four statistics |
-| [Demographic calibration](03_demographic_calibration/README.md) | Frozen model, neutral simulations, empirical P values and FDR |
+| [Demographic calibration](03_demographic_calibration/README.md) | Best-fitted demographic model, neutral simulations, empirical P values and estimated plugin-in FDR |
 | [Independent replication](04_independent_replication/README.md) | 1kGP CHB/CEU/YRI analysis: 248 testable and 132 replicated candidates |
-| [Short-read recovery](05_candidate_genotypability/README.md) | 331 genotypable and 47 unrecovered candidates under the tested panel |
+| [Short-read recovery using HPRCy1+HGSVC3 pangenome](05_candidate_genotypability/README.md) | 331 genotypable and 47 unrecovered candidates under the tested panel |
 | [Functional relevance](02_functional_relevance/README.md) | SV matching, LD, expression and phenotype associations |
