@@ -22,11 +22,6 @@ set -euo pipefail
 #   MANTA_MEM_GB=16
 #   THREADS=8
 #
-# REF is accepted as an alias for REFERENCE. SLURM_CPUS_PER_TASK overrides
-# THREADS when set. Set MANTA_ENV="" to use tools already available in PATH.
-# Manta defaults and environment setup are included here; 00.config.sh
-# is not required. Existing sample run directories are not overwritten.
-#
 # Output:
 #   MANTA_DIR/SAMPLE/results/variants/diploidSV.vcf.gz
 ########################################
