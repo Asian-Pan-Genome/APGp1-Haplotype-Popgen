@@ -4,21 +4,21 @@ Rank eligible SV site and regional scores and calculate demographic empirical P 
 
 ## Inputs
 
-Use the tables described in [INPUTS.md](../INPUTS.md). Configure paths in [config.yaml](config.yaml) and the original base and calibration YAML files. Python requires NumPy, pandas and PyYAML. Set REVISED_CONDA_ACTIVATE or activate the environment and set REVISED_NO_CONDA=1.
+Use the tables described in [INPUTS.md](../INPUTS.md). Set paths in [observed.example.yaml](observed.example.yaml) and the original base and calibration YAML files, or set REVISED_CONFIG to a local copy. Python requires NumPy, pandas and PyYAML. Set REVISED_CONDA_ACTIVATE or activate the environment and set REVISED_NO_CONDA=1.
 
 ## Observed data
 
 Run from 02_calibration_and_fdr:
 
 ```bash
-bash run/12_revised_observed_preflight.sh
+bash run/01_check_observed_inputs.sh
 for stat in pbs xpehh xpnsl nsl ihh12; do
-    bash run/12_revised_observed_stat.sh "$stat"
+    bash run/02_calibrate_observed.sh "$stat"
 done
-bash run/13_revised_observed_merge.sh
+bash run/03_merge_observed_candidates.sh
 ```
 
-For Slurm, use [SLURM_commands.sh](SLURM_commands.sh).
+For Slurm, use [submit_observed_slurm.sh](submit_observed_slurm.sh).
 
 ## Neutral replicates
 
@@ -26,11 +26,11 @@ Copy [neutral_replicate.example.yaml](neutral_replicate.example.yaml) for each r
 
 ```bash
 for rep in {01..10}; do
-    bash run/14_neutral_replicate.sh "configs/rep${rep}.yaml"
+    bash run/04_calibrate_neutral_replicate.sh "configs/rep${rep}.yaml"
 done
 ```
 
-Each invocation calls revise_observed.py with --task all. It uses the same score construction, inclusive upper-tail ranking, focal-SV exclusion, matching and P-value rules as the observed rescreen.
+Each invocation calls calibrate_scores.py with --task all. It uses the same score construction, inclusive upper-tail ranking, focal-SV exclusion, matching and P-value rules as the observed rescreen.
 
 ## Outputs
 

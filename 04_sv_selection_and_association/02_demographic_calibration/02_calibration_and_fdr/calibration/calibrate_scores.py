@@ -725,12 +725,12 @@ def boolean(series):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--config', default=str(PIPELINE_ROOT / 'revised_observed_v1' / 'config.yaml'))
+    parser.add_argument('--config', default=str(PIPELINE_ROOT / 'calibration' / 'observed.example.yaml'))
     parser.add_argument('--task', choices=['preflight', 'stat', 'merge', 'all'], required=True)
     parser.add_argument('--stat', choices=STATS)
     args = parser.parse_args()
     c = load_settings(args.config)
-    log(f'revised_observed_v{VERSION} task={args.task} root={c["_result"]}')
+    log(f'score_calibration_v{VERSION} task={args.task} root={c["_result"]}')
     if args.task in ('preflight', 'all'):
         preflight(c)
     if args.task == 'stat':

@@ -10,8 +10,8 @@ import numpy as np
 import pandas as pd
 import yaml
 
-SCRIPT = Path(__file__).resolve().parents[1] / 'revise_observed.py'
-spec = importlib.util.spec_from_file_location('revise', SCRIPT)
+SCRIPT = Path(__file__).resolve().parents[1] / 'calibrate_scores.py'
+spec = importlib.util.spec_from_file_location('calibrate_scores', SCRIPT)
 m = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(m)
 
@@ -77,7 +77,7 @@ def make_fixture(root, n_windows=100, n_snp=20):
                 selscan_work=str(raw), calibration_parameters=str(root / 'calibration.yaml'),
                 pbs_observed=str(root / 'pbs.raw.tsv'))
     (root / 'base.yaml').write_text(yaml.safe_dump(base))
-    settings = yaml.safe_load((SCRIPT.parent / 'config.yaml').read_text())
+    settings = yaml.safe_load((SCRIPT.parent / 'observed.example.yaml').read_text())
     settings.update(base_config=str(root / 'base.yaml'), result_dir=str(root / 'results'), required_chromosomes=1)
     path = root / 'settings.yaml'
     path.write_text(yaml.safe_dump(settings))

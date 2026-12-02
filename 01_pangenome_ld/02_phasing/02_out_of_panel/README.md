@@ -16,4 +16,6 @@ An assembly BCF, overlap-site list, CHM13 genetic map and [160-individual list](
 
 Run `bash 00.phase_out_of_panel_variants.sh chr22`, followed by `bash 01.evaluate_out_of_panel_phasing_accuracy.sh chr22 SAMPLE`. Repeat for chr1–22 and all samples before summarizing. `RESULT_ROOT` selects the chromosome output root. Supply `OVERLAPPED_SITES` in BCFtools region/target-list format.
 
-Outputs include scaffold/rephased BCFs, WhatsHap tables and per-individual rates. The original flip-rate column uses assessed pairs as its denominator. Here, “out of panel” is defined by the supplied position list; [fixed-callset rephasing](../04_matched_callset_rephasing/README.md) separately implements exact-allele panel membership and exclusion of every actual scaffold allele.
+Outputs include scaffold/rephased BCFs, WhatsHap tables and per-individual rates. 
+
+Here, “out of panel” is defined by the supplied position list; [fixed-callset rephasing](../04_matched_callset_rephasing/README.md) separately implements exact-allele panel membership and exclusion of every actual scaffold allele.

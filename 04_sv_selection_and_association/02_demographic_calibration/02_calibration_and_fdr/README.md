@@ -9,7 +9,7 @@ Calibrate SV selection scores against demographic null controls using a shared d
 3. Apply the same discovery rule to each dataset. The supplied rescreen requires both site and regional top-5% ranks and both demographic P values < 0.05 for the same statistic.
 4. Estimate plug-in FDR as the mean discovery count across ten neutral replicates divided by the observed discovery count for the same statistic and rule.
 
-See [input tables](INPUTS.md) and [run instructions](revised_observed_v1/README.md). The neutral-replicate entry point reuses the observed calibration script with replicate-specific inputs and reference pools.
+See [input tables](INPUTS.md) and [run instructions](calibration/README.md). The neutral-replicate entry point reuses the observed calibration script with replicate-specific inputs and reference pools.
 
 ## Outputs
 
