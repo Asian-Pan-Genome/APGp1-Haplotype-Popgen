@@ -1,5 +1,5 @@
 # APGp1-Haplotype-Popgen
-Code and methods for population-genetic analyses of assembly-resolved haplotypes, recombination, natural selection and short-read genotyping, with an emphasis on East Asian populations and structurally complex human loci.
+Code and methods for population-genetic analyses of assembly-resolved haplotypes, recombination, natural selection, structurally complex human loci and short-read genotyping.
 
 ---
 
