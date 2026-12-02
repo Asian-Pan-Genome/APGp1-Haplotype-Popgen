@@ -14,7 +14,7 @@ import sys
 
 import pysam
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'assembly_reference'))
-from cohort_tools import allele_case
+from prepare_assembly_inputs import allele_case
 
 def key(record):
     return (record.contig, record.pos, *(allele_case(a) for a in record.alleles))

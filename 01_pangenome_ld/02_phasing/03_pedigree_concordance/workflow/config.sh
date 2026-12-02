@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Override an input through an environment variable, or edit its default here.
-# Sourced after chr/sample/script_dir have been assigned by 01.ser_fer.sh.
+# Sourced after chr/sample/script_dir have been assigned by 01.compare_pedigree_phase.sh.
 BCFTOOLS=${BCFTOOLS:-bcftools}
 WHATSHAP=${WHATSHAP:-whatshap}
 THREADS=${THREADS:-2}

@@ -18,6 +18,10 @@ The principal workflows use BCFtools, SHAPEIT5 v5.1.1, WhatsHap v2.8 and Python 
 
 Reference resources: [CHM13-native 1kGP panel](https://s3-us-west-2.amazonaws.com/human-pangenomics/index.html?prefix=T2T/CHM13/assemblies/variants/1000_Genomes_Project/chm13v2.0/Phased_SHAPEIT5_v1.1/) and [CHM13 genetic maps](https://zenodo.org/records/14891074).
 
+## Main analysis order
+
+Prepare pedigree and short-read phases with `03_pedigree_concordance/upstream`, then run the strict pedigree comparison. Independently, rephase fixed assembly genotypes and run the assembly-relative comparison in `04_matched_callset_rephasing`. GZ3 then reads both result trees, matches the two assembly phases to the same pedigree reference and common blocks, and produces chromosome and per-individual comparisons. The [fixed-callset workflow](04_matched_callset_rephasing/README.md#workflow) lists these dependencies; its [GZ3 entry points](04_matched_callset_rephasing/pedigree_reference/README.md#run) cover input checks, comparison, summary and plotting.
+
 ## Metrics
 
 The mixed-marker workflows in `03` and `04` evaluate SNPs, indels and SVs together. Let `N` denote covered markers, `P` assessed adjacent pairs, `S` all switches, `s` non-flip switches and `F` WhatsHap flip events, with `S = s + 2F`.

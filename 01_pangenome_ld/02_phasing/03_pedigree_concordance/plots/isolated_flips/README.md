@@ -1,11 +1,11 @@
 # Variant-class isolated-flip plots
 
-`09.plot_flip_discordance.py` reads the per-individual tables produced by `08.classify_flip_by_variant.py merge`.
+`plot_isolated_flip_rates.py` reads the per-individual tables produced by `03.classify_isolated_flips.py merge`.
 
 From the pedigree analysis directory:
 
 ```bash
-python3 plots/isolated_flips/09.plot_flip_discordance.py \
+python3 plots/isolated_flips/plot_isolated_flip_rates.py \
   --summary-dir /path/to/summary --mode strict --metric isolated_FER \
   --tracks ALL IN_PANEL OUT_OF_PANEL --methods assembly panel_scaffold \
   -o /path/to/plots/isolated_flips
