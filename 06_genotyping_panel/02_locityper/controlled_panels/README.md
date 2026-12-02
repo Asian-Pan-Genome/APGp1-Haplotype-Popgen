@@ -1,3 +1,3 @@
-# Controlled Locityper comparisons
+# Locityper controlled panels
 
-See the [combined genotyping workflow](../../README.md#controlled-locityper-effects) for paired panel effects and locus attribution.
+See [Separate panel-size and ancestry-composition effects](../README.md#4-separate-panel-size-and-ancestry-composition-effects) for the inputs, genotyping comparisons and haplotype-availability summaries.
