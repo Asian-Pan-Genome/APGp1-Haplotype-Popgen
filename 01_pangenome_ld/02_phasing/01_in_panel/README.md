@@ -16,5 +16,3 @@ Phased short-read and assembly VCF/BCF files, a trio-informed reference and the 
 | 4 | [03.summarize_switch_flip_error_statistics.sh](03.summarize_switch_flip_error_statistics.sh) | Chromosome and per-individual autosomal summaries, followed by the paired R comparison. |
 
 Run the chromosome scripts as `bash SCRIPT.sh chr22`; the two WhatsHap scripts also take a sample ID. Repeat across chr1–22 and the sample list before running the summary script. Set `RESULT_ROOT` to the comparison output root and `OUTDIR` for the summary destination.
-
-The original summary removes the four highest short-read switch-rate rows before creating `136.autosome.merge.stat.tsv`; this rule is retained. Both switch and flip rates use assessed pairs as the denominator. The [R script](04.136_paired.calculate.ser_fer.p_value.R) tests normality of paired differences, then selects a paired t-test or Wilcoxon signed-rank test.
