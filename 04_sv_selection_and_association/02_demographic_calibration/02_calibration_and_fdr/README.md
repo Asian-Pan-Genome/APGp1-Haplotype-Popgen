@@ -1,36 +1,25 @@
-# Demographic calibration and final candidate definition
+# Demographic calibration and candidate definition
 
-Document candidate filtering and set-level plug-in FDR for the final 378-SV analysis (Supplementary Table 14; Supplementary Fig. 33).
+Calibrate observed SV selection scores against matched neutral controls and define support for the study's final four-statistic candidate set.
 
-## Inputs and study settings
+## Inputs
 
-Use the complete eligible observed site/region score universes, the frozen CHA/OTH/AFR demographic model, matched neutral controls and ten neutral simulation replicates. The formal analysis uses demographic simulation; genome-matched/KNN results are outside the final analysis.
+Complete eligible observed site/window scores, paired neutral site/regional scores, matching settings and ten neutral replicates. File layouts and required columns are listed in [INPUTS.md](INPUTS.md).
 
 ## Analysis
 
-Compute upper-tail probabilities as `(1 + number of controls ≥ observed)/(1 + number of controls)`. Match PBS controls by MAF (0.05–0.10, 0.10–0.20, 0.20–0.30, 0.30–0.50) and five recombination bins, relaxing matching when a pool has fewer than 200,000 controls. Haplotype-statistic matching uses focal MAF and reference-population frequency for XP scores, relaxing at fewer than 300 controls; region controls use three marker-count quantile bins. Retain the actual matching level and control count for every test.
+1. Rank observed site and regional scores against their eligible backgrounds. For haplotype windows, exclude the focal SV before calculating regional evidence.
+2. Match neutral controls by allele frequency and genomic context: PBS uses MAF/recombination bins; haplotype statistics use focal MAF, reference-population frequency for XP scores and marker-count context for regions. Retain the matching level and control count.
+3. Calculate upper-tail demographic P values as `(1 + controls ≥ observed) / (1 + number of controls)`. After observed-tail nomination, support requires both site and regional P < 0.05 for the same statistic.
 
-Require site and region demographic P <0.05 for the same statistic after observed-tail nomination. Historical filtering gave 511 → 412; removing the 34 nSL-only candidates gives the frozen final **378**. The final four statistics are PBS, XP-EHH, XP-nSL and iHH12, with 120 candidates supported by at least two.
+The final 378-SV study set uses PBS, XP-EHH, XP-nSL and iHH12. The [observed-score rescreen](revised_observed_v1/README.md) also evaluates nSL for comparison and reports its own candidate lists.
 
-For each statistic, the four-statistic union and the ≥2-statistic set, replay identical discovery criteria on every neutral replicate. Estimate plug-in FDR as `mean(null discovery count across 10 replicates) / observed discovery count`. Keep per-replicate counts and the observed test universe. The revised reported estimates are 0.39 for the 378-SV union, 0.35 for the 120-SV ≥2 set and 0.19 for the 144 PBS-supported candidates. These are set-level estimates, not per-variant q values.
+## Workflow
 
-## Outputs
+The `run/` wrappers check inputs, process each statistic and merge the rescreen outputs. Their configuration and execution order are described in the [rescreen README](revised_observed_v1/README.md).
 
-Candidate IDs, per-statistic support/testability, demographic site/region P values, matching metadata and a null-mean/observed FDR table. Retain candidate IDs rather than applying a post hoc count target.
+## FDR and outputs
 
-## Available files
+For each statistic and combined support rule, apply identical discovery criteria to observed data and each neutral replicate. Estimate plug-in FDR as `mean(null discoveries across 10 replicates) / observed discoveries`. Report per-replicate counts and the observed testing universe; this is a set-level estimate.
 
-| Entry | Role |
-| --- | --- |
-| [revised_observed_v1/README.md](revised_observed_v1/README.md) | Supplied five-statistic observed-data rescreen |
-| [INPUTS.md](INPUTS.md) | Rescreen input contract |
-
-## Availability
-
-The supplied rescreen reconstructs ranks from complete observed backgrounds and includes nSL for supplementary comparisons. The frozen final-membership assembly and complete ten-replicate FDR replay driver are not supplied. This README documents the final study definition without presenting the rescreen as an exact reconstruction of 378 candidates.
-
-## Interpretation
-
-Statistics are partially correlated. The candidates prioritize linked SVs on selected haplotypes; they are not individually established causal variants or genome-wide significant discoveries.
-
-Source: revised manuscript, response and supplementary information (28 November 2026); [study resources and access](../../../README.md#data-access).
+Analysis outputs comprise candidate IDs, support by statistic, calibrated site/regional P values, matching metadata and null-versus-observed discovery counts. Keep the rescreen's observed-data outputs separate from the final four-statistic membership and discovery-count FDR summaries.

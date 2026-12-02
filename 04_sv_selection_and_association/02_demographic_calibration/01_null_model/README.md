@@ -1,7 +1,21 @@
 # Neutral models and score simulations
 
-The assembly scan uses a folded CHA/OTH/AFR frequency spectrum from callable autosomal SNPs without MAF prefiltering, projected to 80 haploid chromosomes per population. moments fits an AFR,(CHA,OTH) model with population-specific sizes, splits and symmetric migration.
+Generate neutral selection-score distributions for the assembly panel and, separately, PanGenie-genotyped 1KGP samples.
 
-The supplied frozen assembly model is shared by [PBS](pbs_demographic/README.md) and [haplotype-statistic simulations](selscan_demographic/README.md). PBS simulates neutral sites across recombination bins; the haplotype workflow generates ten autosomal replicates with observed marker templates. PanGenie CHB/CEU/YRI simulations use the separate OutOfAfrica_3G09 model.
+## Inputs
 
-**Inputs:** Frozen model/sample definitions, observed variants and scores, a CHM13 recombination map and callable-region resources. **Outputs:** Neutral variants, normalized scores and matching metadata. Edit module configurations for local data, software and cluster settings. Paired site/regional construction and final discovery-count FDR are downstream steps documented in the [calibration module](../02_calibration_and_fdr/README.md).
+Callable autosomal SNPs, population sample lists, observed variants/scores and a CHM13 recombination map. Demographic fitting uses a folded CHA/OTH/AFR frequency spectrum projected to 80 haploid chromosomes per population, without MAF prefiltering.
+
+## Workflow
+
+| Module | Analysis |
+| --- | --- |
+| [Assembly model](models/assembly/README.md) | Shared fitted AFR,(CHA,OTH) model with population sizes, splits and symmetric migration. |
+| [PBS](pbs_demographic/README.md) | Model fitting and neutral site simulations across recombination bins. |
+| [Haplotype statistics](selscan_demographic/README.md) | Simulate observed marker contexts, calculate selscan statistics and normalize across autosomes. |
+
+Assembly simulations share the supplied fitted model. PanGenie CHB/CEU/YRI simulations use the independent OutOfAfrica_3G09 model. Set paths, software and cluster resources in each module's configuration.
+
+## Outputs
+
+Fitted models, simulated markers, normalized scores and metadata for neutral-control matching. The [calibration workflow](../02_calibration_and_fdr/README.md) specifies how observed and neutral site/regional scores are paired and used for candidate support.

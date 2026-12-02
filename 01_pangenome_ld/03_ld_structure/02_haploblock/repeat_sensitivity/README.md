@@ -1,9 +1,21 @@
 # Repeat-mask sensitivity of haplotype blocks
 
-This analysis tests how much the assembly-versus-short-read block comparison depends on repeat-associated markers. The same unrelated individuals, PLINK parameters and genomic masks are used for each paired comparison.
+Assess whether the block differences between assembly and short-read callsets depend on repeat-associated markers.
 
-Compare the original inputs with tandem-repeat/homopolymer-filtered inputs and STR-filtered inputs, including the type-specific exclusions used for the full assembly callset. Blocks are then compared across length thresholds after merging overlapping intervals and excluding masked bases from coverage.
+## Inputs
 
-**Inputs:** Prepared autosomal VCFs, sample keep-lists and GIAB v3.6 repeat masks. Copy `config.example.sh` to `config.local.sh` and supply the actual mask paths and upstream filtering entries.
+Prepared autosomal VCFs, a PLINK FID/IID keep-list, PanMask intervals and GIAB v3.6 repeat masks in CHM13v2.0 coordinates. Copy [config.example.sh](config.example.sh) to `config.local.sh` and set local paths and filtering settings. The bundled 155-sample keep-list defines a particular subset; use the membership appropriate to the comparison.
 
-The `APGp1`, `APGp1_R1_response` and `APGp1_str` workflows retain the original, TR/homopolymer and STR comparisons. Outputs include PLINK blocks, BED intervals, descriptive length summaries and common-marker counts. Run the configured `prepare` and `blocks` stages before the block summaries. The final mask-aware union-coverage entry remains to be supplied in the configuration; descriptive span sums are not that calculation.
+## Workflow
+
+| Directory | Comparison |
+| --- | --- |
+| [APGp1](APGp1/) | Original callsets. |
+| [APGp1_R1_response](APGp1_R1_response/) | Tandem-repeat/homopolymer-filtered callsets. |
+| [APGp1_str](APGp1_str/) | STR-filtered callsets. |
+
+Within each condition, prepare the PLINK inputs, infer blocks with the same common-marker settings, then summarize block intervals and marker counts. The condition's `cmd` entry provides the `prepare`, `blocks` and `marker-counts` stages; `block/cmd` summarizes inferred blocks.
+
+## Outputs
+
+PLINK blocks, BED intervals, block-length summaries and marker counts under `OUTPUT_ROOT`. For coverage comparisons, merge overlapping intervals and subtract masked bases; report this separately from descriptive span sums. Coverage settings are recorded by `FINAL_COVERAGE_SCRIPT` and `FINAL_COVERAGE_USAGE` in the local configuration.

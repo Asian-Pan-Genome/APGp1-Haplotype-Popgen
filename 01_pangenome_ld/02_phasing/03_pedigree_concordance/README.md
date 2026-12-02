@@ -1,17 +1,19 @@
 # Concordance with pedigree-informed phase
 
-Compare assembly-native phase and short-read statistical phasing against pedigree-informed phase in the same 136 APGp1 probands (Extended Data Fig. 2b–e; Supplementary Table 4; Response Fig. 2).
+Study design for comparing assembly-native and short-read statistical phase against the same pedigree-informed reference in 136 APGp1 probands.
 
-## Study method
+## Inputs
 
-Generate the pedigree comparator from GATK SNPs/indels and HPRCy1+HGSVC3-panel PanGenie SV genotypes using SHAPEIT5 v5.1.1 and parental transmission. The SHAPEIT pedigree has three columns, child/father/mother, despite its `.fam` suffix. The 136 trios contain 272 parents, or 408 people; only the 136 probands are evaluation targets.
+Phased proband and parent callsets, a child/father/mother pedigree, sample membership, reference-panel alleles and CHM13 genetic maps. The pedigree contains three columns despite its `.fam` suffix; the evaluation targets are the 136 probands.
 
-Compare exact alleles and genotype-concordant phased heterozygotes. Evaluate the mixed SNP–indel–SV marker chain separately in all shared, panel-represented and out-of-panel partitions. WhatsHap v2.8 supplies counts; aggregate counts within individuals across chromosomes before calculating rates. Classify isolated flips by the center marker on the mixed chain, using the metric definitions in the parent README.
+## Analysis
 
-The reported median non-flip switch/flip rates are approximately 0.002%/0.016% for assemblies and 0.297%/0.756% for scaffolded short-read phase. Parental information also contributed to native assembly phasing, so this comparison measures pedigree concordance rather than independent assembly accuracy.
+1. Construct pedigree-informed phase from GATK SNPs/indels and HPRCy1+HGSVC3-panel PanGenie SVs using SHAPEIT5 v5.1.1 and parental transmission.
+2. Compare exact alleles and genotype-concordant phased heterozygotes, separating all shared, panel-represented and out-of-panel markers.
+3. Use WhatsHap v2.8 counts on each mixed SNP–indel–SV chain. Pool counts within individuals across chromosomes before deriving the rates defined in the [parent README](../README.md#metrics).
 
-## Inputs, outputs and availability
+## Outputs
 
-Required inputs are authorized phased proband/parent VCFs, sample membership, pedigree, exact panel-site definitions and maps on CHM13v2.0. Outputs are per-individual raw counts/rates and pooled-marker variant-class summaries. Do not average chromosome percentages or treat unevaluable classifications as zero.
+Per-individual switch/flip counts and rates, eligible-marker denominators and variant-class summaries. Assign isolated flips by their center marker on the mixed chain.
 
-Documentation only: the expanded benchmark scripts and individual-level result snapshots are not included in this public directory. The [earlier in-panel implementation](../01_in_panel/README.md) remains available as a separate historical procedure.
+Parental information contributed to both native assembly phasing and the comparator, so the benchmark measures pedigree concordance. The [shared-site scripts](../01_in_panel/README.md) describe the earlier comparison procedure.

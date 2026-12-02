@@ -1,9 +1,20 @@
 # Haplotype-statistic neutral simulations
 
-Each replicate and chromosome shares one neutral genealogy across the XP and within-population marker families. Marker templates preserve the observed ordering, density and frequency context before selscan scoring and autosome-wide normalization.
+Generate neutral XP-EHH, XP-nSL, nSL and iHH12 scores while retaining the observed marker context. Assembly and PanGenie analyses use separate population-history models.
 
-The assembly analysis shares the frozen PBS model; PanGenie CHB/CEU/YRI uses its independent model. Ten replicates are configured. Preserve the complete observed XP templates, including low-focal-MAF markers where present, while using the within-population template appropriate to selscan 2.0.0. nSL is retained for diagnostics and excluded from the final candidate set.
+## Inputs
 
-**Inputs:** Phased marker templates, observed scores, reference lengths and recombination maps. Set paths, binaries, environments and cluster resources in `config.sh`; run preflight before `submit_all.sh`.
+Phased marker templates, observed scores, reference lengths and recombination maps. Set paths, binaries, environments and cluster resources in [config.sh](config.sh). Assembly simulations use the shared [fitted model](../models/assembly/README.md); PanGenie CHB/CEU/YRI uses OutOfAfrica_3G09.
 
-**Outputs:** Simulated variants, normalized all-marker/SV scores and merged neutral tables. Python requires numpy, pandas, demes, msprime and stdpopsim; scoring uses selscan/norm and BCFtools. R/qvalue supports historical diagnostics. Native SNP-only window summaries precede the later all-marker, leave-focal-out pairing required for final calibration; that builder is not included here.
+## Workflow
+
+1. Prepare XP and within-population marker templates and normalize observed scores. Preserve the complete XP template, including low-focal-MAF markers where present.
+2. Simulate ten autosomal replicates. Within each replicate/chromosome, the XP and within-population marker families share one neutral genealogy.
+3. Run selscan and normalize scores across autosomes within each replicate.
+4. Merge neutral tables and calculate matched empirical probabilities. Downstream calibration uses paired site/regional scores, with the focal SV excluded from its haplotype window.
+
+Run [00.preflight.sh](00.preflight.sh) before the Slurm entry [submit_all.sh](submit_all.sh). Dependencies are Python with NumPy, pandas, demes, msprime and stdpopsim, plus BCFtools, selscan/norm and R/qvalue for diagnostic q values.
+
+## Outputs
+
+Simulated markers, normalized marker/SV scores and merged neutral tables under `WORK`. nSL supports comparisons with the earlier five-statistic scan; the final candidate definition uses PBS, XP-EHH, XP-nSL and iHH12.

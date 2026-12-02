@@ -1,32 +1,23 @@
 # SV linkage to nearby small variants
 
-Quantify how well small variants tag common SVs, with in-block/out-of-block and easy/difficult-region comparisons (Fig. 1e–f; Supplementary Figs. 9–10; Supplementary Table 6).
+Measure how well nearby small variants tag common SVs and summarize their links to expression QTLs and GWAS variants.
 
-## Inputs and study settings
+## Inputs
 
-Use unrelated samples, biallelic SVs at MAF ≥ 0.01, nearby biallelic variants shorter than 50 bp, PLINK blocks and GIAB CHM13v2.0 v3.6 stratifications. GWAS Catalog uses the 4 September 2025 release and QTLs use GTEx v10, lifted to CHM13v2.0.
+Autosomal PLINK datasets from unrelated samples, a focal-SV list (`sv.site.dir.txt`), block intervals and genomic stratifications on CHM13v2.0. The study considers biallelic SVs at MAF ≥ 0.01 and nearby biallelic variants shorter than 50 bp. Functional annotations use GTEx v10 and the 4 September 2025 GWAS Catalog release, lifted to the same coordinates.
 
-## Analysis
+## Workflow
 
-Calculate pairwise r² using PLINK v1.90b7.2 within 50-, 100-, 250-, 500- and 1,000-kb windows. Summarize the maximum eligible r² for each SV and retain eligibility/pair counts. Strong tagging uses r² > 0.8; weak tagging uses maximum r² ≤ 0.4. An ECDF counts each eligible SV once within each window/stratum, rather than counting every SNP–SV pair.
+| Entry | Analysis |
+| --- | --- |
+| [03.cal_LD_site.sh](03.cal_LD_site.sh) | Calculate PLINK pairwise r² around each focal SV; arguments are chromosome and window size in kb. |
+| [04.get_orphan.linked.sv.sh](04.get_orphan.linked.sv.sh) | Inspect SVs with exactly one high-LD partner. |
+| [05.sv.linkage.stat.sh](05.sv.linkage.stat.sh), `06.*` and `07.*` | Prepare linkage summaries and compare SV groups. |
+| [08.sv.linkage.short.sh](08.sv.linkage.short.sh) | Count linked short variants. |
+| [QTL](09.sv.tagged.short.var.qtl.sh), [GWAS](09.sv.tagged.short.var.gwas.sh) and [summary](10.sv.tagged.short.var.summary.sh) | Retrieve and summarize annotations of linked markers. |
+
+Compare 50-, 100-, 250-, 500- and 1,000-kb windows using consistent sample, mask and marker filters. Set paths and window labels consistently across the existing helpers.
 
 ## Outputs
 
-Per-SV maximum r², block membership, genomic stratum and linked functional annotations. The revised genome-wide summary has 61,651 common SVs, of which 35,184 show r² > 0.8 with a small variant within ±1 Mb.
-
-## Available files
-
-| Entry | Role |
-| --- | --- |
-| [03.cal_LD_site.sh](03.cal_LD_site.sh) | Pairwise LD; arguments are chromosome and window size in kb |
-| [04.get_orphan.linked.sv.sh](04.get_orphan.linked.sv.sh) | Classify SV linkage |
-| [05.sv.linkage.stat.sh](05.sv.linkage.stat.sh) | Summarize linkage |
-| [09.sv.tagged.short.var.qtl.sh](09.sv.tagged.short.var.qtl.sh) | QTL tagging |
-| [09.sv.tagged.short.var.gwas.sh](09.sv.tagged.short.var.gwas.sh) | GWAS tagging |
-| [10.sv.tagged.short.var.summary.sh](10.sv.tagged.short.var.summary.sh) | Functional-tagging summary |
-
-## Availability
-
-Existing LD and annotation scripts are included. The revised ECDF plotting entry and final per-SV plot inputs are not included in this directory. Set each script’s study paths before use.
-
-Source: revised manuscript, response and supplementary information (28 November 2026); [study resources and access](../../../README.md#data-access).
+Pairwise LD tables, per-SV linkage summaries and linked functional annotations. Use each SV's maximum eligible r² for tagging summaries: strong tagging is r² > 0.8 and weak tagging is maximum r² ≤ 0.4. Count each eligible SV once per window and genomic stratum when summarizing the distribution.

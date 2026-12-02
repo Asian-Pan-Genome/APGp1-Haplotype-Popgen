@@ -1,30 +1,25 @@
 # Population LD decay
 
-Compare LD decay in assembly-derived and statistically phased short-read callsets (Fig. 1b; Supplementary Fig. 6).
+Compare how LD declines with distance in assembly-derived and short-read callsets within the same population.
 
-## Inputs and study settings
+## Inputs
 
-Use the 258 unrelated individuals after KING filtering, with matched population-specific sample lists, autosomal SNPs and MAF ≥ 0.01. Coordinates are T2T-CHM13v2.0.
+Autosomal VCFs on CHM13v2.0 and population-specific lists of unrelated samples. Use MAF ≥ 0.01 and identical sample and marker filters for paired comparisons.
 
-## Analysis
+## Workflow
 
-Run PopLDdecay v3.43 with `-MaxDist 100 -OutType 2` for each callset and population. Use identical marker filters and distance bins for comparisons; retain the actual eligible pair counts behind each distance-bin average.
-
-## Outputs
-
-Population/callset LD-decay summaries and decay curves.
-
-## Available files
+1. Calculate LD with PopLDdecay v3.43 for each callset and population. The study uses a maximum distance of 100 kb and `OutType 2`.
+2. Compare distance-bin summaries using the same bins and retain the underlying eligible-pair counts.
+3. Display decay curves for the selected callsets or populations.
 
 | Entry | Role |
 | --- | --- |
-| [popLDdecay.subset.sh](popLDdecay.subset.sh) | Subset and run PopLDdecay |
-| [classify.py](classify.py) | Prepare LD classes |
-| [plot_kd.py](plot_kd.py) | Plot decay summaries |
-| [plot_ld_decay_multi_pop.sh](plot_ld_decay_multi_pop.sh) | Multiple-population plotting entry |
+| [popLDdecay.subset.sh](popLDdecay.subset.sh) | Calculation entry; accepts VCF, output directory, sample list and maximum distance in kb. |
+| [plot_ld_decay.sh](plot_ld_decay.sh) | Compare callsets for one chromosome. |
+| [plot_ld_decay_multi_pop.sh](plot_ld_decay_multi_pop.sh) | Compare datasets listed in `plot.file.full.list`. |
 
-## Availability
+Additional utilities classify block-interior and boundary SVs ([classify.py](classify.py)) and display SV–small-variant LD against distance ([plot_kd.py](plot_kd.py)). Edit dataset and software paths in the wrappers before use. Plotting uses PopLDdecay's Perl/R utilities; the Python display utility uses pandas, matplotlib and seaborn.
 
-The entries above contain the available implementation. Set local paths and supply the study inputs before running; large genomic inputs are external resources.
+## Outputs
 
-Source: revised manuscript, response and supplementary information (28 November 2026); [study resources and access](../../../README.md#data-access).
+Compressed PopLDdecay statistics, distance-bin summaries and LD-decay curves.
