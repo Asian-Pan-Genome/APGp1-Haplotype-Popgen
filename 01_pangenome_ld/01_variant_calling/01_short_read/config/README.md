@@ -1,5 +1,5 @@
-# Reference-specific configurations
+# Calling configuration
 
-`chm13.config` and `hg38.config` specify the reference and variant resources used by the short-read scripts. Set local FASTA, known-site and VQSR truth-resource paths before running the workflow.
+The calling scripts source the configuration path passed as their first argument. Set the reference, training VCFs, output locations, thread counts and cohort inputs required by the selected script. No study-specific shell configuration is included here.
 
-All resources in a configuration must use the same reference assembly and chromosome naming. Keep CHM13 and GRCh38 calls and output directories separate so that downstream allele comparisons use an explicit coordinate system.
+See the [calling workflow](../README.md) for study versions and parameters.

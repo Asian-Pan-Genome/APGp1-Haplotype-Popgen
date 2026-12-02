@@ -53,3 +53,8 @@ python3 analysis-stepwise.py -t summary_bi_all.tsv -o plot_bi_all -n 20 --regres
 python3 analysis-stepwise.py -t plot_bi_all_regression.tsv -o plot_bi_all -n 20 --plot-only
 ```
 
+## Revised cohort and evaluation scope
+
+The study uses PanGenie v4.2.1 for 449 1kGP plus 824 HGDP samples (1,273 total). APGp1+ includes APGp1/HPRCy1/HGSVC3; APGp1− includes HPRCy1/HGSVC3. Set `gq_fail` to 20 in the genotype-filtering regression. Reported allele-frequency correlations are 0.980 for deletions and 0.977 for insertions/other SVs. Leave-one-out evaluation excludes alleles private to the held-out sample.
+
+The [shared panel design](../00_panel_design/README.md) holds out the same 20 genomes for both genotypers. The [controlled evaluator](controlled_panels/README.md) distinguishes reference-panel representation, exact diploid dosage recovery and dosage-independent non-reference F1. Candidate short-read recovery and independent CHB/CEU/YRI selection replication have separate eligibility rules and must retain their own denominators.

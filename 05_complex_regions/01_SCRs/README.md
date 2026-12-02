@@ -1,16 +1,20 @@
-# Complex region identification
+# Graph-derived SCR identification
 
-This repository contains a pipeline for identifying complex regions and lifting them to other genomes.
+Construct study-specific structurally complex regions from graph-window labels.
 
-First, the complex interval annotation ```${complex_interval_annotation}.bed``` is obtained from the pipeline at https://github.com/Hanjunmin/complex_region/tree/main/01_complexregion_decomposition. The ```find_complex.sh``` iscript is then applied to extract the complex regions.
+## Inputs and study settings
 
-The resulting complex regions file, ```final.CC2_1.10k.bed```, is extended by 5 kb on both sides using ```bedtools slop```:
-```bash 
-bedtools slop -i final.CC2_1.10k.bed -g ${CHM13v2}.fasta.fai -b 5000 | awk 'OFS="\t" {print $0,"COMPLEX_"NR}' > chm13.complex_et5k.bed
-```
-For each extended regions in ```chm13.complex_et5k.bed```, the region is lifted to each sample using ```halLiftover``` from the [hal](https://github.com/ComparativeGenomicsToolkit/hal) repository. The lifted region is then merged with  ```bedtools merge```:
-```bash
-halLiftover CHM13v2_APGp1-HPRCp1-HGSVCp3_MC_${chrom}.full.hal CHM13_Hap_${chrom} CHM13.region.bed ${sample}.lift_regions.bed
-sort -k1,1 -k2,2n ${sample}.lift_regions.bed | bedtools merge -i - -d 10000000 > ${sample}.region.bed
-```
+Use CHM13v2.0 window annotations from the [companion decomposition framework](https://github.com/Hanjunmin/complex_region/tree/main/01_complexregion_decomposition): 1-kb windows with a 500-bp step and simple/CC1–CC7 labels. Upstream model generation is separate from the final SCR intervals defined here.
 
+## Analysis steps
+
+1) Retain CC2–CC7 windows and merge with BEDTools v2.31.1 at distance 10 kb.
+2) Combine neighboring regions when each is longer than their separation and their combined length occupies >80% of the merged span.
+3) Iteratively split until contiguous simple/CC1 sequence contributes no more than 40%.
+4) Remove regions composed entirely of simple/CC1/CC2 and retain loci >10 kb.
+5) Add 5-kb flanks for per-haplotype sequence extraction with halLiftover.
+6) PAV v3.0.0 annotations describe simple/complex SV overlap.
+
+## Outputs
+
+Final SCR coordinates with stable IDs and construction-stage annotations; per-haplotype lifted intervals. The study reports 2,259 SCRs, with 2,111 autosomal SCRs used for structural-haplotype analyses.

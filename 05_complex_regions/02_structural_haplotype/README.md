@@ -1,27 +1,9 @@
-# Structural haplotype analysis pipelines
+# Structural haplotypes and flanking linkage
 
-This repository contains workflows for characterizing structural
-haplotypes and their flanking LD.
+The revised study applies a common automated refinement across 2,111 autosomal SCRs. Extract each SCR with ±5-kb flanks from the 536 sampled haplotypes and exclude gapped sequences. Initial TRF v4.10.0 masking uses identity ≥80% and repeat length >600 bp. PGR-TK v0.6.0 tests the three (k,w,min-span) combinations (56,48,12), (31,20,12), (17,10,8), crossed with branch sizes 32/16/8 and a 1,000-bp bundle cutoff; select the parameter set with maximum mean principal-bundle coverage. The -r setting follows sequence length.
 
-## Pipelines
-
-### PGR-TK bundle refinement
-
-Builds a shared consensus library from population PGR-TK bundle decompositions.
-The workflow groups and ranks structural haplotypes, refines bundle boundaries
-through sequence alignment and remapping, and produces a final PGR-compatible
-BED together with the refined bundle FASTA. TRF annotations can optionally guide
-repeat filtering and refinement.
-
-See the [PGR-TK refinement README](Struc_Hap/README.md) for requirements,
-inputs, run instructions, outputs, and parameter details.
-
-### Flanking linkage disequilibrium (LD)
-
-Tests whether SNPs on the two sides of a target region show elevated linkage
-disequilibrium compared with matched genomic backgrounds. The tools calculate
-cross-flank block D′ and pairwise r², with empirical significance estimates
-based on matched controls.
-
-See the [flanking LD README](Flank_LD/README.md) for methods, inputs,
-commands, and output descriptions.
+| Workflow | Contents |
+| --- | --- |
+| [Struc_Hap/README.md](Struc_Hap/README.md) | Ranked consensus refinement, remapping, internal-indel splitting and protected short-bundle filtering |
+| [Flank_LD/README.md](Flank_LD/README.md) | Median SNP r², multiallelic D′ and matched/local controls |
+| [Statistics_and_Visualization/README.md](Statistics_and_Visualization/README.md) | EAS–AFR Fst, frequencies and comparison with manual labels |

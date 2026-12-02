@@ -32,3 +32,7 @@ Run `run.sh` from `balancing_selection/` to generate the genome-wide scores and 
 ## Dependencies
 
 BetaScan, Python, BCFtools and SAMtools.
+
+## Evidence and revised figure mapping
+
+Fig. 5d–e and Extended Data Fig. 4 first establish human structural haplotypes and population differentiation, then compare primate copy states, phylogeny and species-specific deletion junctions to support recurrent lineage-specific loss. The two-copy CHM13 state is one structural configuration, not a universal copy-number baseline. The population evidence uses standardized unfolded β¹ in 99 unrelated CHA individuals with high-confidence SNPs in Panmask easy regions. The genome-wide 99th-percentile threshold is 9.12; 20 breakpoint-adjacent SNPs exceed it and have r² = 1 with the deletion haplotype (Supplementary Fig. 47). Comparative deletion recurrence and within-human balancing-selection evidence answer different questions. Long-read support validates structural haplotypes; it is not itself a selection test.

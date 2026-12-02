@@ -1,7 +1,30 @@
-# LD decay across populations
+# Population LD decay
 
-Compare the decline of SNP linkage with physical distance in assembly-derived and statistically phased short-read callsets. Use the same unrelated individuals and genomic intervals for paired callset comparisons.
+Compare LD decay in assembly-derived and statistically phased short-read callsets (Fig. 1b; Supplementary Fig. 6).
 
-The study uses PopLDdecay v3.43 with autosomal biallelic SNPs at MAF ≥0.01 and a primary maximum distance of 100 kb. The supplied wrappers calculate population/chromosome summaries and generate comparison plots.
+## Inputs and study settings
 
-**Inputs:** Phased VCFs, population sample lists and configured output paths. **Outputs:** Distance-binned LD statistics and decay plots. Additional plotting/classification helpers support the related LD and haplotype-block analyses.
+Use the 258 unrelated individuals after KING filtering, with matched population-specific sample lists, autosomal SNPs and MAF ≥ 0.01. Coordinates are T2T-CHM13v2.0.
+
+## Analysis
+
+Run PopLDdecay v3.43 with `-MaxDist 100 -OutType 2` for each callset and population. Use identical marker filters and distance bins for comparisons; retain the actual eligible pair counts behind each distance-bin average.
+
+## Outputs
+
+Population/callset LD-decay summaries and decay curves.
+
+## Available files
+
+| Entry | Role |
+| --- | --- |
+| [popLDdecay.subset.sh](popLDdecay.subset.sh) | Subset and run PopLDdecay |
+| [classify.py](classify.py) | Prepare LD classes |
+| [plot_kd.py](plot_kd.py) | Plot decay summaries |
+| [plot_ld_decay_multi_pop.sh](plot_ld_decay_multi_pop.sh) | Multiple-population plotting entry |
+
+## Availability
+
+The entries above contain the available implementation. Set local paths and supply the study inputs before running; large genomic inputs are external resources.
+
+Source: revised manuscript, response and supplementary information (28 November 2026); [study resources and access](../../../README.md#data-access).

@@ -29,3 +29,6 @@ python assign_PRDM9_alleles.clean.py \
   --new-zf-out ZF.new.fa
 ```
 
+## Revised study scope
+
+The catalog uses 268 globally distributed individuals and reports 40 PRDM9 alleles, including 11 previously uncharacterized alleles (Supplementary Tables 9–11; Supplementary Fig. 14; Extended Data Fig. 3). Keep novel ZF read-support evidence separate from array-level allele assignment. New2 has C-type overall sequence similarity and A-type DNA-contact residues; this is a sequence-based hypothesis, without experimental evidence of distinct targeting. Predicted motif profiles are documented in [04_B_allele_rate](../04_B_allele_rate/README.md).

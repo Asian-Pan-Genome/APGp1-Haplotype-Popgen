@@ -1,7 +1,3 @@
-# Shared-site phasing comparisons
+# Historical in-panel phasing comparison
 
-The supplied wrappers match short-read and assembly alleles, compare phase against the pedigree-informed reference with WhatsHap, and aggregate switch/flip statistics across autosomes. Paired summaries use the same evaluated individuals and sites.
-
-**Inputs:** Phased callsets, matching reference VCFs, sample lists and genomic masks. Evaluate genotype-concordant phased heterozygotes, retaining exact allele identity. **Outputs:** Per-sample WhatsHap comparisons, autosomal discordance summaries and paired statistical tests.
-
-The revised study reports 136 APGp1 probands and separates all shared markers, in-panel markers and out-of-panel markers. Because the native assemblies were trio phased, their agreement with the pedigree reference is concordance rather than an independent assembly-error estimate. Expanded pedigree filtering is described in [pedigree concordance](../03_pedigree_concordance/README.md).
+The existing numbered scripts retain the earlier allele-intersection, WhatsHap evaluation and paired-summary procedures. See the [revised pedigree-concordance methods](../03_pedigree_concordance/README.md) for the current 136-proband mixed-marker benchmark, exact metric definitions and ALL/IN_PANEL/OUT_OF_PANEL comparisons. Parental information contributes to both native assembly phase and the pedigree comparator.

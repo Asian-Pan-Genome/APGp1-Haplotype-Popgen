@@ -1,5 +1,5 @@
 # APGp1-Haplotype-Popgen
-This repository hosts a comprehensive data and workflow resource for **assembly-based population genetic analysis** in the **APGp1** genome assembly.
+Code and methods for population-genetic analyses of assembly-resolved haplotypes, recombination, natural selection, structurally complex human loci and short-read genotyping.
 
 ---
 
@@ -37,7 +37,7 @@ Navigation:
   + [GRCh38 based 1kGP 3202 reference panel](https://ftp.1000genomes.ebi.ac.uk/vol1/ftp/data_collections/1000G_2504_high_coverage/working/20220422_3202_phased_SNV_INDEL_SV/)
   + [GnomAD SVs](https://registry.opendata.aws/broad-gnomad) (v4.1.0)
 
-- Recombination map: 
+- Recombination map:
   + [1KGP T2T-CHM13v2.0 recombination maps](https://zenodo.org/records/14891074)
 
 - Publicly available functional summary statistics:
@@ -48,9 +48,17 @@ Navigation:
 
 - NGS BAM files for genotyping: [1,273 selected 1kGP & HGDP sample list](https://github.com/Asian-Pan-Genome/APGp1-Haplotype-Popgen/tree/main/06_genotyping_panel)
 
+## Study resources and provenance
 
+The study combines 320 APGp1 haplotypes from 160 East Asian participants with 216 HPRCy1/HGSVC3 haplotypes (536 sampled haplotypes, 268 diploid individuals). Reference genomes and graph-panel sizes are specified by each workflow.
+
+| Resource generation | Source |
+| --- | --- |
+| Cohort and assembly metadata | [APGp1 resource repository](https://github.com/Asian-Pan-Genome/APGp1) and [metadata](https://github.com/Asian-Pan-Genome/APGp1/blob/main/APGp1_metadata.csv) |
+| Assembly and QC | [Genome_assembly](https://github.com/Asian-Pan-Genome/APGp1/tree/main/Genome_assembly), [QC](https://github.com/Asian-Pan-Genome/APGp1/tree/main/QC) |
+| Graph and inversion resources | [Pangenome_graph](https://github.com/Asian-Pan-Genome/APGp1/tree/main/Pangenome_graph), [Inversions](https://github.com/Asian-Pan-Genome/APGp1/tree/main/Inversions) |
+| Complexity-window annotations | [Companion decomposition framework](https://github.com/Hanjunmin/complex_region/tree/main/01_complexregion_decomposition) |
 
 ## Contact
 
 For questions or issues, please contact the corresponding author or open an issue on the GitHub repository.
-

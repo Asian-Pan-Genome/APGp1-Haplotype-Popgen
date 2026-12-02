@@ -1,7 +1,28 @@
 # Population branch statistic
 
-PBS tests frequency differentiation on the focal CHA branch using population order CHA, OTH and AFR. Site-level SV scores are complemented by regional evidence from 100-SNP windows with a 50-SNP step.
+Statistic-specific entry for the [SV selection scan](../README.md).
 
-The final regional score is the maximum PBS among windows overlapping the SV. Neutral regional calibration treats the focal proxy separately from its surrounding markers.
+## Inputs and study settings
 
-**Inputs:** Population-specific sample lists and prepared SNP/SV VCFs. **Outputs:** Per-site and regional PBScan tables from the supplied wrappers. Keep population order and allele-frequency definitions consistent with the [demographic model](../../03_demographic_calibration/README.md), then apply calibrated site and regional P-value criteria together.
+Use the polarized biallelic MAF ≥0.05 scan inputs, study population order, mask and software versions in the parent README. Edit input/output paths in the existing scripts.
+
+## Analysis
+
+Use PBScan site scores and Hudson-Fst-based branch lengths with focal/order CHA, OTH, AFR. Calculate regional PBS from 100-SNP windows with a 50-SNP step. For a focal SV, retain the maximum score among overlapping windows; site and region support must be calibrated separately.
+
+## Outputs
+
+Raw/normalized scores for the downstream observed-tail and demographic-calibration steps.
+
+## Available files
+
+| Entry | Role |
+| --- | --- |
+| [01.run_pbs_selection_scan_site.sh](01.run_pbs_selection_scan_site.sh) | Site PBS |
+| [02.run_pbs_selection_scan_window.sh](02.run_pbs_selection_scan_window.sh) | Window PBS |
+
+## Availability
+
+The listed scripts calculate individual statistics. Final regional aggregation, candidate membership and FDR require the separate calibration inputs and procedures.
+
+Source: revised manuscript, response and supplementary information (28 November 2026); [study resources and access](../../../README.md#data-access).

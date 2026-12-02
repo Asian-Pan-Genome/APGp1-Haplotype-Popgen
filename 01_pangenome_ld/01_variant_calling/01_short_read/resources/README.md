@@ -1,5 +1,5 @@
-# Variant-calling resources
+# VQSR resources
 
-Known-site and truth VCFs support base-quality recalibration and separate SNP/indel VQSR. Provide indexed resources compatible with the chosen reference, including the configured dbSNP, HapMap, Omni, 1000 Genomes and indel truth sets.
+Use reference-compatible dbSNP, HapMap, Omni, 1kGP phase-1, known-indel and Mills training resources. CHM13 resources are linked from the GATK CHM13 resource bundle in the parent workflow context. These files are external inputs, not included downloads.
 
-Reference-specific resource requirements are described in `01_hg38/` and `02_chm13v2/`. Their actual local paths are set in the configuration; the resource files are not bundled here.
+See the [calling workflow](../README.md) for study versions and parameters.

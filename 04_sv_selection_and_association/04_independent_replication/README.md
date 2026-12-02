@@ -1,7 +1,31 @@
-# Independent replication in PanGenie-genotyped 1KGP data
+# Independent PanGenie-based replication
 
-Repeat the selection scan and calibration in 103 CHB, 99 CEU and 108 YRI individuals genotyped with the APGp1+ panel. Use CHB as the focal population and the independent OutOfAfrica_3G09 demographic model.
+Test whether discovery signals recur in independently genotyped 1kGP populations (Supplementary Fig. 34; Supplementary Table 15).
 
-Recalculate statistics, neutral controls and site/regional P values within this dataset. Replication requires concordant support under the same joint criteria used for discovery. In the paper, 248 of the 378 candidates meet complete-genotype requirements and 132 replicate.
+## Inputs and study settings
 
-Inputs are the PanGenie VCFs, final candidate IDs, sample lists and model/maps. Outputs are testability and replicated-support tables. Simulation components are provided in the calibration modules; dedicated replication-assembly scripts are not yet included here. The separate matched-APGp1 genotypability analysis addresses variant recovery rather than replication.
+Start from the final 378 discovery IDs. Replication uses APGp1+-panel PanGenie genotypes in 103 CHB, 99 CEU and 108 YRI individuals. Recalculate sample-specific allele counts and statistic testability; the complete-genotype subset contains 248 candidates.
+
+## Analysis
+
+Recompute selection scans, neutral simulations, matched controls and empirical site/region P values in the replication dataset. PBS order is CHB, CEU, YRI; XP scores support CHB relative to YRI. Use the corresponding OutOfAfrica_3G09 neutral model. Replication requires concordant focal-population evidence meeting the same site/region criteria, rather than copying discovery scores.
+
+## Outputs
+
+378 → 248 testable → 132 replicated candidates; report exclusion reasons and the number of testable/supporting statistics per candidate.
+
+## Available files
+
+| Entry | Role |
+| --- | --- |
+| [../03_demographic_calibration/01_null_model/README.md](../03_demographic_calibration/01_null_model/README.md) | Existing PBS/haplotype neutral-simulation modules |
+
+## Availability
+
+Neutral-simulation code is available through the linked module. This directory documents the independent replication design; it contains no finalized replication orchestrator or frozen candidate-testability tables.
+
+## Interpretation
+
+Failure to meet complete-genotype requirements is not evidence against selection. Independent replication and short-read recovery use different eligibility criteria and denominators.
+
+Source: revised manuscript, response and supplementary information (28 November 2026); [study resources and access](../../README.md#data-access).

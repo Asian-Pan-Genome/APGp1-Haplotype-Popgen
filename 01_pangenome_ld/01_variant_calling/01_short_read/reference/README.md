@@ -1,5 +1,5 @@
-# Reference sequences
+# Calling references
 
-Supply the reference FASTA selected in the matching configuration, together with its BWA indexes, FASTA index and GATK sequence dictionary. `../scripts/00.prepare_reference.sh` provides the indexing stage.
+Use the exact GRCh38 or T2T-CHM13v2.0+HG002Y FASTA used for alignment and the matching index/dictionary files. Large reference sequences are obtained externally; no FASTA is bundled in this directory.
 
-The study's assembly-based comparisons use T2T-CHM13v2.0; GRCh38 is supported for reference comparisons. Large reference files are obtained separately. Use the identical FASTA for alignment, variant calling and normalization.
+See the [calling workflow](../README.md) for study versions and parameters.

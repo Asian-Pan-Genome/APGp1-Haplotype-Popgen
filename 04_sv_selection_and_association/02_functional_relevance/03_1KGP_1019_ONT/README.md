@@ -1,7 +1,27 @@
-# Population frequencies in the 1KGP long-read SV resource
+# 1kGP long-read SV frequencies
 
-This comparison locates candidate SVs in the 1,019-person 1KGP long-read callset and summarizes frequencies across its 26 populations. Matching accommodates differences in variant representation and retains both source and matched IDs.
+Retrieve population frequencies from the phased 1,019-individual 1kGP ONT SV resource for matched candidate alleles.
 
-**Inputs:** Candidate SVs, the long-read SV VCF and population sample lists. **Outputs:** Matched records and per-population frequency tables from `get_26_pop_sv_frqs_1kgp_ont.sh`.
+## Inputs and study settings
 
-These frequency data provide population context and locus-level representation checks. The formal independent selection test uses PanGenie-genotyped CHB/CEU/YRI data and is described in [independent replication](../../04_independent_replication/README.md).
+Use the release-v1.1 shapeit5-phased callset and population metadata from the source 1KG_ONT_VIENNA resource, together with representation-aware candidate matches.
+
+## Analysis
+
+Extract allele counts/frequencies across the 26 populations, retaining the actual called-haplotype denominator and ancestral/derived mapping. Different resource representations must be reconciled before comparing frequency or effect direction.
+
+## Outputs
+
+Resource-specific candidate IDs and population AF summaries, including locus-level reference-bias checks.
+
+## Available files
+
+| Entry | Role |
+| --- | --- |
+| [get_26_pop_sv_frqs_1kgp_ont.sh](get_26_pop_sv_frqs_1kgp_ont.sh) | Existing population-frequency extraction |
+
+## Availability
+
+The entries above contain the available implementation. Set local paths and supply the study inputs before running; large genomic inputs are external resources.
+
+Source: revised manuscript, response and supplementary information (28 November 2026); [study resources and access](../../../README.md#data-access).

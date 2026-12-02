@@ -1,9 +1,34 @@
-# 8q21.2 locus
-Characterization of repeat architecture and strand orientation at the 8q21.2 VNTR locus, including comparative analysis of repeat motifs across human and ape genomes. DNA methylation patterns are also analyzed and compared between the 8q21.2 VNTR locus and centromeric regions.  
-  
-The following files are provided for repeat architecture characterization and methylation analysis:
+# 8q21.2 VNTR architecture and methylation
 
-- `motif.fa`: VNTR repeat motif identified in humans.
-- `Apes.motif.fa`: VNTR repeat motifs from non-human apes, including chimpanzees, bonobos, and gorillas.
-- `ONT_methy.sh` and `hifi_methy.sh`: Methylation-calling pipelines for Oxford Nanopore (ONT) and PacBio HiFi data, respectively.
-- `8q_mean_methy.tbl` and `cent_mean_methy.tbl`: Mean methylation levels across the 8q21.2 locus and centromeric regions, respectively.
+Characterize the REXO1L VNTR array, comparative repeat organization and methylation (Fig. 5b; Supplementary Figs. 40–41).
+
+## Inputs and study settings
+
+Use gap-free human structural haplotypes, human/ape repeat motifs, available HiFi/ONT methylation calls and the corresponding centromeric comparison tracks. Retain platform, tissue, coverage and reference identity with each methylation summary.
+
+## Analysis
+
+The approximately 863-kb reference locus contains 12.2-kb repeat units; observed haplotypes have 26–233 copies and frequent orientation switches. Compare repeat architecture in humans and apes. Summarize CpG methylation in the VNTR, its flanks and centromeric comparisons with consistent inclusion rules. The reported flanking LD is maximum D′ 0.871 and median SNP r² 0.0475.
+
+## Outputs
+
+Repeat-copy/orientation diagrams, ape motif comparisons and platform-labeled methylation summaries.
+
+## Available files
+
+| Entry | Role |
+| --- | --- |
+| [motif.fa](motif.fa) | Human repeat motif |
+| [Apes.motif.fa](Apes.motif.fa) | Ape repeat motifs |
+| [ONT_methy.sh](ONT_methy.sh) | Existing ONT methylation commands |
+| [hifi_methy.sh](hifi_methy.sh) | Existing HiFi methylation commands |
+
+## Availability
+
+Motif sequences and methylation command examples are included. Supply their local read/model paths. The complete study-wide methylation-summary and architecture-plot wrappers are not bundled.
+
+## Interpretation
+
+Centromere-like sequence and methylation features motivate mechanistic hypotheses. They do not establish centromere activity or direct suppression of meiotic recombination at this locus.
+
+Source: revised manuscript, response and supplementary information (28 November 2026); [study resources and access](../../../README.md#data-access).

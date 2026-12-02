@@ -1,5 +1,3 @@
-# Primary graph-derived variants
+# Primary graph callset
 
-The primary callset provides the graph-decomposed alleles used as the baseline for the full-decomposition comparison. Preserve the original graph/bubble identifiers so that records produced by vcfwave can be traced to their source alleles.
-
-Inputs are the CHM13-anchored graph-derived VCFs and matching sample metadata. Downstream filtering and diploid conversion are described in the [pangenome workflow](../README.md). Primary graph-construction and calling commands are not bundled in this folder; the comparison starts from prepared callsets.
+This directory documents the primary Minigraph–Cactus representation before full vcfwave decomposition. It contains no separate executable. Use the [parent processing workflow](../README.md) and its actual scripts, preserving bubble/allele IDs when comparing primary and decomposed records. All discovery coordinates are T2T-CHM13v2.0, with the study centromere/telomere mask.
