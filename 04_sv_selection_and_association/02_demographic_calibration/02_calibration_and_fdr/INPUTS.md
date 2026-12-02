@@ -11,7 +11,3 @@ Use the configuration from the run that produced the paired demographic tables. 
 | `calibration/demographic/assembly/<stat>/observed.sv_pairs.tsv.gz` | Observed SV site and region scores. |
 | `calibration/demographic/assembly/pbs/null.paired.tsv.gz` | Neutral PBS site/region pairs. |
 | `calibration/demographic/assembly/<stat>/null.sv_pairs.tsv.gz` | Neutral pairs for each haplotype statistic. |
-
-Pairs require `T_site` and `T_region_frac`, plus PBS `maf_bin`/`r_bin` or haplotype `focal_MAF`/`region_n` and XP `ref_MAF`. Run `bash run/12_revised_observed_preflight.sh` from this directory to check the complete column and chromosome requirements. Input generators and matching configurations must come from the original analysis; they cannot be inferred from the fitted demographic model alone.
-
-The old 511/412 lists are not substitutes for the complete observed background. The final 378 export and observed/ten-null discovery counts require their original selection and aggregation code, which is not supplied by this rescreen.
