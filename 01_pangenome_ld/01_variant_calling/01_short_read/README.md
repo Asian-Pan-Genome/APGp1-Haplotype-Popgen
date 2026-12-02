@@ -25,5 +25,5 @@ Per-sample alignments/gVCFs and merged, cohort-level SNP/indel/SV VCFs.
 | [scripts/05.genotype_gvcf.sh](scripts/05.genotype_gvcf.sh) | Joint genotyping |
 | [scripts/06.vqsr_snp.sh](scripts/06.vqsr_snp.sh) | SNP VQSR |
 | [scripts/07.vqsr_indel.sh](scripts/07.vqsr_indel.sh) | Indel VQSR |
-| [scripts/](scripts/08_manta_call.sh) | Manta calling |
+| [scripts/08.manta_call.sh](scripts/08.manta_call.sh) | Manta calling |
 | [see PanGenie part here](https://github.com/Asian-Pan-Genome/APGp1-Haplotype-Popgen/tree/main/06_genotyping_panel/01_pangenie) | Genotyping pipeline |
