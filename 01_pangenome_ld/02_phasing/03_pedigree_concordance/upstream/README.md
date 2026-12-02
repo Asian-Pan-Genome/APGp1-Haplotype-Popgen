@@ -25,4 +25,4 @@ SMALL_VCF=/path/to/proband.small.vcf.gz SV_VCF=/path/to/pangenie.sv.vcf.gz \
   bash upstream/03.phase_short_read_genotypes.sh chr22 all workflow/inputs/160.sample.child-01.list
 ```
 
-The trio merge retains the study-specific small-variant sample rename `C108-CZA-03` to `C108-CZA08-03`. Trio phasing retains the supplied MCMC/PBWT settings, `--filter-maf 0.001`, `--hmm-ne 135000` and `--pedigree`. The 160-proband wrapper also accepts `prepare`, `plain`, `ref` and `scaffold` as individual stages.
+Trio phasing retains the supplied MCMC/PBWT settings, `--filter-maf 0.001`, `--hmm-ne 135000` and `--pedigree`.
