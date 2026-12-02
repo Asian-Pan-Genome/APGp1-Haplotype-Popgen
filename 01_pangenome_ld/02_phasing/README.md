@@ -2,8 +2,8 @@
 
 All comparisons use autosomal variants on T2T-CHM13v2.0.
 
-| Analysis | Scope | Public implementation |
-| --- | --- | --- |
+| Analysis | Contents |
+| --- | --- |
 | [Pedigree concordance](03_pedigree_concordance/README.md) | 136 probands; pooled SNP–indel–SV variant markers; all, in-panel and out-of-panel comparisons |
 | [Fixed-callset rephasing](04_matched_callset_rephasing/README.md) | 160 assembly-relative comparisons and a separate 136-proband pedigree comparison |
 | [Trio/Hi-C comparison](05_trio_hic_comparison/README.md) | Paired assembly QC for ten individuals |
@@ -12,7 +12,7 @@ All comparisons use autosomal variants on T2T-CHM13v2.0.
 
 ## Metrics
 
-Let N be covered markers, P assessed adjacent pairs, S all switches, s non-flip switches and F WhatsHap flip events, with S = s + 2F. Total SER is S/P, nonflip_SER is s/P and FER per marker is F/N.
+Let `N` be covered markers, `P` assessed adjacent pairs, `S` all switches, `s` non-flip switches and `F` WhatsHap flip events, with `S = s + 2F`. Total SER is `S/P`, nonflip_SER is `s/P` and FER per marker is `F/N`.
 
 A class-specific isolated flip is a maximal run of exactly two consecutive switches around one marker, classified by its center on the mixed marker chain.
 
