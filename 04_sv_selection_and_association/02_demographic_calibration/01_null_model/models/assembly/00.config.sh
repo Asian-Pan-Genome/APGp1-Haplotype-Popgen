@@ -13,3 +13,7 @@ export ASM_MU="1.25e-8"
 export SEED=260823
 export MOMENTS_PERTURB=0
 export MOMENTS_MAXITER=5000
+
+# Optional Slurm submission for model inference.
+export PARTITION="your_partition"
+export MOMENTS_RESTARTS=1

@@ -6,12 +6,12 @@ source "${HERE}/config.sh"
 source "${CONDA_ACTIVATE}" "${CONDA_ENV}"
 
 mkdir -p "${WORK}"/{log,samples}
-mkdir -p "${WORK}/assembly"/{input,sfs,moments/fits,moments/best,observed,null,results}
+mkdir -p "${WORK}/assembly"/{input,observed,null,results}
 mkdir -p "${WORK}/pangenie_1kgp"/{input,observed,null,results}
 
-cp "${HERE}/samples/CHA.txt" "${WORK}/samples/CHA.txt"
-cp "${HERE}/samples/AFR.txt" "${WORK}/samples/AFR.txt"
-cp "${HERE}/samples/non_EAS_AFR.txt" "${WORK}/samples/non_EAS_AFR.txt"
+cp "${ASM_SAMPLES_DIR}/CHA.txt" "${WORK}/samples/CHA.txt"
+cp "${ASM_SAMPLES_DIR}/AFR.txt" "${WORK}/samples/AFR.txt"
+cp "${ASM_SAMPLES_DIR}/non_EAS_AFR.txt" "${WORK}/samples/non_EAS_AFR.txt"
 
 ncha=$(grep -cv '^[[:space:]]*$' "${WORK}/samples/CHA.txt")
 nafr=$(grep -cv '^[[:space:]]*$' "${WORK}/samples/AFR.txt")
