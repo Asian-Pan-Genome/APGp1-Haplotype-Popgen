@@ -12,6 +12,6 @@ Polarized VCFs.
 
 ## Available files
 
-| Entry | Role |
+| Script | Contents |
 | --- | --- |
-| [../../../01_pangenome_ld/02_phasing/vcf_cor.py](../../../01_pangenome_ld/02_phasing/vcf_cor.py) | Existing phase-correction helper; inspect its input assumptions before use |
+| [vcf_cor.py](./vcf_cor.py) | phase-correction (pls check its input assumptions before use) |
