@@ -18,7 +18,7 @@ Recompute selection scans, neutral simulations, matched controls and empirical s
 
 | Entry | Role |
 | --- | --- |
-| [../03_demographic_calibration/01_null_model/README.md](../03_demographic_calibration/01_null_model/README.md) | Existing PBS/haplotype neutral-simulation modules |
+| [../02_demographic_calibration/01_null_model/README.md](../02_demographic_calibration/01_null_model/README.md) | Existing PBS/haplotype neutral-simulation modules |
 
 ## Availability
 

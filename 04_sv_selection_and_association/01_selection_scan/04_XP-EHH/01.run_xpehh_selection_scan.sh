@@ -31,7 +31,7 @@ OUTGROUP_POP=$4
 # Input configuration
 ###############################################################################
 
-INPUT_DIR="../04_XP-nSL/vcf/${CHR}"
+INPUT_DIR="../03_XP-nSL/vcf/${CHR}"
 
 FOCAL_VCF_MAF1=${INPUT_DIR}/${CHR}.${FOCAL_POP}.${MASK}.maf1pct.vcf.gz
 FOCAL_VCF_MAF5=${INPUT_DIR}/${CHR}.${FOCAL_POP}.${MASK}.maf5pct.vcf.gz
