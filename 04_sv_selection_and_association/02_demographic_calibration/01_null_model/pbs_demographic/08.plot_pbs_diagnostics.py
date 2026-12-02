@@ -217,7 +217,7 @@ def plot_maf_bins(obs, matched_null, edges, outdir, tag):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument('--observed', required=True, help='*.PBS.empirical.with_q.tsv')
+    ap.add_argument('--observed', required=True, help='*.PBS.empirical.p.tsv')
     ap.add_argument('--null', required=True, help='merged simulated neutral TSV.gz')
     ap.add_argument('--tag', required=True, help='assembly or pangenie')
     ap.add_argument('--outdir', required=True)
@@ -275,9 +275,6 @@ def main():
         out.write(f'median_empirical_P\t{obs.P_emp.median()}\n')
         out.write(f'P_lt_0.05\t{(obs.P_emp < 0.05).sum()}\n')
         out.write(f'P_lt_0.01\t{(obs.P_emp < 0.01).sum()}\n')
-        if 'Q_storey' in obs.columns:
-            out.write(f'min_Q_storey\t{obs.Q_storey.min()}\n')
-            out.write(f'Q_storey_lt_0.05\t{(obs.Q_storey < 0.05).sum()}\n')
 
     print(f'Finished. Figures saved to: {outdir}')
 

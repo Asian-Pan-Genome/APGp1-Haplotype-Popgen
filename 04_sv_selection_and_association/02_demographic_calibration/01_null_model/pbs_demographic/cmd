@@ -23,6 +23,6 @@ cp ${WORK}/assembly/moments/fits/run_0/fit.tsv \
 	 sbatch -J PGnull -N 1 --ntasks=1 --cpus-per-task=1 -p cpu64,cpu128 --mem=32G -e log/06.simulate_pangenie.e -o log/06.simulate_pangenie.o --wrap "bash 06.simulate_pangenie.sh"
 	 for i in {0..4}; do sbatch -J ASMnull.$i -N 1 --ntasks=1 --cpus-per-task=1 -p cpu64,cpu128 --mem=32G -e log/05.simulate_assembly.$i.e -o log/05.simulate_assembly.$i.o --wrap "bash 05.simulate_assembly.sh $i" ;done
 	 for i in {0..4}; do sbatch -J PGnull.$i -N 1 --ntasks=1 --cpus-per-task=1 -p cpu64,cpu128 --mem=32G -e log/06.simulate_pangenie.$i.e -o log/06.simulate_pangenie.$i.o --wrap "bash 06.simulate_pangenie.sh $i" ;done
-	 sbatch -J PBSpq -N 1 --ntasks=1 --cpus-per-task=1 -p cpu64,cpu128 --mem=32G -e log/07.merge_and_q.e -o log/07.merge_and_q.o --wrap "bash 07.merge_and_q.sh"
+	 sbatch -J PBSemp -N 1 --ntasks=1 --cpus-per-task=1 -p cpu64,cpu128 --mem=32G -e log/07.merge_and_p.e -o log/07.merge_and_p.o --wrap "bash 07.merge_and_p.sh"
 	 bash 08.plot_pbs_diagnostics.sh
 

@@ -49,11 +49,11 @@ j6=$(sbatch --parsable -J PGnull -N 1 --ntasks=1 --cpus-per-task=2 \
   --wrap "bash ${HERE}/06.simulate_pangenie.sh \${SLURM_ARRAY_TASK_ID}")
 echo "06.PanGenie null = ${j6}"
 
-j7=$(sbatch --parsable -J PBSpq -N 1 --ntasks=1 --cpus-per-task=4 \
+j7=$(sbatch --parsable -J PBSemp -N 1 --ntasks=1 --cpus-per-task=4 \
   -p "${PARTITION}" --mem=32G -e "${WORK}/log/07.%j.e" -o "${WORK}/log/07.%j.o" \
   --dependency=afterok:${j5}:${j6} \
-  --wrap "bash ${HERE}/07.merge_and_q.sh")
-echo "07.P/Q = ${j7}"
+  --wrap "bash ${HERE}/07.merge_and_p.sh")
+echo "07.empirical P = ${j7}"
 
 echo
 echo "Final job: ${j7}"

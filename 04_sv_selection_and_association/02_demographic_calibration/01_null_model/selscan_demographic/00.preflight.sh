@@ -18,9 +18,6 @@ import msprime, demes, stdpopsim, numpy, pandas
 print('python deps OK', 'msprime',msprime.__version__,'stdpopsim',stdpopsim.__version__)
 PY
 
-activate_env "${CONDA_R_ENV}"
-Rscript -e 'suppressPackageStartupMessages(library(qvalue)); cat("R qvalue OK\n")'
-activate_env "${CONDA_ENV}"
 require_file "$REFERENCE_FAI"; require_file "$RECOMB_BEDGRAPH"; require_file "$ASM_DEMES_MODEL"
 
 check_track () {

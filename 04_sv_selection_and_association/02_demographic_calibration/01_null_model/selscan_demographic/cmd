@@ -12,4 +12,4 @@
 	 for i in pangenie_1kgp ; do for j in 1 2 3 5 6 7 8 ;do for k in chr{1..22}; do sbatch -J $i.$j.$k -N 1 --ntasks=1 --cpus-per-task=4 -p cpu128,cpu64 -e log/04.run_selscan_chr.$i.$j.$k.e -o log/04.run_selscan_chr.$i.$j.$k.o --wrap "bash 04.run_selscan_chr.sh $i $j $k" ;done;done;done
 	 for i in assembly pangenie_1kgp ; do for j in {1..10}; do sbatch -J $i.$j.$k -N 1 --ntasks=1 --cpus-per-task=1 -p cpu128,cpu64 -e log/05.normalize_rep.$i.$j.$k.e -o log/05.normalize_rep.$i.$j.$k.o --wrap "bash 05.normalize_rep.sh $i $j" ;done;done
 	 for i in assembly pangenie_1kgp ; do sbatch -J $i -N 1 --ntasks=1 --cpus-per-task=2 -p cpu128,cpu64 -e log/06.merge_null.$i.e -o log/06.merge_null.$i.o --wrap "bash 06.merge_null.sh $i" ;done
-	 for i in assembly pangenie_1kgp ; do sbatch -J $i.07 -N 1 --ntasks=1 --cpus-per-task=2 -p cpu128,cpu64 -e log/07.empirical_p_q.$i.e -o log/07.empirical_p_q.$i.o --wrap "bash 07.empirical_p_q.sh $i" ;done                                  
+	 for i in assembly pangenie_1kgp ; do sbatch -J $i.07 -N 1 --ntasks=1 --cpus-per-task=2 -p cpu128,cpu64 -e log/07.empirical_p.$i.e -o log/07.empirical_p.$i.o --wrap "bash 07.empirical_p.sh $i" ;done
