@@ -185,8 +185,8 @@ def harmonize(paths, destination, chrom, sample, missing_ps):
                 if header.formats['PS'].type != 'Integer':
                     raise ValueError('Non-integer PS not supported in this workflow')
             else:
-                header.formats.add('PS', 1, 'Integer', 'Common phase block for matched GZ3 evaluation')
-            header.add_line('##GZ3_phase_boundaries=common_refinement_GT_order_unchanged')
+                header.formats.add('PS', 1, 'Integer', 'Common phase block for matched pedigree-relative evaluation')
+            header.add_line('##pedigree_comparison_phase_boundaries=common_refinement_GT_order_unchanged')
             writers.append(stack.enter_context(pysam.VariantFile(
                 str(destination / (role + '.bcf')), 'wb', header=header)))
         previous_pos = 0
@@ -420,7 +420,7 @@ def run_sample(args, sample, tools, annotations):
         if not args.keep_intermediate:
             shutil.copy2(excluded, stage / 'excluded_positions.tsv')
             shutil.rmtree(work)
-        write_json(stage / 'GZ3.complete', {'version': VERSION, 'status': 'PASS'})
+        write_json(stage / 'PEDIGREE_COMPARISON.complete', {'version': VERSION, 'status': 'PASS'})
     print('COMPLETED ' + args.chrom + ' ' + sample, flush=True)
 
 def main():
@@ -428,7 +428,7 @@ def main():
     p.add_argument('action', choices=('check', 'run'))
     p.add_argument('--chrom', required=True)
     p.add_argument('--samples', default=str(HERE / 'inputs/136.probands.list'))
-    p.add_argument('--out', type=Path, default=HERE / 'results_gz3_v1')
+    p.add_argument('--out', type=Path, default=HERE / 'results_pedigree_comparison')
     p.add_argument('--assembly-root', type=Path, default=os.environ.get('ASSEMBLY_RESULTS'))
     p.add_argument('--pedigree-root', type=Path, default=os.environ.get('PEDIGREE_RESULTS'))
     p.add_argument('--missing-ps', choices=('chromosome', 'error'), default=os.environ.get('MISSING_PS', 'chromosome'))

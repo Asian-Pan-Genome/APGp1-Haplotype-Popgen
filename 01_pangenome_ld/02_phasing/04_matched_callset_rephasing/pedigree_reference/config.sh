@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # Edit defaults here, or export variables before bash/sbatch. No new region mask.
-gz3_config_dir=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)
-ASSEMBLY_PACKAGE=${ASSEMBLY_PACKAGE:-${gz3_config_dir}/../assembly_reference}
-PEDIGREE_PACKAGE=${PEDIGREE_PACKAGE:-${gz3_config_dir}/../../03_pedigree_concordance/workflow}
+pedigree_config_dir=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)
+ASSEMBLY_PACKAGE=${ASSEMBLY_PACKAGE:-${pedigree_config_dir}/../assembly_reference}
+PEDIGREE_PACKAGE=${PEDIGREE_PACKAGE:-${pedigree_config_dir}/../../03_pedigree_concordance/workflow}
 export ASSEMBLY_RESULTS=${ASSEMBLY_RESULTS:-${ASSEMBLY_PACKAGE}/results_assembly_scaffold_serfer_v1}
 export PEDIGREE_RESULTS=${PEDIGREE_RESULTS:-${PEDIGREE_PACKAGE}/results_bcftools}
 export BCFTOOLS=${BCFTOOLS:-bcftools}

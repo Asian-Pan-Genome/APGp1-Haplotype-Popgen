@@ -33,8 +33,8 @@ def finite(value):
 
 def load_unit(root, chrom, sample):
     unit = root / 'strict' / chrom / sample
-    if not (unit / 'GZ3.complete').is_file():
-        raise ValueError('Missing GZ3.complete')
+    if not (unit / 'PEDIGREE_COMPARISON.complete').is_file():
+        raise ValueError('Missing PEDIGREE_COMPARISON.complete')
     all_totals, all_classes, hashes = {}, {}, {}
     for scope in SCOPES:
         d = unit / scope
@@ -315,9 +315,9 @@ def plot_results(paired, tests, destination, chromosome_label):
     fig.text(.5, -.01, 'Points: individuals; black symbols: mean ± s.d.; paired lines connect the same individual.\n'
              'Adjusted P: paired Wilcoxon, Holm correction within evaluable SER/FER comparisons.', ha='center', fontsize=9)
     fig.tight_layout(w_pad=2, h_pad=3)
-    save(fig, 'gz3_SER_FER')
-    for level, categories, name in [('broad', ['SNP', 'INDEL', 'SV'], 'gz3_isolated_flip_broad'),
-                                     ('sv_class', ['INS', 'DEL', 'OTHER'], 'gz3_isolated_flip_SV_classes')]:
+    save(fig, 'pedigree_comparison_SER_FER')
+    for level, categories, name in [('broad', ['SNP', 'INDEL', 'SV'], 'pedigree_comparison_isolated_flip_broad'),
+                                     ('sv_class', ['INS', 'DEL', 'OTHER'], 'pedigree_comparison_isolated_flip_SV_classes')]:
         fig, axes = plt.subplots(1, 3, figsize=(13.5, 4.8), squeeze=False)
         for j, scope in enumerate(SCOPES):
             ax = axes[0, j]
@@ -396,7 +396,7 @@ def main():
         plot_results(paired, tests, plots, '' if len(chroms) == 22 else ' (' + ', '.join(chroms) + ')')
     write_json(target / 'report.json', report)
     notes = [
-        'GZ3 comparison of existing assembly-native and assembly-statistical phases',
+        'Pedigree-relative comparison of existing assembly-native and assembly-statistical phases',
         f'Individuals: {len(samples)}; chromosomes: {", ".join(chroms)}.',
         'Both estimates were compared with the same pedigree-informed phase on matched, phased heterozygous alleles.',
         'All actual assembly-derived scaffold alleles were excluded; no additional regional mask was applied.',

@@ -1,6 +1,6 @@
 # Statistical rephasing of fixed assembly genotypes
 
-Hold assembly-derived genotypes constant while comparing native and statistically inferred phase. The assembly-relative comparison uses 160 individuals. The GZ3 pedigree-relative comparison uses 136 probands and evaluates both phases on identical markers and common phase blocks.
+Hold assembly-derived genotypes constant while comparing native and statistically inferred phase. The assembly-relative comparison uses 160 individuals. The pedigree-relative comparison uses 136 probands and evaluates both phases on identical markers and common phase blocks.
 
 ## Workflow
 
@@ -11,11 +11,11 @@ Hold assembly-derived genotypes constant while comparing native and statisticall
 | 3 | [../03_pedigree_concordance](../03_pedigree_concordance/README.md) | Generate the strict pedigree reference and original-genotype eligibility files. This branch can run independently of steps 1–2. |
 | 4 | [pedigree_reference](pedigree_reference/README.md) | Combine the two upstream result trees, evaluate both assembly phases against pedigree phase, then summarize and plot. |
 
-Existing completed outputs can be supplied at the relevant stage. GZ3 reads the assembly and strict pedigree results and runs new comparisons on their common markers; it does not rerun SHAPEIT5 or combine previously calculated rates.
+Existing completed outputs can be supplied at the relevant stage. The pedigree-relative workflow reads the assembly and strict pedigree results and runs new comparisons on their common markers; it does not rerun SHAPEIT5 or combine previously calculated rates.
 
 ## Inputs and marker sets
 
-Provide native assembly genotypes, the full statistically rephased callset, the **actual scaffold BCF used in that phasing run**, the complete panel allele catalogue and CHM13 genetic maps. GZ3 also requires the pre-intersection `strict/chrN/SAMPLE/input/reference.bcf` and `input/raw.eligible.bcf` from the pedigree workflow. `ALL/reference.bcf` already carries restrictions imposed by the short-read comparison and is not the GZ3 reference.
+Provide native assembly genotypes, the full statistically rephased callset, the **actual scaffold BCF used in that phasing run**, the complete panel allele catalogue and CHM13 genetic maps. The pedigree-relative workflow also requires the pre-intersection `strict/chrN/SAMPLE/input/reference.bcf` and `input/raw.eligible.bcf` from the pedigree workflow. `ALL/reference.bcf` already carries restrictions imposed by the short-read comparison and is not the reference for this comparison.
 
 Let `C` denote each comparison's shared genotype-concordant phased heterozygotes, `S` all exact alleles in the actual scaffold and `P` the complete panel allele catalogue.
 
@@ -25,7 +25,7 @@ Let `C` denote each comparison's shared genotype-concordant phased heterozygotes
 | `OUT_OF_PANEL` | `C` minus the union of `S` and `P`. |
 | `IN_PANEL_NON_SCAFFOLD` | `C` intersect `P`, excluding `S`. |
 
-Keys use CHROM/POS/REF/ALT. All scaffold alleles are excluded, including alleles absent from the panel or carrying unusable sample calls. Multiallelic catalogue ALT alleles are expanded for membership only. GZ3 additionally requires original complete heterozygous child genotypes in `raw.eligible.bcf` and refines phase blocks across all three phase sources.
+Keys use CHROM/POS/REF/ALT. All scaffold alleles are excluded, including alleles absent from the panel or carrying unusable sample calls. Multiallelic catalogue ALT alleles are expanded for membership only. The pedigree-relative comparison additionally requires original complete heterozygous child genotypes in `raw.eligible.bcf` and refines phase blocks across all three phase sources.
 
 Each marker set is scored independently on a mixed SNP–indel–SV chain. Chromosome counts are summed within individuals before calculating the [shared metrics](../README.md#metrics). The comparisons use different references and eligible markers. Pedigree-informed phase and native assemblies share parental information.
 
