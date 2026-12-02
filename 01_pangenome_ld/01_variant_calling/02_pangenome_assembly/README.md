@@ -24,4 +24,4 @@ Normalized bubble/decomposed callsets, stable allele/bubble maps, filtered diplo
 | [subset_unrelated.sh](subset_unrelated.sh) | Relatedness-based sample subset |
 | [variant_stats.sh](variant_stats.sh) | Callset summaries |
 | [SVAN.sh](SVAN.sh) | Sequence-feature SV annotation |
-| [02_vcfwave_full_decomposition/README.md](02_vcfwave_full_decomposition/README.md) | processing sources and added-record analysis |
+| [vcfwave_full_decomposition/README.md](vcfwave_full_decomposition/README.md) | processing sources and added-record analysis |
