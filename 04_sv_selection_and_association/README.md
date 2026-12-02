@@ -4,7 +4,7 @@ This directory contains scripts and workflows for identifying **linked SV candid
 
 Discovery uses 99 CHA, 49 AFR and 40 other non-EAS/AFR individuals. Require site and region demographic P <0.05 for the same statistic. Support from at least one of the four statistics defines a candidate.
 
-The plug-in FDR is the average neutral discovery count across ten replicates divided by the observed count under identical criteria.
+The plug-in FDR across statistics was estimated by dividing the mean discovery count across ten neutral simulation replicates by the observed discovery count, with identical discovery criteria applied to simulated and observed data.
 
 | Workflow | Contents |
 | --- | --- |
