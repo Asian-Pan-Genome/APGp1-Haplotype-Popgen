@@ -1,0 +1,94 @@
+#!/usr/bin/env bash
+# Run stages sequentially; numbered scripts can also be called individually.
+set -euo pipefail
+stage="${1:-all}"
+if [[ "$stage" == '-h' || "$stage" == '--help' ]]; then
+  printf 'Usage: bash cmd [all|intersect|merge|stats|provenance|plot] [config.sh]\n'
+  exit 0
+fi
+script_dir="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
+config="${2:-$script_dir/config.sh}"
+[[ -r "$config" ]] || { printf 'ERROR: Configuration not found: %s\n' "$config" >&2; exit 1; }
+export VCFWAVE_CONFIG="$(cd -- "$(dirname -- "$config")" && pwd)/$(basename -- "$config")"
+source "$script_dir/common.sh"
+require_command bcftools
+[[ ${#VARIANT_TYPES[@]} -gt 0 && ${#INTERSECT_CHROMS[@]} -gt 0 && ${#SUMMARY_CHROMS[@]} -gt 0 ]] || fail 'Variant-type and chromosome arrays must not be empty.'
+
+run_intersect() {
+  for var in "${VARIANT_TYPES[@]}"; do
+    for chr in "${INTERSECT_CHROMS[@]}"; do
+      bash "$script_dir/00.intersect.sh" "$var" "$chr"
+    done
+  done
+}
+run_merge() {
+  for var in "${VARIANT_TYPES[@]}"; do
+    for class in 0000 0001 0002 0003; do
+      # Explicit chromosome order avoids incomplete or unordered find output.
+      list="$OUTPUT_DIR/$var/$class.list"
+      mkdir -p "$OUTPUT_DIR/$var"
+      : > "$list"
+      for chr in "${SUMMARY_CHROMS[@]}"; do
+        file="$OUTPUT_DIR/$var/$chr/$class.bcf"
+        require_file "$file"
+        printf '%s\n' "$file" >> "$list"
+      done
+      bash "$script_dir/01.merge_variant.sh" "$var" "$class"
+    done
+  done
+}
+run_stats() {
+  for var in "${VARIANT_TYPES[@]}"; do
+    for class in 0001 0003; do
+      bash "$script_dir/02.giab.sh" "$var" "$class"
+      bash "$script_dir/03.maf_stat.sh" "$var" "$class"
+    done
+  done
+  {
+    printf 'giab_regions\ttarget_count\trest_count\tall_count\tclass\tvar_type\n'
+    for var in "${VARIANT_TYPES[@]}"; do
+      for class in 0001 0003; do cat "$OUTPUT_DIR/$var/$class.giab.stat"; done
+    done
+  } > "$OUTPUT_DIR/giab.stat.tsv"
+  {
+    # The original expression includes MAF=0.05, so label the bin "le", not "lt".
+    printf 'maf_le_5_count\tmaf_gt_5_count\tall_count\tclass\tvar_type\n'
+    for var in "${VARIANT_TYPES[@]}"; do
+      for class in 0001 0003; do cat "$OUTPUT_DIR/$var/$class.maf.stat"; done
+    done
+  } > "$OUTPUT_DIR/maf.stat.tsv"
+}
+run_provenance() {
+  require_command "$PYTHON"
+  require_file "$SOURCE_VCF"
+  {
+    for var in "${VARIANT_TYPES[@]}"; do
+      require_file "$OUTPUT_DIR/$var/0001.bcf"
+      bcftools query -f '%ID\n' "$OUTPUT_DIR/$var/0001.bcf"
+    done
+  } > "$OUTPUT_DIR/all.decompse.id.txt"
+  # Preserve the confirmed mapping: source ID is before the first literal dot.
+  awk -F'.' '{print $1}' "$OUTPUT_DIR/all.decompse.id.txt" |
+    LC_ALL=C sort -k1,1V | uniq -c |
+    awk '$1>=2 {print $1"\t"$2}' > "$OUTPUT_DIR/repeat.decompse.id.txt"
+  "$PYTHON" "$script_dir/04.get_source_allele_size.py" "$SOURCE_VCF" "$OUTPUT_DIR/source_allele_sizes.tsv"
+  # FILENAME also handles an empty first file correctly.
+  awk -F'\t' 'FILENAME==ARGV[1]{map[$2]=$0;next} FNR==1{print $0"\trepeat_count\trepeat_id";next} $3 in map{print $0"\t"map[$3]}' \
+    "$OUTPUT_DIR/repeat.decompse.id.txt" "$OUTPUT_DIR/source_allele_sizes.tsv" > "$OUTPUT_DIR/repeat.decompse.id.var.len.tsv"
+  cut -f 3,4,7,8,10 "$OUTPUT_DIR/repeat.decompse.id.var.len.tsv" > "$OUTPUT_DIR/repeat.decompse.id.var.len.v2.tsv"
+}
+run_plot() {
+  require_command "$PYTHON"
+  require_file "$OUTPUT_DIR/repeat.decompse.id.var.len.v2.tsv"
+  "$PYTHON" "$script_dir/05.plot_source_size_vs_decomposition.hexbin.py" \
+    -i "$OUTPUT_DIR/repeat.decompse.id.var.len.v2.tsv" -o "$OUTPUT_DIR/repeat_decompose" --gridsize 80
+}
+case "$stage" in
+  all) run_intersect; run_merge; run_stats; run_provenance; run_plot ;;
+  intersect) run_intersect ;;
+  merge) run_merge ;;
+  stats) run_stats ;;
+  provenance) run_provenance ;;
+  plot) run_plot ;;
+  *) fail "Unknown stage: $stage" ;;
+esac

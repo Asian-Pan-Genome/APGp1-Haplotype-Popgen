@@ -1,0 +1,31 @@
+# Observed-score settings. Run from 02_calibration_and_fdr.
+base_config: config.yaml
+result_dir: results_observed
+track: assembly
+top_fraction: 0.05
+demographic_alpha: 0.05
+maf_min: 0.05
+window_bp: 100000
+region_crit: 2.0
+min_neighbors: 10
+chunksize: 250000
+required_chromosomes: 22
+
+# Paths below normally come from the existing config.yaml.
+# Null means use the existing setting; do not replace these with the 511/412 lists.
+selscan_work: null
+calibration: null
+calibration_parameters: null
+pbs_observed: null
+pbs_window_glob: null
+# Optional per-statistic overrides, useful if a file was moved.
+all_sites: {}
+observed_pairs: {}
+null_pairs: {}
+
+# Deterministic treatment of discrete scores: P_rank = number(scores >= query)/N.
+# Boundary ties are never split. A tied group crossing 5% is excluded in full.
+# The target SV is removed from its own haplotype window before ranking it.
+# Other genomic windows each contribute once; no old marker-count rank bins.
+top5_tie_policy: inclusive_tail_rank
+region_round_decimals: 12

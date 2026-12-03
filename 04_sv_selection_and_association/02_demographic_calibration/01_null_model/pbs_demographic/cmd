@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+# Submit the PBS preparation, annotation, simulation and empirical-P workflow.
+HERE="$(cd "$(dirname "$0")" && pwd)"
+exec bash "${HERE}/submit_all.sh"

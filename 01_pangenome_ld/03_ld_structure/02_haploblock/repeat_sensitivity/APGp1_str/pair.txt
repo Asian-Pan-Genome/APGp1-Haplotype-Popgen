@@ -1,0 +1,9 @@
+SNPs_INDELs	snp_indel
+SNPs_INDELs_SVs	snp_indel_sv
+SNPs_INDELs_MNPs	snp_indel_mnp
+ALLs	all
+SNPs_INDELs.rm_str.SNPs_INDELs	SNPs_INDELs.rm_str.SNPs_INDELs
+SNPs_INDELs.rm_str	SNPs_INDELs.rm_str
+SNPs_INDELs_SVs.rm_str.INDELs_SVs	SNPs_INDELs_SVs.rm_str.INDELs_SVs
+SNPs_INDELs_SVs.rm_str.INDELs	SNPs_INDELs_SVs.rm_str.INDELs
+SNPs_INDELs_SVs.rm_str.SNPs_INDELs_SVs	SNPs_INDELs_SVs.rm_str.SNPs_INDELs_SVs

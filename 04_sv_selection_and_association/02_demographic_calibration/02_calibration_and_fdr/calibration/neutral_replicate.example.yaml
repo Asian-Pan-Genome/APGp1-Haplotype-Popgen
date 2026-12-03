@@ -1,0 +1,47 @@
+# Copy for each replicate (rep01 to rep10). Replace paths with study-run inputs.
+# Use a base configuration without historical observed master/original annotations.
+base_config: /path/to/base_config.yaml
+result_dir: results_neutral/rep01
+track: assembly
+
+# Same discovery settings as the observed-score rescreen.
+top_fraction: 0.05
+demographic_alpha: 0.05
+maf_min: 0.05
+window_bp: 100000
+region_crit: 2.0
+min_neighbors: 10
+chunksize: 250000
+required_chromosomes: 22
+top5_tie_policy: inclusive_tail_rank
+region_round_decimals: 12
+
+# Complete replicate-specific PBS site scores and regional background.
+pbs_observed: /path/to/rep01/pbs.sites.tsv.gz
+pbs_window_glob: /path/to/rep01/pbs_windows/*.w100s50.pbs
+
+# Complete normalized marker scores (SNPs and SV surrogates).
+all_sites:
+  xpehh: /path/to/rep01/xpehh.all_sites.tsv.gz
+  xpnsl: /path/to/rep01/xpnsl.all_sites.tsv.gz
+  nsl: /path/to/rep01/nsl.all_sites.tsv.gz
+  ihh12: /path/to/rep01/ihh12.all_sites.tsv.gz
+
+# Paired site/regional query scores for this replicate, with matching labels.
+observed_pairs:
+  pbs: /path/to/rep01/pbs.sv_pairs.tsv.gz
+  xpehh: /path/to/rep01/xpehh.sv_pairs.tsv.gz
+  xpnsl: /path/to/rep01/xpnsl.sv_pairs.tsv.gz
+  nsl: /path/to/rep01/nsl.sv_pairs.tsv.gz
+  ihh12: /path/to/rep01/ihh12.sv_pairs.tsv.gz
+
+# Explicit reference pools used to calibrate this replicate.
+# Use the original study's reference-pool design; these are placeholder paths.
+null_pairs:
+  pbs: /path/to/rep01_reference/pbs.null.paired.tsv.gz
+  xpehh: /path/to/rep01_reference/xpehh.null.sv_pairs.tsv.gz
+  xpnsl: /path/to/rep01_reference/xpnsl.null.sv_pairs.tsv.gz
+  nsl: /path/to/rep01_reference/nsl.null.sv_pairs.tsv.gz
+  ihh12: /path/to/rep01_reference/ihh12.null.sv_pairs.tsv.gz
+
+# Inherit selscan_work, calibration and calibration_parameters from base_config.

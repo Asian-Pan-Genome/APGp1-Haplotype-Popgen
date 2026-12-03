@@ -1,0 +1,71 @@
+#!/usr/bin/env bash
+# Existing descriptive formulas, organized into explicit phases; no plots.
+set -euo pipefail
+SCRIPT_DIR=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)
+BC_CONDITION=APGp1
+source "${SCRIPT_DIR}/../../common.sh"
+stage=${1:-}
+[[ $# -gt 0 ]] || { echo "Usage: bash block/cmd merge|counts|lengths|medians|bins|easy-span|final-coverage [group ...]" >&2; exit 2; }
+shift
+groups=()
+if [[ $# -gt 0 ]]; then groups=("$@"); else mapfile -t groups < <(bc_groups); fi
+for group in "${groups[@]}"; do bc_label "${group}"; done
+mkdir -p "${BC_BLOCK_ROOT}"
+case "${stage}" in
+    merge)
+        for group in "${groups[@]}"; do
+            for ((n=1; n<=22; n++)); do bc_file "${BC_BLOCK_ROOT}/${group}/chr${n}.${group}.ld_block.blocks.det"; done
+        done
+        for group in "${groups[@]}"; do
+            prefix="${BC_BLOCK_ROOT}/${group}/all.${group}"
+            : > "${prefix}.blocks.det"
+            for ((n=1; n<=22; n++)); do
+                sed '1d' "${BC_BLOCK_ROOT}/${group}/chr${n}.${group}.ld_block.blocks.det" >> "${prefix}.blocks.det"
+            done
+            # Original conversion: PLINK 1-based endpoints to BED [BP1-1, BP2).
+            awk 'BEGIN{OFS="\t"}{print "chr"$1,$2-1,$3,$4}' "${prefix}.blocks.det" > "${prefix}.blocks.bed"
+        done
+        ;;
+    final-coverage)
+        echo "AUTHOR_INPUT_NEEDED: fill FINAL_COVERAGE_SCRIPT/USAGE in config.local.sh." >&2
+        echo "This module does not substitute span sums for mask-aware union coverage." >&2
+        exit 2
+        ;;
+    counts|lengths|medians|bins|easy-span)
+        for group in "${groups[@]}"; do bc_file "${BC_BLOCK_ROOT}/${group}/all.${group}.blocks.bed"; done
+        for group in "${groups[@]}"; do
+            bed="${BC_BLOCK_ROOT}/${group}/all.${group}.blocks.bed"
+            case "${stage}" in
+                counts)
+                    printf '%s\tall\t%s\n' "${group}" "$(wc -l < "${bed}" | tr -d '[:space:]')"
+                    awk -v g="${group}" '$4>=1{n++}END{print g"\tge_1kb\t"n+0}' "${bed}"
+                    ;;
+                lengths)
+                    awk -v g="${group}" '{s+=$4*1000}END{print g"\tall_bp\t"s+0}' "${bed}"
+                    awk -v g="${group}" '$4>=1{s+=$4*1000}END{print g"\tge_1kb_bp\t"s+0}' "${bed}"
+                    ;;
+                medians)
+                    # Use the odd/even-aware awk formula already present in cmd.
+                    cut -f 4 "${bed}" | sort -k1,1n | awk -v g="${group}" '{a[NR]=$1}END{if(NR==0)print g"\tall_kb\tNA";else print g"\tall_kb\t"((NR%2)?a[int(NR/2)+1]:(a[NR/2]+a[NR/2+1])/2)}'
+                    awk '$4>=1{print $4}' "${bed}" | sort -k1,1n | awk -v g="${group}" '{a[NR]=$1}END{if(NR==0)print g"\tge_1kb_kb\tNA";else print g"\tge_1kb_kb\t"((NR%2)?a[int(NR/2)+1]:(a[NR/2]+a[NR/2+1])/2)}'
+                    ;;
+                bins)
+                    stats="${BC_BLOCK_ROOT}/${group}/all.${group}.block.length.stat.tsv"
+                    : > "${stats}"
+                    while read -r lower upper; do
+                        bin="${BC_BLOCK_ROOT}/${group}/all.${group}.${lower}k_${upper}k.bed"
+                        awk -v start="${lower}" -v end="${upper}" '$4>=start&&$4<end' "${bed}" > "${bin}"
+                        awk -v start="${lower}" -v end="${upper}" '{s+=$4*1000}END{print start"k_"end"k\t"s+0}' "${bin}" >> "${stats}"
+                    done < "${SCRIPT_DIR}/block.window.txt"
+                    ;;
+                easy-span)
+                    bc_file "${PANMASK_EASY_BED:-}"
+                    # Approved unit repair: BED coordinate differences are already bp.
+                    "${BEDTOOLS_BIN}" intersect -a "${bed}" -b "${PANMASK_EASY_BED}" | awk -v g="${group}" '{s+=($3-$2)}END{print g"\tall_easy_bp\t"s+0}'
+                    "${BEDTOOLS_BIN}" intersect -a "${bed}" -b "${PANMASK_EASY_BED}" | awk -v g="${group}" '$4>=1{s+=($3-$2)}END{print g"\tge_1kb_easy_bp\t"s+0}'
+                    ;;
+            esac
+        done
+        ;;
+    *) echo "Unknown statistics phase: ${stage}" >&2; exit 2 ;;
+esac

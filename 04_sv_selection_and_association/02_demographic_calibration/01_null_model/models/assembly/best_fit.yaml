@@ -1,0 +1,30 @@
+description: Refined operational demographic model for assembly PBS calibration
+time_units: generations
+generation_time: 1
+demes:
+- name: ANC
+  epochs:
+  - {end_time: 3787.490793569776, start_size: 20383.95177949761}
+- name: AFR
+  ancestors: [ANC]
+  epochs:
+  - {end_time: 0, start_size: 46954.975186892596}
+- name: NONAFR
+  ancestors: [ANC]
+  epochs:
+  - {end_time: 2091.466581359607, start_size: 2855.1160978896182}
+- name: CHA
+  ancestors: [NONAFR]
+  epochs:
+  - {end_time: 0, start_size: 12427.364245697985}
+- name: OTH
+  ancestors: [NONAFR]
+  epochs:
+  - {end_time: 0, start_size: 26842.27506659461}
+migrations:
+- demes: [CHA, OTH]
+  rate: 3.836270406548405e-05
+- demes: [AFR, CHA]
+  rate: 3.833718880908852e-06
+- demes: [AFR, OTH]
+  rate: 6.170164298931369e-05
