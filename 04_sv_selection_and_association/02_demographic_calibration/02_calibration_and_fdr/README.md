@@ -13,7 +13,8 @@ See [input tables](INPUTS.md) and [run instructions](calibration/README.md). The
 
 ## Outputs
 
-Per-statistic scores, calibrated P values, matching metadata, candidate lists and candidate_counts.tsv for each dataset. Compare counts under identical discovery rules and comparable testing universes. The final FDR ratio can be calculated directly from these tables; no separate aggregation script is required.
+Per-statistic scores, calibrated P values, matching metadata, candidate lists and candidate_counts.tsv for each dataset. Compare counts under identical discovery rules and comparable testing universes.
+The final FDR ratio can be calculated directly from these tables.
 
 **Please note:**
 1. The supplied workflow implements a five-statistic rescreen (PBS, XP-EHH, XP-nSL, nSL, and iHH12). However, nSL was excluded from the final candidate selection because of its relatively high plug-in FDR.
