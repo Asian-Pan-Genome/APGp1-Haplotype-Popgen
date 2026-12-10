@@ -15,4 +15,7 @@ See [input tables](INPUTS.md) and [run instructions](calibration/README.md). The
 
 Per-statistic scores, calibrated P values, matching metadata, candidate lists and candidate_counts.tsv for each dataset. Compare counts under identical discovery rules and comparable testing universes. The final FDR ratio can be calculated directly from these tables; no separate aggregation script is required.
 
-The supplied workflow implements the five-statistic rescreen (PBS, XP-EHH, XP-nSL, nSL and iHH12), not the revised final 378-SV membership rule. The original paired neutral tables, replicate backgrounds and calibration reference-pool design must be supplied. Combined-statistic FDR additionally requires corresponding neutral variant identities and a joint simulation design that preserves dependence across statistics.
+**Please note:**
+1. The supplied workflow implements a five-statistic rescreen (PBS, XP-EHH, XP-nSL, nSL, and iHH12). However, nSL was excluded from the final candidate selection because of its relatively high plug-in FDR.
+
+2. Estimating the combined-statistic plug-in FDR additionally requires evaluating the same neutral variants across statistics under a joint simulation design that preserves dependence among the statistics. We therefore reran PBS on the same 10 simulation replicates used for the haplotype-based statistics and estimated the combined-statistic plug-in FDR.
