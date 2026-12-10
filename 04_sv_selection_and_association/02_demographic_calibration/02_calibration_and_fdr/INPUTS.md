@@ -1,6 +1,6 @@
 # Input tables
 
-Use the original study-run configuration and calibration parameter YAML to preserve the matching settings and score definitions. Neither is included.
+Use the original configuration and calibration parameter YAML to preserve the matching settings and score definitions.
 
 | Input | Expected content |
 | --- | --- |
@@ -11,4 +11,8 @@ Use the original study-run configuration and calibration parameter YAML to prese
 | Paired query scores (observed_pairs) | CHROM, POS, T_site, T_region_frac; maf_bin and r_bin for PBS, focal_MAF and region_n for haplotype statistics, plus ref_MAF for XP statistics. |
 | Paired neutral reference scores (null_pairs) | T_site, T_region_frac and the corresponding matching fields. |
 
-For observed data, the default paths follow the original calibration directory layout. For neutral data, specify complete replicate-specific query scores and background tables using [neutral_replicate.example.yaml](calibration/neutral_replicate.example.yaml). Each replicate needs a separate result_dir. Use a base configuration without the optional master and original fields to avoid annotating neutral variants with historical observed candidates.
+For observed data, the default paths follow the original calibration directory layout.
+
+For neutral data, specify complete replicate-specific query scores and background tables using [neutral_replicate.example.yaml](calibration/neutral_replicate.example.yaml).
+
+**Please note**: each replicate needs a separate "result_dir". Use a base configuration without the optional master and original fields to avoid annotating neutral variants with historical observed candidates.
